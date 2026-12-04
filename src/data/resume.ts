@@ -9,7 +9,14 @@ export interface Role {
 export interface Job {
   company: string;
   roles: Role[];
+  /** One or two sentences before the points: why I was there and how the role grew. */
+  context?: string;
   points: string[];
+}
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
 }
 
 export const headline = 'Lead UX Designer';
@@ -21,6 +28,9 @@ export const experience: Job[] = [
   {
     company: 'Lenovo',
     roles: [{ title: 'Lead UX Designer', dates: 'Apr 2022 – Present' }],
+    // TODO(mike): draft from the points below; add how you came in and how the role grew.
+    context:
+      'I design across Lenovo’s PC portfolio, where hardware, software, and AI meet. I lead a team of five designers and stay hands-on, from the Hello design system to signature features like Smart Share.',
     points: [
       'Lead a team of 5 designers, setting direction and raising the bar through design process, critique, workshops, hiring, mentoring, and culture.',
       'Drive Hello (HelloPC), the Lenovo design system, as its lead designer, and evangelize it across product teams. Recognized with a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award for the One Lenovo Cake design language.',
@@ -34,6 +44,9 @@ export const experience: Job[] = [
   {
     company: 'Citrix',
     roles: [{ title: 'Senior Product Designer', dates: 'Jul 2018 – Apr 2022' }],
+    // TODO(mike): draft from the points below; confirm or rewrite.
+    context:
+      'I worked on Citrix Workspace, the flagship product, and helped start the Citrix Design System and the team behind it.',
     points: [
       'Designed Citrix Workspace, the flagship product, from system models and vision concepts to prototypes and detailed features.',
       'Helped found the Citrix Design System and its team, owning tooling, process, and component documentation, and ran reviews with engineering to keep design and code in sync.',
@@ -42,6 +55,9 @@ export const experience: Job[] = [
   {
     company: 'Bronto (acquired by Oracle)',
     roles: [{ title: 'Lead Product Designer', dates: 'Jul 2015 – Jul 2018' }],
+    // TODO(mike): draft from the points below; confirm or rewrite.
+    context:
+      'I led design on a cross-functional UX team serving several product teams, and led the redesign that gave the platform one design language.',
     points: [
       'Led design on a cross-functional UX team serving several product teams, and built its process and culture through critiques, show-and-tells, and workshops.',
       'Led the UI redesign by building and evolving a living style guide, giving the platform and its apps one shared design language.',
@@ -134,19 +150,29 @@ export const volunteer = {
   dates: '2016 – Present',
 };
 
-export const skills = [
-  'Experience strategy',
-  'AI experience design',
-  'Interaction design',
-  'Prototyping',
-  'Design systems',
-  'User research',
-  'UX specifications',
-  'Design leadership',
-  'Mentoring',
-  'Cross-functional leadership',
-  'AI-assisted design to code',
-  'Figma',
+// Shown beside Experience on the resume, one list per group.
+export const skillGroups: SkillGroup[] = [
+  {
+    label: 'Design',
+    items: [
+      'Experience strategy',
+      'AI experience design',
+      'Interaction design',
+      'Prototyping',
+      'Design systems',
+      'User research',
+      'UX specifications',
+    ],
+  },
+  {
+    label: 'Leadership',
+    items: ['Design leadership', 'Mentoring', 'Cross-functional leadership'],
+  },
+  {
+    label: 'Tools',
+    // TODO(mike): add any other tools you want listed.
+    items: ['Figma', 'Claude Code', 'AI-assisted design to code'],
+  },
 ];
 
 export const pdfPath = '/mike-demar-resume.pdf';
