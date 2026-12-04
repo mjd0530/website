@@ -52,6 +52,7 @@ Sizes are fluid between 375px and 1440px viewports.
 | Token | Use (from the reference) | Mobile → desktop | Family | Line height |
 | --- | --- | --- | --- | --- |
 | `--text-display` | Reserved for a future hero | 36 → 56px | Sans 600 | 1.1 |
+| `--text-hero` | Home hero statement (h1) | 36 → 64px | Sans 600 | 1.1 |
 | `--text-h1` | Page / case-study title | 30 → 44px | Sans 600 | 1.1 |
 | `--text-h2` | "Work", intro name, section heads ("Challenge") | 24 → 28px | Sans 600 | 1.2 |
 | `--text-h3` | Sub-sections | 20 → 22px | Sans 600 | 1.2 |

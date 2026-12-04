@@ -43,6 +43,7 @@
 
   /* Fluid between 375px and 1440px viewports */
   --text-display: clamp(2.25rem, 1.55rem + 3vw, 3.5rem); /* 36 → 56, reserved */
+  --text-hero: clamp(2.25rem, 1.4rem + 3.6vw, 4rem); /* 36 → 64, home statement */
   --text-h1: clamp(1.875rem, 1.57rem + 1.31vw, 2.75rem); /* 30 → 44, page / case study title */
   --text-h2: clamp(
     1.5rem,
