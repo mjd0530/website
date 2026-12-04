@@ -45,7 +45,7 @@ Mike asked for a proposal for tablet and mobile, since the reference frames are 
 | --- | --- | --- | --- |
 | Gutters | 120px at 1440 (fluid `clamp(24px, 8vw, 120px)`) | 32px | 16px |
 | Nav | Text links left, theme button right | Same | Same 4 links inline (they fit at 360px); wrap to two lines only under ~340px or at high zoom. No hamburger: four short links don't need hiding. Theme button becomes icon-only. |
-| Home intro | Full-width band above the spotlights: rail-width (184px) portrait in the rail, display-size name and bio in the content column on the same edge as the spotlight images | 96px portrait left, name and the three paragraphs right | Stacked: 64px portrait beside the name, paragraphs below |
+| Home intro | Full-width band above the spotlights: display-size name and bio on the left edge, in line with the spotlight titles; 160px portrait on the right, vertically centred on the text, ending on the spotlight images' right edge | Name and bio left, 128px portrait right | 64px portrait to the right of the name, bio full width below |
 | Work grid | Removed 2026-11-17 (Mike: the cards only jumped to the spotlights and repeated their images) | — | — |
 | Spotlight | Rail text left; hero over two 2-up images right | Text above images; hero full width, 2-up below | Text above images; hero, then the two images as a swipe row |
 | Case study nav | Left rail: Back plus section list, sticky | "← Back" above the title; sticky "On this page" bar under the nav that expands to the section list | Same as tablet |
@@ -105,3 +105,4 @@ Poppins and Roboto were considered and rejected: both read as template defaults 
 | 2026-11-19 | High-contrast theme paused; the Theme dropdown is replaced by a sun/moon light ⇄ dark toggle at the right of the header (Mike) |
 | 2026-12-04 | Type: Instrument Serif + Instrument Sans replaced by Geist (headings 600, -0.03em) for a modern sans; one family with Geist Mono |
 | 2026-12-04 | Case study header order: title, subtitle, summary, Role / Awards / Focus (one row each), hero image or video, then Impact stats. Impact sits under the media so the stats read after the feature is shown, while still inside the Overview (Mike) |
+| 2026-12-04 | Home intro: portrait moved to the right so the name and bio start on the same left edge as the project spotlights |

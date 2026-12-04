@@ -5,7 +5,7 @@ _Last updated: 2026-11-09_
 ## Pages
 | URL | Page | Template | Content |
 | --- | --- | --- | --- |
-| `/` | Home | PageLayout | Left rail: intro (name, portrait, Cary line, philosophy, current role). Right: "Work" 2×2 project card grid, then one ProjectSpotlight per project |
+| `/` | Home | PageLayout | Intro band (name, one-line point of view, current role; portrait on the right), then one ProjectSpotlight per project |
 | `/work/` | Work | PageLayout | All projects, featured first |
 | `/work/tap-to-launch/` | Case study | CaseStudyLayout | Tap to Launch (was `/work/magic-move/`, which redirects here) |
 | `/work/hello-design-system/` | Case study | CaseStudyLayout | Hello Design System |

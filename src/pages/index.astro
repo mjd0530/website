@@ -15,16 +15,16 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
   description="Mike DeMar is a Lead UX Designer at Lenovo in Raleigh-Durham, NC, designing at the intersection of hardware, software, and AI."
 >
   <div class="container home">
-    <section class="intro rail-layout" aria-labelledby="intro-title">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Hi, I'm Mike DeMar</h1>
       <Image
         class="portrait"
         src={portrait}
         alt="Mike DeMar smiling, wearing glasses and a plaid shirt, with autumn leaves behind him"
         widths={[128, 192, 368]}
-        sizes="(min-width: 64em) 184px, (min-width: 40em) 96px, 64px"
+        sizes="(min-width: 64em) 160px, (min-width: 40em) 128px, 64px"
         loading="eager"
       />
-      <h1 id="intro-title">Hi, I'm Mike DeMar</h1>
       <div class="bio">
         <p class="lead">I design at the intersection of hardware, software, and AI.</p>
         <p>
@@ -48,21 +48,23 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
     padding-block: var(--space-6) 0;
   }
 
-  /* Mobile: small portrait beside the name, bio below */
+  /* Text on the left edge, in line with the spotlights below; portrait on the right.
+     Mobile: name with a small portrait beside it, bio full width below. */
   .intro {
-    grid-template-columns: auto minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-5) var(--space-4);
     align-items: center;
   }
 
   .intro h1 {
-    grid-column: 2;
+    grid-column: 1;
     grid-row: 1;
     font-size: var(--text-h1);
   }
 
   .portrait {
-    grid-column: 1;
+    grid-column: 2;
     grid-row: 1;
     width: 4rem;
     height: auto;
@@ -89,36 +91,28 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
     font-size: var(--text-subtitle);
   }
 
-  /* Tablet and up: portrait on its own column, name and bio beside it */
+  /* Tablet and up: name and bio in one column, portrait beside them at the top */
   @media (min-width: 40em) {
     .intro {
-      grid-template-columns: 6rem minmax(0, 1fr);
+      column-gap: var(--rail-gap);
       align-items: start;
-      row-gap: var(--space-5);
     }
 
     .portrait {
-      width: 6rem;
+      width: 8rem;
       grid-row: 1 / span 2;
+      /* Centred against the name and bio, so the right side isn't top-heavy */
+      align-self: center;
     }
 
     .bio {
-      grid-column: 2;
+      grid-column: 1;
     }
   }
 
-  /* Desktop: portrait sits in the same rail the spotlights use, so the intro and
-     the project text below line up on one edge */
   @media (min-width: 64em) {
-    .intro {
-      grid-template-columns: var(--rail-width) minmax(0, 1fr);
-      /* The shared rail gap, so the intro text starts on the same edge as the
-         spotlight images below */
-      column-gap: var(--rail-gap);
-    }
-
     .portrait {
-      width: var(--rail-width);
+      width: 10rem;
     }
 
     .intro h1 {
