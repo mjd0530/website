@@ -8,9 +8,27 @@ const port = 4330;
 const url = `http://localhost:${port}/resume/`;
 const out = new URL('../public/mike-demar-resume.pdf', import.meta.url);
 
+// Refuse to print from a server this script didn't start (e.g. one left over from an earlier run)
+try {
+  await fetch(url);
+  throw new Error(`Port ${port} is already in use; stop that server and run again.`);
+} catch (error) {
+  if (error instanceof Error && error.message.startsWith('Port')) throw error;
+}
+
+// Own process group, so stopping it also stops the Astro server npx starts underneath
 const server = spawn('npx', ['astro', 'preview', '--port', String(port), '--ignore-lock'], {
   stdio: 'ignore',
+  detached: true,
 });
+
+function stopServer() {
+  try {
+    process.kill(-server.pid, 'SIGTERM');
+  } catch {
+    // Already exited.
+  }
+}
 
 async function waitFor(target, tries = 60) {
   for (let i = 0; i < tries; i++) {
@@ -40,5 +58,5 @@ try {
   await browser.close();
   console.log(`Wrote ${out.pathname}`);
 } finally {
-  server.kill();
+  stopServer();
 }
