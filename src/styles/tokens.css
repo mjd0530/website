@@ -36,8 +36,9 @@
   --yellow-300: #ffd84d;
 
   /* ── Typography ─────────────────────────────────────────── */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-text: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* One family: Geist for headings and text, Geist Mono for labels (2026-12-04) */
+  --font-text: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-text);
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Fluid between 375px and 1440px viewports */
@@ -57,7 +58,8 @@
   --text-label: 0.8125rem; /* 13, Role / Scope / Awards labels */
   --text-meta: var(--text-label);
 
-  --tracking-display: -0.01em;
+  --weight-display: 600;
+  --tracking-display: -0.03em;
 
   --leading-tight: 1.1;
   --leading-heading: 1.2;

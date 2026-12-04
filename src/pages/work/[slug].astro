@@ -65,9 +65,10 @@ const meta = [
           {subtitleLink ? (
             <>
               {subtitleBefore}
-              <a href={subtitleLink.href}>
+              <a href={subtitleLink.href} target="_blank" rel="noopener noreferrer">
                 {subtitleLink.text}
                 {subtitleLink.label && <span class="visually-hidden">: {subtitleLink.label}</span>}
+                <span class="visually-hidden"> (opens in a new tab)</span>
                 <span aria-hidden="true">&nbsp;↗</span>
               </a>
               {subtitleAfter}
@@ -80,6 +81,12 @@ const meta = [
         {intro?.map((para) => (
           <p>{para}</p>
         ))}
+        <MetaList items={meta} />
+        {video ? (
+          <Video {...video} ratio="16 / 9" />
+        ) : (
+          <Media {...hero} ratio="950 / 528" priority sizes="(min-width: 64em) 66vw, 100vw" />
+        )}
         {impact && (
           <section class="impact" aria-labelledby="impact-title">
             <h2 id="impact-title" class="meta">
@@ -87,12 +94,6 @@ const meta = [
             </h2>
             <StatGrid items={impact} tone="accent" />
           </section>
-        )}
-        <MetaList items={meta} />
-        {video ? (
-          <Video {...video} ratio="16 / 9" />
-        ) : (
-          <Media {...hero} ratio="950 / 528" priority sizes="(min-width: 64em) 66vw, 100vw" />
         )}
       </header>
       <div class="content">
@@ -215,6 +216,7 @@ const meta = [
 
   .next-title {
     font-family: var(--font-display);
+    font-weight: var(--weight-display);
     font-size: var(--text-h1);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-display);

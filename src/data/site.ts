@@ -16,6 +16,7 @@ export const profiles = {
 };
 
 export const footerLinks = [
+  { label: 'Email', href: `mailto:${email}` },
   { label: 'LinkedIn', href: profiles.linkedin },
   { label: 'Dribbble', href: profiles.dribbble },
   { label: 'X', href: profiles.x },

@@ -48,9 +48,9 @@ _2026-11-09 · Accepted_
 `astro check`, Prettier, Playwright + `@axe-core/playwright` on every page in all three themes, Lighthouse CI budgets (Performance ≥ 95, Accessibility 100, SEO 100). All run in CI before deploy.
 
 ## ADR-007 Fonts
-_2026-11-09 · Accepted_
+_2026-11-09 · Accepted · revised 2026-12-04_
 
-Instrument Serif, Instrument Sans, Geist Mono, self-hosted via Fontsource; subset; `font-display: swap`; preload the display face.
+Self-hosted via Fontsource; `font-display: swap`. Since 2026-12-04: `@fontsource-variable/geist` (headings and text) and `@fontsource-variable/geist-mono`. `@fontsource/instrument-serif` and `@fontsource-variable/instrument-sans` were removed, so the site loads one fewer font family than before.
 
 ## ADR-008 Phase 4 tooling
 _2026-11-09 · Accepted_

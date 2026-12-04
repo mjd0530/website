@@ -10,7 +10,7 @@ Two desktop frames at 1440px: `home page.png` (1440×1554) and `subpage.png` (14
 ### What the designs establish
 - **Two-column shell.** A left rail (x 120–305) and a wide content column (x 384–1335, about 950px). A gutter of about 80px sits between them; margins are 120px left and about 105px right.
 - **Top nav.** Text links Home · About · Resume, top-left. The active page is bold; there is no underline or pill. The designs show no logo, theme switcher, Work or Contact link.
-- **Typography.** A condensed, high-contrast serif for names and headings, consistent with Instrument Serif (as decided). A neutral grotesk for body and nav, consistent with Instrument Sans, at about 16px. Gray sans labels (Role, Scope, Awards) and a gray sans subtitle ("Headline"). Nothing in the designs uses a monospace face.
+- **Typography.** A condensed, high-contrast serif for names and headings (superseded 2026-12-04: headings are Geist 600, see Typography below). A neutral grotesk for body and nav, consistent with Instrument Sans, at about 16px. Gray sans labels (Role, Scope, Awards) and a gray sans subtitle ("Headline"). Nothing in the designs uses a monospace face.
 - **Surface.** A very pale blue-lavender wash with soft, blotchy gradients across the whole page, and black text. All color comes from the project imagery (Lenovo magenta/purple gradients); the UI chrome stays neutral.
 - **Cards.** White fill, a hairline border, a large radius (~28px), and generous size (458×258 on a 2-up grid with a 32px gap; a 950px-wide single hero).
 
@@ -66,9 +66,11 @@ Outcome-first calm, plus a systems designer's annotation layer.
 ## Typography (decided 2026-11-09)
 | Role | Family | Notes |
 | --- | --- | --- |
-| Display | Instrument Serif | Hero line, page and case-study titles |
-| Text | Instrument Sans (variable) | Body, UI, nav |
-| Meta | Geist Mono | Labels, metadata, captions |
+| Display | Geist (variable) 600, -0.03em | Hero line, page and case-study titles, pull quotes, stats |
+| Text | Geist (variable) | Body, UI, nav |
+| Meta | Geist Mono | Resume dates, tabular figures |
+
+**Changed 2026-12-04:** Mike found Instrument Serif too traditional and asked for a modern sans. Compared Instrument Sans (tighter, heavier), Geist, Inter Tight, Schibsted Grotesk and Bricolage Grotesque on the intro line; chose **Geist** so the site is one family with Geist Mono. Pairing a second sans with Instrument Sans was rejected as a near-miss pairing; Inter Tight as too template-like.
 
 Poppins and Roboto were considered and rejected: both read as template defaults and are weaker for long-form reading.
 
@@ -101,3 +103,5 @@ Poppins and Roboto were considered and rejected: both read as template defaults 
 | 2026-11-10 | Home: every project gets a spotlight below the 2×2 grid, in the Magic Move pattern |
 | 2026-11-10 | Mobile and tablet layout approved (see Responsive layout) |
 | 2026-11-19 | High-contrast theme paused; the Theme dropdown is replaced by a sun/moon light ⇄ dark toggle at the right of the header (Mike) |
+| 2026-12-04 | Type: Instrument Serif + Instrument Sans replaced by Geist (headings 600, -0.03em) for a modern sans; one family with Geist Mono |
+| 2026-12-04 | Case study header order: title, subtitle, summary, Role / Awards / Focus (one row each), hero image or video, then Impact stats. Impact sits under the media so the stats read after the feature is shown, while still inside the Overview (Mike) |

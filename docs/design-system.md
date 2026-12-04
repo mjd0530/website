@@ -45,15 +45,15 @@ The accent is violet, taken from the project cover art, rather than the legacy b
 - **High contrast** is its own design: flat black, white text and edges, yellow accent and focus, a 4px focus ring, underlined links, no wash. It also respects `forced-colors: active`.
 
 ## Typography
-Families: Instrument Serif (display: h1, h2), Instrument Sans (everything else). Geist Mono is still loaded, but **no token uses it**: the reference labels are gray sans. Whether to remove it is still open.
+Families (changed 2026-12-04): **Geist** for everything, with display headings (h1, h2, pull quotes, stat values, Next project) at `--weight-display` 600 and `--tracking-display` -0.03em. `--font-display` is an alias of `--font-text`, so a future display face is a one-token change. **Geist Mono** sets resume dates and other tabular figures; the reference labels stay gray sans.
 
 Sizes are fluid between 375px and 1440px viewports.
 
 | Token | Use (from the reference) | Mobile → desktop | Family | Line height |
 | --- | --- | --- | --- | --- |
-| `--text-display` | Reserved for a future hero | 36 → 56px | Serif | 1.1 |
-| `--text-h1` | Page / case-study title | 30 → 44px | Serif | 1.1 |
-| `--text-h2` | "Work", intro name, section heads ("Challenge") | 24 → 28px | Serif | 1.2 |
+| `--text-display` | Reserved for a future hero | 36 → 56px | Sans 600 | 1.1 |
+| `--text-h1` | Page / case-study title | 30 → 44px | Sans 600 | 1.1 |
+| `--text-h2` | "Work", intro name, section heads ("Challenge") | 24 → 28px | Sans 600 | 1.2 |
 | `--text-h3` | Sub-sections | 20 → 22px | Sans 600 | 1.2 |
 | `--text-h4` | Minor heads | 17 → 18px | Sans 600 | 1.2 |
 | `--text-subtitle` | Gray "Headline" under titles (`.subtitle`) | 18 → 20px | Sans, muted | 1.2 |
@@ -62,7 +62,7 @@ Sizes are fluid between 375px and 1440px viewports.
 | `--text-small` | Captions | 15px | Sans | 1.4 |
 | `--text-label` (`--text-meta`) | Role / Scope / Awards labels (`.meta`) | 13px | Sans, muted | 1.3 |
 
-- Serif headings use `--tracking-display` (-0.01em).
+- Display headings use `--weight-display` (600) and `--tracking-display` (-0.03em).
 - Measure: `--measure` 70ch for prose. Images run the full column width.
 - **Deviation from the reference:** body copy in the frames is about 15px with tight leading. We use 17–18px at 1.55, per the accessibility and readability standard in CLAUDE.md.
 

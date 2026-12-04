@@ -35,7 +35,7 @@ Source of truth: `docs/` (brief, design direction, design system, components, si
 ## Design principles
 - Editorial and typography-led; whitespace is structure. One accent colour, low-chroma neutrals. No gradients, glass or decorative effects.
 - Outcome first: every project surfaces outcome + Role / Years / Scope.
-- Type: Instrument Serif (display), Instrument Sans (text), Geist Mono (metadata labels), self-hosted via Fontsource. Fluid sizes via `clamp()`; body ≥ 17px; measure 60–75ch. Scale in `docs/design-system.md`.
+- Type: Geist (headings at `--weight-display` 600 with `--tracking-display`, and all text), Geist Mono (dates, tabular data), self-hosted via Fontsource. Fluid sizes via `clamp()`; body ≥ 17px; measure 60–75ch. Scale in `docs/design-system.md`.
 - Grid: 12 / 8 / 4 columns (desktop / tablet / mobile), 4px spacing base.
 
 ## Responsive

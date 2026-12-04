@@ -3,7 +3,6 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { profiles } from '../data/site';
 import ProjectSpotlight from '../components/sections/ProjectSpotlight.astro';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
@@ -13,7 +12,7 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
 
 <BaseLayout
   title="Mike DeMar"
-  description="Mike DeMar is a UX design leader in the Raleigh-Durham area of North Carolina, leading a team of UX designers at Lenovo."
+  description="Mike DeMar is a Lead UX Designer at Lenovo in Raleigh-Durham, NC, designing at the intersection of hardware, software, and AI."
 >
   <div class="container home">
     <section class="intro rail-layout" aria-labelledby="intro-title">
@@ -27,33 +26,12 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
       />
       <h1 id="intro-title">Hi, I'm Mike DeMar</h1>
       <div class="bio">
-        <p class="lead">
-          I'm a UX design leader based in the Raleigh-Durham area of North Carolina.
-        </p>
+        <p class="lead">I design at the intersection of hardware, software, and AI.</p>
         <p>
-          I specialize in product design and human-centered experiences, with a particular interest
-          in how hardware, software, design systems, and emerging technologies come together to
-          create meaningful products and experiences that make a positive difference in people's
-          lives.
+          I'm a Lead UX Designer at Lenovo, where I lead a team of designers while staying hands-on
+          in the work. I've been designing products since 2008, from early concepts through shipped
+          hardware and software experiences.
         </p>
-        <p>I'm currently a Lead UX Designer at Lenovo.</p>
-        <ul class="social" aria-label="Elsewhere">
-          <li>
-            <a href={profiles.linkedin}>
-              LinkedIn<span aria-hidden="true">&nbsp;↗</span>
-            </a>
-          </li>
-          <li>
-            <a href={profiles.dribbble}>
-              Dribbble<span aria-hidden="true">&nbsp;↗</span>
-            </a>
-          </li>
-          <li>
-            <a href={profiles.x}>
-              X<span aria-hidden="true">&nbsp;↗</span>
-            </a>
-          </li>
-        </ul>
       </div>
     </section>
 
@@ -109,34 +87,6 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
 
   .bio .lead {
     font-size: var(--text-subtitle);
-  }
-
-  .social {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--text-ui);
-  }
-
-  /* Same treatment as "View case study" in the spotlights */
-  .social a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .social a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-
-  :global([data-theme='contrast']) .social a {
-    text-decoration: underline;
   }
 
   /* Tablet and up: portrait on its own column, name and bio beside it */
