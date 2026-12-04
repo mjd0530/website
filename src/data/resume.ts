@@ -22,7 +22,7 @@ export interface SkillGroup {
 export const headline = 'Lead UX Designer';
 
 export const summary =
-  "I design at the intersection of hardware, software, and AI. For 18 years I've taken products from early vision to ship, across consumer devices, enterprise software, and design systems. Today I lead a team of designers at Lenovo while staying hands-on in the work.";
+  "I design software and AI experiences. For 18 years I've taken products from early vision to ship, across enterprise software, design systems, and consumer devices. Today I lead a team of designers at Lenovo while staying hands-on in the work.";
 
 export const experience: Job[] = [
   {
@@ -30,10 +30,10 @@ export const experience: Job[] = [
     roles: [{ title: 'Lead UX Designer', dates: 'Apr 2022 – Present' }],
     // TODO(mike): draft from the points below; add how you came in and how the role grew.
     context:
-      'I design across Lenovo’s PC portfolio, where hardware, software, and AI meet. I lead a team of five designers and stay hands-on, from the Hello design system to signature features like Smart Share.',
+      'I design software and AI experiences across Lenovo’s PC portfolio. I lead a team of five designers and stay hands-on, from the Lenovo Design System to signature software features.',
     points: [
       'Lead a team of 5 designers, setting direction and raising the bar through design process, critique, workshops, hiring, mentoring, and culture.',
-      'Drive Hello (HelloPC), the Lenovo design system, as its lead designer, and evangelize it across product teams. Recognized with a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award for the One Lenovo Cake design language.',
+      'Drive the Lenovo Design System (formerly Cake) as its lead designer, and evangelize it across product teams. Recognized with a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award for the One Lenovo Cake design language.',
       'Took Smart Share, a signature feature of Lenovo Aura Edition PCs, from vision to launch at IFA 2024 on 11 PCs, earning a Lenovo Corporate Team Excellence Award.',
       'Align product, engineering, and outside partners across the US, China, Japan, and Norway, presenting regularly to executive leadership. My UX specifications become the shared reference teams build from.',
       'Design hardware, software, and AI experiences across Lenovo’s PC portfolio, including Lenovo Vantage, Lenovo Device Orchestration, and Lenovo IT Assist (LITA).',
