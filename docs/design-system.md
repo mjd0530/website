@@ -71,7 +71,7 @@ Sizes are fluid between 375px and 1440px viewports.
 | --- | --- | --- |
 | `--space-1` … `--space-12` | 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160, 192px | 4px base |
 | `--gutter` | 16 (mobile) · 32 (tablet ≥ 640) · fluid to 120px (desktop ≥ 1024) | 120px margins in the 1440 frame |
-| `--content-max` | 91rem (1456px) | ~1200px of content at 1440 |
+| `--content-max` | 64rem (1024px) | Content width; `.container` adds the gutters outside it. Narrowed 2026-12-04 from ~1185px at 1440, after designbymurphy.com (~1020px) |
 | `--rail-width` | 184px | Left rail in the reference |
 | `--rail-gap` | fluid → 80px | Rail-to-content gap |
 | `--card-gap` | 16 → 32px | Card grid gap |

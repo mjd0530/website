@@ -106,3 +106,4 @@ Poppins and Roboto were considered and rejected: both read as template defaults 
 | 2026-12-04 | Type: Instrument Serif + Instrument Sans replaced by Geist (headings 600, -0.03em) for a modern sans; one family with Geist Mono |
 | 2026-12-04 | Case study header order: title, subtitle, summary, Role / Awards / Focus (one row each), hero image or video, then Impact stats. Impact sits under the media so the stats read after the feature is shown, while still inside the Overview (Mike) |
 | 2026-12-04 | Home intro: portrait moved to the right so the name and bio start on the same left edge as the project spotlights |
+| 2026-12-04 | Content width narrowed to 1024px (was ~1185px at 1440) for a more focused column, referencing designbymurphy.com |

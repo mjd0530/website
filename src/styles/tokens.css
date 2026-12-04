@@ -88,7 +88,7 @@
 
   /* ── Layout ─────────────────────────────────────────────── */
   --gutter: 1rem; /* mobile 16 */
-  --content-max: 91rem; /* 1456: 1440 frame with 120 gutters → ~1200 content */
+  --content-max: 64rem; /* 1024 of content, gutters outside it (was ~1185 at 1440) */
   --rail-width: 11.5rem; /* 184, left rail in the reference */
   --rail-gap: clamp(2.5rem, 5.5vw, 5rem); /* → 80 at 1440 */
   --card-gap: clamp(1rem, 0.6rem + 1.6vw, 2rem); /* 16 → 32 */
