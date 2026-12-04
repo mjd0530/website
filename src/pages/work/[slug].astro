@@ -6,6 +6,7 @@ import Video from '../../components/primitives/Video.astro';
 import MetaList from '../../components/patterns/MetaList.astro';
 import StatGrid from '../../components/patterns/StatGrid.astro';
 import TOC from '../../components/patterns/TOC.astro';
+import CaseStudySection from '../../components/sections/CaseStudySection.astro';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
@@ -42,6 +43,11 @@ const { Content } = await render(project);
 const [subtitleBefore, ...rest] = subtitleLink ? subtitle.split(subtitleLink.text) : [subtitle];
 const subtitleAfter = rest.join(subtitleLink?.text ?? '');
 
+// Impact stats render as their own section, so the TOC must list it
+if (impact && !sections.some((s) => s.id === 'impact')) {
+  throw new Error(`${project.id}: has impact stats, so sections must include { id: impact }`);
+}
+
 const meta = [
   { label: 'Role', value: role },
   ...(awards ? [{ label: 'Awards', value: awards }] : []),
@@ -65,9 +71,10 @@ const meta = [
           {subtitleLink ? (
             <>
               {subtitleBefore}
-              <a href={subtitleLink.href}>
+              <a href={subtitleLink.href} target="_blank" rel="noopener noreferrer">
                 {subtitleLink.text}
                 {subtitleLink.label && <span class="visually-hidden">: {subtitleLink.label}</span>}
+                <span class="visually-hidden"> (opens in a new tab)</span>
                 <span aria-hidden="true">&nbsp;↗</span>
               </a>
               {subtitleAfter}
@@ -80,14 +87,6 @@ const meta = [
         {intro?.map((para) => (
           <p>{para}</p>
         ))}
-        {impact && (
-          <section class="impact" aria-labelledby="impact-title">
-            <h2 id="impact-title" class="meta">
-              Impact
-            </h2>
-            <StatGrid items={impact} tone="accent" />
-          </section>
-        )}
         <MetaList items={meta} />
         {video ? (
           <Video {...video} ratio="16 / 9" />
@@ -95,6 +94,12 @@ const meta = [
           <Media {...hero} ratio="950 / 528" priority sizes="(min-width: 64em) 66vw, 100vw" />
         )}
       </header>
+      {impact && (
+        <CaseStudySection id="impact">
+          <h2>Impact</h2>
+          <StatGrid items={impact} tone="accent" />
+        </CaseStudySection>
+      )}
       <div class="content">
         <Content />
       </div>
@@ -165,17 +170,6 @@ const meta = [
     margin-block-start: calc(var(--space-2) * -1);
   }
 
-  .impact {
-    display: grid;
-    gap: var(--space-3);
-    margin-block-start: var(--space-4);
-  }
-
-  .impact h2 {
-    font-family: var(--font-text);
-    letter-spacing: normal;
-  }
-
   .cs-header :global(.media),
   .cs-header :global(.video) {
     margin-block-start: var(--space-5);
@@ -215,6 +209,7 @@ const meta = [
 
   .next-title {
     font-family: var(--font-display);
+    font-weight: var(--weight-display);
     font-size: var(--text-h1);
     line-height: var(--leading-tight);
     letter-spacing: var(--tracking-display);

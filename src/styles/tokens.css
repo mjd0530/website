@@ -36,12 +36,14 @@
   --yellow-300: #ffd84d;
 
   /* ── Typography ─────────────────────────────────────────── */
-  --font-display: 'Instrument Serif', Georgia, 'Times New Roman', serif;
-  --font-text: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* One family: Geist for headings and text, Geist Mono for labels (2026-12-04) */
+  --font-text: 'Geist Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: var(--font-text);
   --font-mono: 'Geist Mono Variable', ui-monospace, 'SF Mono', Menlo, monospace;
 
   /* Fluid between 375px and 1440px viewports */
   --text-display: clamp(2.25rem, 1.55rem + 3vw, 3.5rem); /* 36 → 56, reserved */
+  --text-hero: clamp(2.25rem, 1.4rem + 3.6vw, 4rem); /* 36 → 64, home statement */
   --text-h1: clamp(1.875rem, 1.57rem + 1.31vw, 2.75rem); /* 30 → 44, page / case study title */
   --text-h2: clamp(
     1.5rem,
@@ -57,7 +59,8 @@
   --text-label: 0.8125rem; /* 13, Role / Scope / Awards labels */
   --text-meta: var(--text-label);
 
-  --tracking-display: -0.01em;
+  --weight-display: 600;
+  --tracking-display: -0.03em;
 
   --leading-tight: 1.1;
   --leading-heading: 1.2;
@@ -86,7 +89,7 @@
 
   /* ── Layout ─────────────────────────────────────────────── */
   --gutter: 1rem; /* mobile 16 */
-  --content-max: 91rem; /* 1456: 1440 frame with 120 gutters → ~1200 content */
+  --content-max: 64rem; /* 1024 of content, gutters outside it (was ~1185 at 1440) */
   --rail-width: 11.5rem; /* 184, left rail in the reference */
   --rail-gap: clamp(2.5rem, 5.5vw, 5rem); /* → 80 at 1440 */
   --card-gap: clamp(1rem, 0.6rem + 1.6vw, 2rem); /* 16 → 32 */
@@ -150,6 +153,7 @@
   --color-border-subtle: var(--slate-200);
   --color-border: var(--slate-500);
   --color-accent: var(--violet-600);
+  --color-on-accent: var(--white); /* 7.9:1 on violet-600 */
   --color-focus: var(--violet-600);
 }
 
@@ -166,6 +170,7 @@
   --color-border-subtle: var(--ink-800);
   --color-border: var(--ink-500);
   --color-accent: var(--violet-300);
+  --color-on-accent: var(--ink-950); /* 8.3:1 on violet-300 */
   --color-focus: var(--violet-300);
   /* Full-screen viewer: frosted ink to match the dark page */
   --color-scrim: rgb(12 14 21 / 0.7); /* ink-950 */
@@ -192,6 +197,7 @@
   --color-border-subtle: var(--white);
   --color-border: var(--white);
   --color-accent: var(--yellow-300);
+  --color-on-accent: var(--black); /* 15.2:1 on yellow-300 */
   --color-focus: var(--yellow-300);
   --focus-width: 4px;
   --color-scrim: var(--black);

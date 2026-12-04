@@ -3,58 +3,40 @@ import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { profiles } from '../data/site';
 import ProjectSpotlight from '../components/sections/ProjectSpotlight.astro';
+import Button from '../components/primitives/Button.astro';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
   (a, b) => a.data.order - b.data.order,
 );
+const first = projects[0];
 ---
 
 <BaseLayout
   title="Mike DeMar"
-  description="Mike DeMar is a UX design leader in the Raleigh-Durham area of North Carolina, leading a team of UX designers at Lenovo."
+  description="Mike DeMar is a Lead UX Designer at Lenovo in Raleigh-Durham, NC, designing at the intersection of hardware, software, and AI."
 >
   <div class="container home">
-    <section class="intro rail-layout" aria-labelledby="intro-title">
+    <section class="intro" aria-labelledby="intro-title">
+      <p class="hello">Hi, I'm Mike DeMar</p>
+      <h1 id="intro-title">I design at the intersection of hardware, software, and AI.</h1>
       <Image
         class="portrait"
         src={portrait}
         alt="Mike DeMar smiling, wearing glasses and a plaid shirt, with autumn leaves behind him"
-        widths={[128, 192, 368]}
-        sizes="(min-width: 64em) 184px, (min-width: 40em) 96px, 64px"
+        widths={[160, 384, 512]}
+        sizes="(min-width: 64em) 256px, (min-width: 40em) 192px, 96px"
         loading="eager"
       />
-      <h1 id="intro-title">Hi, I'm Mike DeMar</h1>
-      <div class="bio">
-        <p class="lead">
-          I'm a UX design leader based in the Raleigh-Durham area of North Carolina.
-        </p>
-        <p>
-          I specialize in product design and human-centered experiences, with a particular interest
-          in how hardware, software, design systems, and emerging technologies come together to
-          create meaningful products and experiences that make a positive difference in people's
-          lives.
-        </p>
-        <p>I'm currently a Lead UX Designer at Lenovo.</p>
-        <ul class="social" aria-label="Elsewhere">
-          <li>
-            <a href={profiles.linkedin}>
-              LinkedIn<span aria-hidden="true">&nbsp;↗</span>
-            </a>
-          </li>
-          <li>
-            <a href={profiles.dribbble}>
-              Dribbble<span aria-hidden="true">&nbsp;↗</span>
-            </a>
-          </li>
-          <li>
-            <a href={profiles.x}>
-              X<span aria-hidden="true">&nbsp;↗</span>
-            </a>
-          </li>
-        </ul>
-      </div>
+      <p class="bio">
+        I'm a Lead UX Designer at Lenovo, guiding a team while staying hands-on. Since 2008 I've
+        taken products from early concepts to shipped hardware and software.
+      </p>
+      {first && (
+        <Button class="to-work" href={`#project-${first.id}`}>
+          See my work<span aria-hidden="true">→</span>
+        </Button>
+      )}
     </section>
 
     {projects.map((p) => (
@@ -70,23 +52,39 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
     padding-block: var(--space-6) 0;
   }
 
-  /* Mobile: small portrait beside the name, bio below */
+  /*
+   * Hero intro. Mobile: natural height, one column: portrait on top, then the name
+   * label, statement, bio and button. Tablet and up: a tall band (about 80% of the window,
+   * so the first project peeks in below) with the text on the left edge, in line
+   * with the spotlights, and a large portrait on the right.
+   */
   .intro {
-    grid-template-columns: auto minmax(0, 1fr);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: var(--space-5) var(--space-4);
     align-items: center;
   }
 
+  .hello {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: var(--text-subtitle);
+    font-weight: 500;
+    color: var(--color-text-muted);
+  }
+
   .intro h1 {
-    grid-column: 2;
-    grid-row: 1;
-    font-size: var(--text-h1);
+    grid-column: 1 / -1;
+    font-size: var(--text-hero);
+    line-height: var(--leading-tight);
+    max-width: 18ch;
   }
 
   .portrait {
-    grid-column: 1;
+    grid-column: 1 / -1;
     grid-row: 1;
-    width: 4rem;
+    width: 6rem;
+    margin-block-end: calc(var(--space-2) * -1);
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
@@ -101,78 +99,46 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
 
   .bio {
     grid-column: 1 / -1;
-    display: grid;
-    gap: var(--space-4);
-    max-width: var(--measure);
-    line-height: var(--leading-body);
-  }
-
-  .bio .lead {
+    max-width: 60ch;
     font-size: var(--text-subtitle);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
   }
 
-  .social {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-5);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    font-size: var(--text-ui);
+  .intro :global(.to-work) {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-block-start: var(--space-2);
   }
 
-  /* Same treatment as "View case study" in the spotlights */
-  .social a {
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .social a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-
-  :global([data-theme='contrast']) .social a {
-    text-decoration: underline;
-  }
-
-  /* Tablet and up: portrait on its own column, name and bio beside it */
   @media (min-width: 40em) {
     .intro {
-      grid-template-columns: 6rem minmax(0, 1fr);
-      align-items: start;
+      min-height: 66svh;
+      align-content: center;
+      column-gap: var(--rail-gap);
       row-gap: var(--space-5);
     }
 
-    .portrait {
-      width: 6rem;
-      grid-row: 1 / span 2;
+    .hello,
+    .intro h1,
+    .bio,
+    .intro :global(.to-work) {
+      grid-column: 1;
+      grid-row: auto;
     }
 
-    .bio {
+    .portrait {
       grid-column: 2;
+      grid-row: 1 / span 4;
+      align-self: center;
+      width: 12rem;
+      margin-block-end: 0;
     }
   }
 
-  /* Desktop: portrait sits in the same rail the spotlights use, so the intro and
-     the project text below line up on one edge */
   @media (min-width: 64em) {
-    .intro {
-      grid-template-columns: var(--rail-width) minmax(0, 1fr);
-      /* The shared rail gap, so the intro text starts on the same edge as the
-         spotlight images below */
-      column-gap: var(--rail-gap);
-    }
-
     .portrait {
-      width: var(--rail-width);
-    }
-
-    .intro h1 {
-      font-size: var(--text-display);
+      width: 16rem;
     }
   }
 </style>

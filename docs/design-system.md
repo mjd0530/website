@@ -30,6 +30,7 @@ Ratios are measured against every surface and wash stop in that theme; the worst
 | `--color-text` | #000000 | #f3f5f9 | #ffffff | 18.2 / 16.1 / 21 | 7:1 |
 | `--color-text-muted` | #5f6470 | #a6adbb | #ffffff | 5.3 / 7.8 / 21 | 4.5:1 |
 | `--color-accent` (links) | #4b35c9 | #a99bff | #ffd84d | 6.9 / 7.4 / 15.2 | 4.5:1 |
+| `--color-on-accent` (text on accent fills) | #ffffff | #0c0e15 | #000000 | 7.9 / 8.3 / 15.2 on accent | 4.5:1 |
 | `--color-focus` | #4b35c9 | #a99bff | #ffd84d (4px ring) | 6.9 / 7.4 / 15.2 | 3:1 |
 | `--color-border` (controls) | #7c8598 | #6c7589 | #ffffff | 3.3 / 3.8 / 21 | 3:1 |
 | `--color-border-subtle` (card hairline) | #e2e8f0 | #262c3c | #ffffff | decorative | Cards are identified by content, not edges; in HC they get full white edges |
@@ -45,15 +46,16 @@ The accent is violet, taken from the project cover art, rather than the legacy b
 - **High contrast** is its own design: flat black, white text and edges, yellow accent and focus, a 4px focus ring, underlined links, no wash. It also respects `forced-colors: active`.
 
 ## Typography
-Families: Instrument Serif (display: h1, h2), Instrument Sans (everything else). Geist Mono is still loaded, but **no token uses it**: the reference labels are gray sans. Whether to remove it is still open.
+Families (changed 2026-12-04): **Geist** for everything, with display headings (h1, h2, pull quotes, stat values, Next project) at `--weight-display` 600 and `--tracking-display` -0.03em. `--font-display` is an alias of `--font-text`, so a future display face is a one-token change. **Geist Mono** sets resume dates and other tabular figures; the reference labels stay gray sans.
 
 Sizes are fluid between 375px and 1440px viewports.
 
 | Token | Use (from the reference) | Mobile → desktop | Family | Line height |
 | --- | --- | --- | --- | --- |
-| `--text-display` | Reserved for a future hero | 36 → 56px | Serif | 1.1 |
-| `--text-h1` | Page / case-study title | 30 → 44px | Serif | 1.1 |
-| `--text-h2` | "Work", intro name, section heads ("Challenge") | 24 → 28px | Serif | 1.2 |
+| `--text-display` | Reserved for a future hero | 36 → 56px | Sans 600 | 1.1 |
+| `--text-hero` | Home hero statement (h1) | 36 → 64px | Sans 600 | 1.1 |
+| `--text-h1` | Page / case-study title | 30 → 44px | Sans 600 | 1.1 |
+| `--text-h2` | "Work", intro name, section heads ("Challenge") | 24 → 28px | Sans 600 | 1.2 |
 | `--text-h3` | Sub-sections | 20 → 22px | Sans 600 | 1.2 |
 | `--text-h4` | Minor heads | 17 → 18px | Sans 600 | 1.2 |
 | `--text-subtitle` | Gray "Headline" under titles (`.subtitle`) | 18 → 20px | Sans, muted | 1.2 |
@@ -62,7 +64,7 @@ Sizes are fluid between 375px and 1440px viewports.
 | `--text-small` | Captions | 15px | Sans | 1.4 |
 | `--text-label` (`--text-meta`) | Role / Scope / Awards labels (`.meta`) | 13px | Sans, muted | 1.3 |
 
-- Serif headings use `--tracking-display` (-0.01em).
+- Display headings use `--weight-display` (600) and `--tracking-display` (-0.03em).
 - Measure: `--measure` 70ch for prose. Images run the full column width.
 - **Deviation from the reference:** body copy in the frames is about 15px with tight leading. We use 17–18px at 1.55, per the accessibility and readability standard in CLAUDE.md.
 
@@ -71,7 +73,7 @@ Sizes are fluid between 375px and 1440px viewports.
 | --- | --- | --- |
 | `--space-1` … `--space-12` | 4, 8, 12, 16, 24, 32, 48, 64, 96, 128, 160, 192px | 4px base |
 | `--gutter` | 16 (mobile) · 32 (tablet ≥ 640) · fluid to 120px (desktop ≥ 1024) | 120px margins in the 1440 frame |
-| `--content-max` | 91rem (1456px) | ~1200px of content at 1440 |
+| `--content-max` | 64rem (1024px) | Content width; `.container` adds the gutters outside it. Narrowed 2026-12-04 from ~1185px at 1440, after designbymurphy.com (~1020px) |
 | `--rail-width` | 184px | Left rail in the reference |
 | `--rail-gap` | fluid → 80px | Rail-to-content gap |
 | `--card-gap` | 16 → 32px | Card grid gap |

@@ -1,8 +1,8 @@
 ---
 /**
  * One research study in a case study: the question it set out to answer, set
- * like a pull statement (display face, accent rule), then a meta line (method,
- * date, who) and two short parts, what we saw and what changed.
+ * like a pull statement (display face) with a meta line (method, date, who),
+ * both behind an accent rule, then two short parts, what we saw and what changed.
  * Used in MDX under a "### …research" subsection, so the question is an h4.
  */
 interface Props {
@@ -16,8 +16,10 @@ const { question, meta, saw, changed } = Astro.props;
 ---
 
 <section class="study">
-  <h4>{question}</h4>
-  <p class="meta">{meta}</p>
+  <header>
+    <h4>{question}</h4>
+    <p class="meta">{meta}</p>
+  </header>
   <dl>
     <div>
       <dt class="meta">What we saw</dt>
@@ -34,6 +36,13 @@ const { question, meta, saw, changed } = Astro.props;
   .study {
     display: grid;
     gap: var(--space-2);
+  }
+
+  /* The accent rule marks only the question and its meta line; the findings
+     below are indented to line up with the question's text */
+  header {
+    display: grid;
+    gap: var(--space-2);
     padding-block: var(--space-1);
     padding-inline-start: var(--space-5);
     border-inline-start: 3px solid var(--color-accent);
@@ -42,7 +51,7 @@ const { question, meta, saw, changed } = Astro.props;
   h4 {
     font-family: var(--font-display);
     font-size: var(--text-h2);
-    font-weight: 400;
+    font-weight: var(--weight-display);
     line-height: var(--leading-heading);
     letter-spacing: var(--tracking-display);
   }
@@ -51,6 +60,8 @@ const { question, meta, saw, changed } = Astro.props;
     display: grid;
     gap: var(--space-4);
     margin: var(--space-3) 0 0;
+    /* Header's rule width + padding, so the text edges match */
+    padding-inline-start: calc(3px + var(--space-5));
   }
 
   @media (min-width: 48em) {

@@ -5,7 +5,7 @@ _Last updated: 2026-11-09_
 ## Pages
 | URL | Page | Template | Content |
 | --- | --- | --- | --- |
-| `/` | Home | PageLayout | Left rail: intro (name, portrait, Cary line, philosophy, current role). Right: "Work" 2×2 project card grid, then one ProjectSpotlight per project |
+| `/` | Home | PageLayout | Hero (name label, point-of-view statement as h1, bio, "See my work" link, portrait on the right), then one ProjectSpotlight per project |
 | `/work/` | Work | PageLayout | All projects, featured first |
 | `/work/tap-to-launch/` | Case study | CaseStudyLayout | Tap to Launch (was `/work/magic-move/`, which redirects here) |
 | `/work/hello-design-system/` | Case study | CaseStudyLayout | Hello Design System |
@@ -35,7 +35,7 @@ role: Lead UX Designer              # required
 scope: [Strategy, Research]         # required; shown as "Focus", joined with ·
 awards: "…"                         # optional
 team: "…"                           # optional
-impact:                             # optional, 0–4
+impact:                             # optional, 0–4; rendered as the Impact section after the overview
   - { value: "40%", label: "Faster UI build time" }
 # Image slots: src optional while assets are gathered (placeholder tile shown)
 cover: { src: ./cover.png, alt: "…", label: "…" }
@@ -53,22 +53,24 @@ video:                              # optional; replaces the hero image, never a
   captions: /media/<slug>/<name>.vtt  # required if there is speech
 sections:                           # TOC; each id needs a <CaseStudySection id>
   - { id: overview, label: Overview }   # overview = the page header
-  - { id: impact, label: Impact }
+  - { id: impact, label: Impact }       # required when impact stats exist; the layout renders it, not the MDX
+  - { id: challenge, label: Challenge }
 featured: true
 order: 1
 status: public                      # public | archive
 ```
 
 ### Body sections
-Each group is a `<CaseStudySection id="…">` wrapping one or more `##` headings; the table of contents comes from the `sections` frontmatter, and a test checks every entry has a matching section. Overview is the page header.
+Each group is a `<CaseStudySection id="…">` wrapping one or more `##` headings; the table of contents comes from the `sections` frontmatter, and a test checks every entry has a matching section. Overview is the page header, and Impact is rendered by the layout from the `impact` stats; don't add a `<CaseStudySection id="impact">` in the MDX.
 1. Overview
-2. Challenge and opportunity
-3. Role and responsibilities
-4. Research and discovery
-5. Strategy and approach
-6. Explorations
-7. Final designs
-8. Outcomes and impact
+2. Impact (stats)
+3. Challenge and opportunity
+4. Role and responsibilities
+5. Research and discovery
+6. Strategy and approach
+7. Explorations
+8. Final designs
+9. Outcomes and impact
 
 **Skim mode:** content wrapped in `<Summary>` stays visible when the reader chooses Skim. Full is the default, so the page works without JS.
 

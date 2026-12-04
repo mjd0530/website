@@ -7,7 +7,8 @@ export const primaryNav = [
   { label: 'Contact', href: '/contact/' },
 ];
 
-// TODO(mike): add a public contact email if you want one listed.
+export const email = 'mjd0530@gmail.com';
+
 export const profiles = {
   linkedin: 'https://www.linkedin.com/in/mikedemar/',
   dribbble: 'https://dribbble.com/mikedemar',
@@ -15,6 +16,7 @@ export const profiles = {
 };
 
 export const footerLinks = [
+  { label: 'Email', href: `mailto:${email}` },
   { label: 'LinkedIn', href: profiles.linkedin },
   { label: 'Dribbble', href: profiles.dribbble },
   { label: 'X', href: profiles.x },

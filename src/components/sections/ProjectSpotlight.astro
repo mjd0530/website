@@ -6,6 +6,7 @@
  * images become a swipe row.
  */
 import Media from '../primitives/Media.astro';
+import Button from '../primitives/Button.astro';
 import type { CollectionEntry } from 'astro:content';
 
 interface Props {
@@ -25,10 +26,10 @@ const headingId = `spotlight-${project.id}`;
     <h2 id={headingId}>{title}</h2>
     <p class="subtitle">{subtitle}</p>
     <p class="summary">{summary}</p>
-    <a class="more" href={href}>
+    <Button variant="secondary" class="more" href={href}>
       View case study<span class="visually-hidden">: {title}</span>
-      <span aria-hidden="true">&nbsp;→</span>
-    </a>
+      <span aria-hidden="true">→</span>
+    </Button>
   </div>
   <div class="images">
     {/* Images are a second, larger target for the same case study link: hidden
@@ -85,23 +86,11 @@ const headingId = `spotlight-${project.id}`;
     line-height: var(--leading-body);
   }
 
-  .more {
+  /* Tighter padding so the label fits the 184px rail on one line */
+  .text :global(.button.more) {
     justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    font-size: var(--text-ui);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .more:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-
-  :global([data-theme='contrast']) .more {
-    text-decoration: underline;
+    margin-block-start: var(--space-2);
+    padding-inline: var(--space-4);
   }
 
   .images {

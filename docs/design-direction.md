@@ -10,7 +10,7 @@ Two desktop frames at 1440px: `home page.png` (1440×1554) and `subpage.png` (14
 ### What the designs establish
 - **Two-column shell.** A left rail (x 120–305) and a wide content column (x 384–1335, about 950px). A gutter of about 80px sits between them; margins are 120px left and about 105px right.
 - **Top nav.** Text links Home · About · Resume, top-left. The active page is bold; there is no underline or pill. The designs show no logo, theme switcher, Work or Contact link.
-- **Typography.** A condensed, high-contrast serif for names and headings, consistent with Instrument Serif (as decided). A neutral grotesk for body and nav, consistent with Instrument Sans, at about 16px. Gray sans labels (Role, Scope, Awards) and a gray sans subtitle ("Headline"). Nothing in the designs uses a monospace face.
+- **Typography.** A condensed, high-contrast serif for names and headings (superseded 2026-12-04: headings are Geist 600, see Typography below). A neutral grotesk for body and nav, consistent with Instrument Sans, at about 16px. Gray sans labels (Role, Scope, Awards) and a gray sans subtitle ("Headline"). Nothing in the designs uses a monospace face.
 - **Surface.** A very pale blue-lavender wash with soft, blotchy gradients across the whole page, and black text. All color comes from the project imagery (Lenovo magenta/purple gradients); the UI chrome stays neutral.
 - **Cards.** White fill, a hairline border, a large radius (~28px), and generous size (458×258 on a 2-up grid with a 32px gap; a 950px-wide single hero).
 
@@ -45,7 +45,7 @@ Mike asked for a proposal for tablet and mobile, since the reference frames are 
 | --- | --- | --- | --- |
 | Gutters | 120px at 1440 (fluid `clamp(24px, 8vw, 120px)`) | 32px | 16px |
 | Nav | Text links left, theme button right | Same | Same 4 links inline (they fit at 360px); wrap to two lines only under ~340px or at high zoom. No hamburger: four short links don't need hiding. Theme button becomes icon-only. |
-| Home intro | Full-width band above the spotlights: rail-width (184px) portrait in the rail, display-size name and bio in the content column on the same edge as the spotlight images | 96px portrait left, name and the three paragraphs right | Stacked: 64px portrait beside the name, paragraphs below |
+| Home intro (hero) | A tall band, at least 66% of the window, so the first project peeks in below. Small gray "Hi, I'm Mike DeMar" label, the point-of-view statement as the h1 at `--text-hero`, gray bio, "See my work ↓" anchor to the first project; text on the left edge in line with the spotlight titles, 256px portrait on the right, centred | Same, 192px portrait | Natural height: label with a 72px portrait beside it, statement and bio full width |
 | Work grid | Removed 2026-11-17 (Mike: the cards only jumped to the spotlights and repeated their images) | — | — |
 | Spotlight | Rail text left; hero over two 2-up images right | Text above images; hero full width, 2-up below | Text above images; hero, then the two images as a swipe row |
 | Case study nav | Left rail: Back plus section list, sticky | "← Back" above the title; sticky "On this page" bar under the nav that expands to the section list | Same as tablet |
@@ -66,9 +66,11 @@ Outcome-first calm, plus a systems designer's annotation layer.
 ## Typography (decided 2026-11-09)
 | Role | Family | Notes |
 | --- | --- | --- |
-| Display | Instrument Serif | Hero line, page and case-study titles |
-| Text | Instrument Sans (variable) | Body, UI, nav |
-| Meta | Geist Mono | Labels, metadata, captions |
+| Display | Geist (variable) 600, -0.03em | Hero line, page and case-study titles, pull quotes, stats |
+| Text | Geist (variable) | Body, UI, nav |
+| Meta | Geist Mono | Resume dates, tabular figures |
+
+**Changed 2026-12-04:** Mike found Instrument Serif too traditional and asked for a modern sans. Compared Instrument Sans (tighter, heavier), Geist, Inter Tight, Schibsted Grotesk and Bricolage Grotesque on the intro line; chose **Geist** so the site is one family with Geist Mono. Pairing a second sans with Instrument Sans was rejected as a near-miss pairing; Inter Tight as too template-like.
 
 Poppins and Roboto were considered and rejected: both read as template defaults and are weaker for long-form reading.
 
@@ -101,3 +103,9 @@ Poppins and Roboto were considered and rejected: both read as template defaults 
 | 2026-11-10 | Home: every project gets a spotlight below the 2×2 grid, in the Magic Move pattern |
 | 2026-11-10 | Mobile and tablet layout approved (see Responsive layout) |
 | 2026-11-19 | High-contrast theme paused; the Theme dropdown is replaced by a sun/moon light ⇄ dark toggle at the right of the header (Mike) |
+| 2026-12-04 | Type: Instrument Serif + Instrument Sans replaced by Geist (headings 600, -0.03em) for a modern sans; one family with Geist Mono |
+| 2026-12-04 | Case study header order: title, subtitle, summary, Role / Awards / Focus (one row each), hero image or video, then Impact stats. Impact sits under the media so the stats read after the feature is shown, while still inside the Overview (Mike) |
+| 2026-12-04 | Home intro: portrait moved to the right so the name and bio start on the same left edge as the project spotlights |
+| 2026-12-04 | Content width narrowed to 1024px (was ~1185px at 1440) for a more focused column, referencing designbymurphy.com |
+| 2026-12-04 | Home intro becomes a hero: statement first, work just below the fold on tablet and desktop with a peek of the first project and a "See my work" link. Mobile stays compact. Inspired by designbymurphy.com. TODO(mike): final headline wording |
+| 2026-12-04 | Impact becomes its own case-study section (h2, in the TOC) right after the overview, instead of a small label under the hero media. Challenge gets its own `challenge` id (Mike) |
