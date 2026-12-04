@@ -6,6 +6,7 @@ import Video from '../../components/primitives/Video.astro';
 import MetaList from '../../components/patterns/MetaList.astro';
 import StatGrid from '../../components/patterns/StatGrid.astro';
 import TOC from '../../components/patterns/TOC.astro';
+import CaseStudySection from '../../components/sections/CaseStudySection.astro';
 
 export async function getStaticPaths() {
   const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
@@ -41,6 +42,11 @@ const { Content } = await render(project);
 // Split the subtitle around its linked phrase, if it has one
 const [subtitleBefore, ...rest] = subtitleLink ? subtitle.split(subtitleLink.text) : [subtitle];
 const subtitleAfter = rest.join(subtitleLink?.text ?? '');
+
+// Impact stats render as their own section, so the TOC must list it
+if (impact && !sections.some((s) => s.id === 'impact')) {
+  throw new Error(`${project.id}: has impact stats, so sections must include { id: impact }`);
+}
 
 const meta = [
   { label: 'Role', value: role },
@@ -87,15 +93,13 @@ const meta = [
         ) : (
           <Media {...hero} ratio="950 / 528" priority sizes="(min-width: 64em) 66vw, 100vw" />
         )}
-        {impact && (
-          <section class="impact" aria-labelledby="impact-title">
-            <h2 id="impact-title" class="meta">
-              Impact
-            </h2>
-            <StatGrid items={impact} tone="accent" />
-          </section>
-        )}
       </header>
+      {impact && (
+        <CaseStudySection id="impact">
+          <h2>Impact</h2>
+          <StatGrid items={impact} tone="accent" />
+        </CaseStudySection>
+      )}
       <div class="content">
         <Content />
       </div>
@@ -164,17 +168,6 @@ const meta = [
 
   .cs-header h1 + .subtitle {
     margin-block-start: calc(var(--space-2) * -1);
-  }
-
-  .impact {
-    display: grid;
-    gap: var(--space-3);
-    margin-block-start: var(--space-4);
-  }
-
-  .impact h2 {
-    font-family: var(--font-text);
-    letter-spacing: normal;
   }
 
   .cs-header :global(.media),

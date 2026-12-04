@@ -45,7 +45,7 @@ Mike asked for a proposal for tablet and mobile, since the reference frames are 
 | --- | --- | --- | --- |
 | Gutters | 120px at 1440 (fluid `clamp(24px, 8vw, 120px)`) | 32px | 16px |
 | Nav | Text links left, theme button right | Same | Same 4 links inline (they fit at 360px); wrap to two lines only under ~340px or at high zoom. No hamburger: four short links don't need hiding. Theme button becomes icon-only. |
-| Home intro | Full-width band above the spotlights: display-size name and bio on the left edge, in line with the spotlight titles; 160px portrait on the right, vertically centred on the text, ending on the spotlight images' right edge | Name and bio left, 128px portrait right | 64px portrait to the right of the name, bio full width below |
+| Home intro (hero) | A tall band, at least 66% of the window, so the first project peeks in below. Small gray "Hi, I'm Mike DeMar" label, the point-of-view statement as the h1 at `--text-hero`, gray bio, "See my work ↓" anchor to the first project; text on the left edge in line with the spotlight titles, 256px portrait on the right, centred | Same, 192px portrait | Natural height: label with a 72px portrait beside it, statement and bio full width |
 | Work grid | Removed 2026-11-17 (Mike: the cards only jumped to the spotlights and repeated their images) | — | — |
 | Spotlight | Rail text left; hero over two 2-up images right | Text above images; hero full width, 2-up below | Text above images; hero, then the two images as a swipe row |
 | Case study nav | Left rail: Back plus section list, sticky | "← Back" above the title; sticky "On this page" bar under the nav that expands to the section list | Same as tablet |
@@ -107,3 +107,5 @@ Poppins and Roboto were considered and rejected: both read as template defaults 
 | 2026-12-04 | Case study header order: title, subtitle, summary, Role / Awards / Focus (one row each), hero image or video, then Impact stats. Impact sits under the media so the stats read after the feature is shown, while still inside the Overview (Mike) |
 | 2026-12-04 | Home intro: portrait moved to the right so the name and bio start on the same left edge as the project spotlights |
 | 2026-12-04 | Content width narrowed to 1024px (was ~1185px at 1440) for a more focused column, referencing designbymurphy.com |
+| 2026-12-04 | Home intro becomes a hero: statement first, work just below the fold on tablet and desktop with a peek of the first project and a "See my work" link. Mobile stays compact. Inspired by designbymurphy.com. TODO(mike): final headline wording |
+| 2026-12-04 | Impact becomes its own case-study section (h2, in the TOC) right after the overview, instead of a small label under the hero media. Challenge gets its own `challenge` id (Mike) |

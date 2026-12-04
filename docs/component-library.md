@@ -80,4 +80,4 @@ Example: <ComponentName … />
 | --- | --- |
 | BaseLayout | `<head>`, SEO/OG meta, fonts, theme bootstrap script, header/footer, View Transitions. **Built (Phase 4, bare).** Props: `title: string`, `description: string`. Slot: default (inside `<main id="main">`). Renders skip link, SiteHeader (current = `Astro.url.pathname`) and SiteFooter on every page; canonical URL. View Transitions still to come. |
 | PageLayout | Standard page |
-| CaseStudyLayout | Built inline in `src/pages/work/[slug].astro` for now: rail (Back + TOC), header (title, subtitle, summary, MetaList of Role / Awards / Focus, hero image or video, Impact StatGrid), MDX body. Extract when a second template needs it. NextProject still to come. |
+| CaseStudyLayout | Built inline in `src/pages/work/[slug].astro` for now: rail (Back + TOC), header (title, subtitle, summary, MetaList of Role / Awards / Focus, hero image or video), then an **Impact** CaseStudySection (h2 + StatGrid) rendered from the `impact` frontmatter, then the MDX body. The build fails if a project has `impact` stats but no `{ id: impact }` in `sections`. Extract when a second template needs it. NextProject still to come. |
