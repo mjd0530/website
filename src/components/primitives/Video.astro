@@ -16,7 +16,7 @@ interface Props {
   title: string;
   /** Public path to a WebVTT captions file (needed when there is speech) */
   captions?: string;
-  /** One visible sentence under the video: what it is and why it matters */
+  /** One visible sentence under the video, after the title as a lead-in: what it is and why it matters */
   summary?: string;
   /** Plain-text description of what the video shows */
   description?: string;
@@ -75,7 +75,11 @@ const descId = description ? `video-desc-${Math.random().toString(36).slice(2, 8
       </span>
     </button>
   </div>
-  {summary && <figcaption class="summary">{summary}</figcaption>}
+  {summary && (
+    <figcaption class="summary">
+      <strong>{title}.</strong> {summary}
+    </figcaption>
+  )}
   {description && (
     <details class="description">
       <summary>
@@ -198,11 +202,18 @@ const descId = description ? `video-desc-${Math.random().toString(36).slice(2, 8
     }
   }
 
+  /* Same caption as Gallery: close under the frame, title as a lead-in, one muted line */
   .summary {
-    margin-block-start: var(--space-3);
+    margin-block-start: var(--space-2);
     font-size: var(--text-small);
+    line-height: var(--leading-body);
     color: var(--color-text-muted);
     max-width: var(--measure);
+  }
+
+  .summary strong {
+    font-weight: 500;
+    color: var(--color-text);
   }
 
   .summary + .description {
@@ -210,8 +221,8 @@ const descId = description ? `video-desc-${Math.random().toString(36).slice(2, 8
   }
 
   .description {
-    margin-block-start: var(--space-3);
-    font-size: var(--text-ui);
+    margin-block-start: var(--space-2);
+    font-size: var(--text-small);
   }
 
   .description summary {
