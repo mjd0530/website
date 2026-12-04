@@ -13,6 +13,7 @@ import {
   skills,
   pdfPath,
 } from '../data/resume';
+import Button from '../components/primitives/Button.astro';
 ---
 
 <BaseLayout
@@ -39,12 +40,12 @@ import {
           <li class="print-only">linkedin.com/in/mikedemar</li>
         </ul>
         <p class="screen-only download">
-          <a href={pdfPath} download>
-            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <Button variant="secondary" href={pdfPath} download>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19h14"></path>
             </svg>
             Download PDF
-          </a>
+          </Button>
         </p>
       </div>
     </header>
@@ -185,34 +186,6 @@ import {
     padding: 0;
     list-style: none;
     font-size: var(--text-ui);
-  }
-
-  .download a {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-2);
-    min-height: 2.75rem;
-    padding-inline: var(--space-5);
-    border: 1px solid var(--color-border);
-    border-radius: 999px;
-    color: var(--color-text);
-    font-size: var(--text-ui);
-    text-decoration: none;
-  }
-
-  .download .icon {
-    width: 1.125rem;
-    height: 1.125rem;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.75;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .download a:hover {
-    border-color: var(--color-accent);
-    color: var(--color-accent);
   }
 
   .block h2 {

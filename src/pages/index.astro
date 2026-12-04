@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import portrait from '../assets/portrait.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectSpotlight from '../components/sections/ProjectSpotlight.astro';
+import Button from '../components/primitives/Button.astro';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
   (a, b) => a.data.order - b.data.order,
@@ -24,7 +25,7 @@ const first = projects[0];
         src={portrait}
         alt="Mike DeMar smiling, wearing glasses and a plaid shirt, with autumn leaves behind him"
         widths={[160, 384, 512]}
-        sizes="(min-width: 64em) 256px, (min-width: 40em) 192px, 72px"
+        sizes="(min-width: 64em) 256px, (min-width: 40em) 192px, 96px"
         loading="eager"
       />
       <p class="bio">
@@ -32,9 +33,9 @@ const first = projects[0];
         taken products from early concepts to shipped hardware and software.
       </p>
       {first && (
-        <a class="to-work" href={`#project-${first.id}`}>
-          See my work<span aria-hidden="true">&nbsp;↓</span>
-        </a>
+        <Button class="to-work" href={`#project-${first.id}`}>
+          See my work<span aria-hidden="true">→</span>
+        </Button>
       )}
     </section>
 
@@ -52,8 +53,8 @@ const first = projects[0];
   }
 
   /*
-   * Hero intro. Mobile: natural height; name label with a small portrait beside it,
-   * statement and bio full width. Tablet and up: a tall band (about 80% of the window,
+   * Hero intro. Mobile: natural height, one column: portrait on top, then the name
+   * label, statement, bio and button. Tablet and up: a tall band (about 80% of the window,
    * so the first project peeks in below) with the text on the left edge, in line
    * with the spotlights, and a large portrait on the right.
    */
@@ -65,8 +66,8 @@ const first = projects[0];
   }
 
   .hello {
-    grid-column: 1;
-    grid-row: 1;
+    grid-column: 1 / -1;
+    grid-row: 2;
     font-size: var(--text-subtitle);
     font-weight: 500;
     color: var(--color-text-muted);
@@ -80,9 +81,10 @@ const first = projects[0];
   }
 
   .portrait {
-    grid-column: 2;
+    grid-column: 1 / -1;
     grid-row: 1;
-    width: 4.5rem;
+    width: 6rem;
+    margin-block-end: calc(var(--space-2) * -1);
     height: auto;
     aspect-ratio: 1;
     object-fit: cover;
@@ -103,25 +105,10 @@ const first = projects[0];
     color: var(--color-text-muted);
   }
 
-  /* Same treatment as "View case study" in the spotlights */
-  .to-work {
+  .intro :global(.to-work) {
     grid-column: 1 / -1;
     justify-self: start;
-    display: inline-flex;
-    align-items: center;
-    min-height: var(--tap-target);
-    font-size: var(--text-ui);
-    color: var(--color-text);
-    text-decoration: none;
-  }
-
-  .to-work:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.3em;
-  }
-
-  :global([data-theme='contrast']) .to-work {
-    text-decoration: underline;
+    margin-block-start: var(--space-2);
   }
 
   @media (min-width: 40em) {
@@ -135,7 +122,7 @@ const first = projects[0];
     .hello,
     .intro h1,
     .bio,
-    .to-work {
+    .intro :global(.to-work) {
       grid-column: 1;
       grid-row: auto;
     }
@@ -145,6 +132,7 @@ const first = projects[0];
       grid-row: 1 / span 4;
       align-self: center;
       width: 12rem;
+      margin-block-end: 0;
     }
   }
 

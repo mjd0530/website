@@ -30,6 +30,7 @@ Ratios are measured against every surface and wash stop in that theme; the worst
 | `--color-text` | #000000 | #f3f5f9 | #ffffff | 18.2 / 16.1 / 21 | 7:1 |
 | `--color-text-muted` | #5f6470 | #a6adbb | #ffffff | 5.3 / 7.8 / 21 | 4.5:1 |
 | `--color-accent` (links) | #4b35c9 | #a99bff | #ffd84d | 6.9 / 7.4 / 15.2 | 4.5:1 |
+| `--color-on-accent` (text on accent fills) | #ffffff | #0c0e15 | #000000 | 7.9 / 8.3 / 15.2 on accent | 4.5:1 |
 | `--color-focus` | #4b35c9 | #a99bff | #ffd84d (4px ring) | 6.9 / 7.4 / 15.2 | 3:1 |
 | `--color-border` (controls) | #7c8598 | #6c7589 | #ffffff | 3.3 / 3.8 / 21 | 3:1 |
 | `--color-border-subtle` (card hairline) | #e2e8f0 | #262c3c | #ffffff | decorative | Cards are identified by content, not edges; in HC they get full white edges |

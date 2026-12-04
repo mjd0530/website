@@ -23,7 +23,7 @@ Example: <ComponentName … />
 ## Primitives — `src/components/primitives/`
 | Component | Purpose |
 | --- | --- |
-| Button | Actions; variants primary / secondary / ghost; renders `<a>` when given `href` |
+| Button | **Built.** Props: `variant?` (`primary` default, `secondary`), `href?`, `class?`, plus any `<a>`/`<button>` attribute (e.g. `download`). Renders `<a>` when given `href`, else `<button type="button">`. Pill, 44px min height, `--text-ui` 500. Primary: `--color-accent` fill with `--color-on-accent` text; hover inverts to `--color-text` fill. Secondary: transparent with a `--color-border` outline; hover turns border and text accent. 2px border in contrast; `ButtonText` border under `forced-colors`. Slotted icons (svg or an `aria-hidden` arrow) inherit `currentColor`. Used by the home hero ("See my work →", primary) and the resume Download PDF (secondary). |
 | Link | Inline and standalone links; external-link indicator |
 | Icon | Inline SVG icon set, `aria-hidden` unless labelled |
 | Logo | _Parked:_ monogram not used in v1 |
