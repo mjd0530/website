@@ -11,7 +11,7 @@ interface Item {
   src?: ImageMetadata;
   alt: string;
   label?: string;
-  /** Optional visible caption under the card: `label` in bold, then this line */
+  /** Optional visible caption under the card: `label` as a lead-in, then this line */
   text?: string;
 }
 
@@ -44,8 +44,7 @@ const many = items.length > 1;
           <figure class="item" data-item>
             <Media {...item} ratio={ratio} sizes="(min-width: 64em) 66vw, 92vw" />
             <figcaption>
-              {item.label && <strong>{item.label}</strong>}
-              <span>{text}</span>
+              {item.label && <strong>{item.label}.</strong>} <span>{text}</span>
             </figcaption>
           </figure>
         ) : (
@@ -146,27 +145,24 @@ const many = items.length > 1;
     scroll-snap-align: start;
   }
 
+  /* Caption sits close under its card and reads as one quiet line, so it belongs to the image */
   figure.item {
     display: grid;
     align-content: start;
-    gap: var(--space-3);
+    gap: var(--space-2);
     margin: 0;
   }
 
   figcaption {
-    display: grid;
-    gap: var(--space-1);
-    max-width: 52ch;
-    font-size: var(--text-ui);
+    max-width: 70ch;
+    font-size: var(--text-small);
     line-height: var(--leading-body);
+    color: var(--color-text-muted);
   }
 
   figcaption strong {
-    font-weight: 600;
-  }
-
-  figcaption span {
-    color: var(--color-text-muted);
+    font-weight: 500;
+    color: var(--color-text);
   }
 
   .controls {
