@@ -216,19 +216,21 @@ const descId = description ? `video-desc-${Math.random().toString(36).slice(2, 8
     color: var(--color-text);
   }
 
+  /* Quiet secondary toggle: label-size text tucked under the caption. The 44px
+     target overlaps the caption's bottom spacing so the gap stays small. */
   .summary + .description {
-    margin-block-start: 0;
+    margin-block-start: calc(var(--space-2) * -1);
   }
 
   .description {
     margin-block-start: var(--space-2);
-    font-size: var(--text-small);
+    font-size: var(--text-label);
   }
 
   .description summary {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
+    gap: var(--space-1);
     min-height: var(--tap-target);
     color: var(--color-text-muted);
     cursor: pointer;
@@ -236,8 +238,8 @@ const descId = description ? `video-desc-${Math.random().toString(36).slice(2, 8
 
   /* Points down when closed, up when open, so it's clear text appears below */
   .chevron {
-    width: 1rem;
-    height: 1rem;
+    width: 0.75rem;
+    height: 0.75rem;
     fill: none;
     stroke: currentColor;
     stroke-width: 1.75;
@@ -261,6 +263,7 @@ const descId = description ? `video-desc-${Math.random().toString(36).slice(2, 8
   }
 
   .description p {
-    margin-block-start: var(--space-2);
+    margin-block-start: var(--space-1);
+    font-size: var(--text-small);
   }
 </style>
