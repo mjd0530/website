@@ -30,11 +30,11 @@ subtitleLink: { text, href, label? } # optional; links `text` inside the subtitl
 summary: Outcome-first sentence(s). # required, home spotlight + case-study intro
 intro: ["…"]                        # optional, extra overview paragraph(s), case-study header only
 client: Lenovo UXD · Project Fuji   # required (screen-reader text on the card)
-years: "2023–2026"                  # required (not displayed)
+years: "2023–2026"                  # required; shown as "Years" in the case study header
 role: Lead UX Designer              # required
 scope: [Strategy, Research]         # required; shown as "Focus", joined with ·
 awards: "…"                         # optional
-team: "…"                           # optional
+team: "…"                           # optional; shown as "Team" in the case study header
 impact:                             # optional, 0–4; rendered as the Impact section after the overview
   - { value: "40%", label: "Faster UI build time" }
 impactIntro: "…"                    # optional; one sentence above the stats, for impact a number can't show

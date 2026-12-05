@@ -31,7 +31,9 @@ const {
   intro,
   impact,
   impactIntro,
+  years,
   role,
+  team,
   scope,
   awards,
   hero,
@@ -51,6 +53,8 @@ if (impact && !sections.some((s) => s.id === 'impact')) {
 
 const meta = [
   { label: 'Role', value: role },
+  { label: 'Years', value: years },
+  ...(team ? [{ label: 'Team', value: team }] : []),
   ...(awards ? [{ label: 'Awards', value: awards }] : []),
   { label: 'Focus', value: scope },
 ];
