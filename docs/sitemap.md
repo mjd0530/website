@@ -12,7 +12,7 @@ _Last updated: 2026-11-09_
 | `/work/vantage/` | Case study | CaseStudyLayout | Vantage |
 | `/about/` | About | PageLayout | Portrait, bio, point of view, experience, patents, resume links |
 | `/contact/` | Contact | PageLayout | Email, LinkedIn, Dribbble, resume |
-| `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download |
+| `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download. Content in `src/data/resume.ts`: experience (with an optional context line per job), grouped skills beside it, recognition, education, volunteer |
 | `/404` | Not found | PageLayout | Friendly message, links home and to Work |
 
 ## Navigation
@@ -37,6 +37,7 @@ awards: "…"                         # optional
 team: "…"                           # optional
 impact:                             # optional, 0–4; rendered as the Impact section after the overview
   - { value: "40%", label: "Faster UI build time" }
+impactIntro: "…"                    # optional; one sentence above the stats, for impact a number can't show
 # Image slots: src optional while assets are gathered (placeholder tile shown)
 cover: { src: ./cover.png, alt: "…", label: "…" }
 hero: { src: ./hero.png, alt: "…" }

@@ -79,6 +79,11 @@ const { id } = Astro.props;
     margin-block-start: var(--space-6);
   }
 
+  /* Back-to-back quotes (e.g. two "What if" questions) read as one group */
+  .cs-section > :global(blockquote + blockquote) {
+    margin-block-start: var(--space-4);
+  }
+
   /* Subsection heads: one fixed gap above, whatever comes before (kept last so
      it wins over the media and quote rules); close to the chapter head */
   .cs-section > :global(* + h3) {

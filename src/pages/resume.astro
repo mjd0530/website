@@ -10,7 +10,7 @@ import {
   awards,
   education,
   volunteer,
-  skills,
+  skillGroups,
   pdfPath,
 } from '../data/resume';
 import Button from '../components/primitives/Button.astro';
@@ -50,42 +50,59 @@ import Button from '../components/primitives/Button.astro';
       </div>
     </header>
 
-    <section class="rail-layout block" aria-labelledby="experience">
-      <h2 id="experience">Experience</h2>
-      <div class="entries">
-        {experience.map((job) => (
+    <div class="rail-layout block work">
+      <section class="experience" aria-labelledby="experience">
+        <h2 id="experience">Experience</h2>
+        <div class="entries">
+          {experience.map((job) => (
+            <div class="job">
+              <h3>{job.company}</h3>
+              <ul class="roles">
+                {job.roles.map((r) => (
+                  <li>
+                    <span class="role">{r.title}</span>
+                    <span class="meta dates">{r.dates}</span>
+                  </li>
+                ))}
+              </ul>
+              {job.context && <p class="context">{job.context}</p>}
+              <ul class="points">
+                {job.points.map((p) => (
+                  <li>{p}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
           <div class="job">
-            <h3>{job.company}</h3>
+            <h3>Earlier</h3>
             <ul class="roles">
-              {job.roles.map((r) => (
+              {earlier.map((e) => (
                 <li>
-                  <span class="role">{r.title}</span>
-                  <span class="meta dates">{r.dates}</span>
+                  <span class="role">
+                    {e.title}, {e.company}
+                  </span>
+                  <span class="meta dates">{e.dates}</span>
                 </li>
               ))}
             </ul>
-            <ul class="points">
-              {job.points.map((p) => (
-                <li>{p}</li>
+          </div>
+        </div>
+      </section>
+
+      <aside class="skills" aria-labelledby="skills">
+        <h2 id="skills">Skills</h2>
+        {skillGroups.map((g) => (
+          <div class="skill-group">
+            <h3 class="meta">{g.label}</h3>
+            <ul>
+              {g.items.map((i) => (
+                <li>{i}</li>
               ))}
             </ul>
           </div>
         ))}
-        <div class="job">
-          <h3>Earlier</h3>
-          <ul class="roles">
-            {earlier.map((e) => (
-              <li>
-                <span class="role">
-                  {e.title}, {e.company}
-                </span>
-                <span class="meta dates">{e.dates}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    </section>
+      </aside>
+    </div>
 
     <section class="rail-layout block" aria-labelledby="recognition">
       <h2 id="recognition">Recognition</h2>
@@ -132,11 +149,6 @@ import Button from '../components/primitives/Button.astro';
           <span class="meta dates">{education.year}</span>
         </li>
       </ul>
-    </section>
-
-    <section class="rail-layout block" aria-labelledby="skills">
-      <h2 id="skills">Skills</h2>
-      <p class="entries skills">{skills.join(' · ')}</p>
     </section>
 
     <section class="rail-layout block" aria-labelledby="volunteer">
@@ -197,6 +209,59 @@ import Button from '../components/primitives/Button.astro';
     gap: var(--space-7);
     max-width: var(--measure);
     margin: 0;
+  }
+
+  /*
+   * Experience with Skills beside it in the rail. Skills comes after
+   * Experience in the source (and so on small screens and for screen readers)
+   * and is placed in the rail from 1024px, and in print.
+   */
+  .experience {
+    display: grid;
+    gap: var(--space-6);
+    align-content: start;
+  }
+
+  .skills {
+    display: grid;
+    gap: var(--space-5);
+    align-content: start;
+  }
+
+  .skill-group {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .skill-group h3 {
+    font-size: var(--text-label);
+    font-weight: 400;
+  }
+
+  .skill-group ul {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--text-ui);
+    line-height: var(--leading-body);
+  }
+
+  @media (min-width: 64em) {
+    .skills {
+      grid-column: 1;
+      grid-row: 1;
+    }
+
+    .experience {
+      grid-column: 2;
+      grid-row: 1;
+    }
+  }
+
+  .context {
+    line-height: var(--leading-body);
   }
 
   .job {
@@ -325,6 +390,37 @@ import Button from '../components/primitives/Button.astro';
 
     h3 {
       font-size: 10.5pt;
+    }
+
+    .skills {
+      grid-column: 1;
+      grid-row: 1;
+      gap: 8pt;
+    }
+
+    .experience {
+      grid-column: 2;
+      grid-row: 1;
+      gap: 8pt;
+    }
+
+    .skills h2 {
+      font-size: 13pt;
+    }
+
+    .skill-group {
+      gap: 2pt;
+    }
+
+    .skill-group h3 {
+      font-size: 8.5pt;
+      color: #444 !important;
+    }
+
+    .skill-group ul {
+      gap: 0;
+      font-size: 8.5pt;
+      line-height: 1.35;
     }
 
     .job,
