@@ -37,6 +37,7 @@ awards: "…"                         # optional
 team: "…"                           # optional
 impact:                             # optional, 0–4; rendered as the Impact section after the overview
   - { value: "40%", label: "Faster UI build time" }
+impactIntro: "…"                    # optional; one sentence above the stats, for impact a number can't show
 # Image slots: src optional while assets are gathered (placeholder tile shown)
 cover: { src: ./cover.png, alt: "…", label: "…" }
 hero: { src: ./hero.png, alt: "…" }

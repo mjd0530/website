@@ -1,18 +1,19 @@
 ---
 title: Tap to Launch
-subtitle: A signature feature of Lenovo Aura Edition PCs
+subtitle: A signature experience of the Lenovo Aura Edition PCs
 subtitleLink:
   {
     text: Lenovo Aura Edition,
     href: 'https://www.lenovo.com/us/en/lenovoauraedition/',
     label: "Lenovo's product page",
   }
-summary: I led the design team behind the tap, a cross-platform experience connecting users' phones and PCs, from vision and rough concepts to launch at IFA 2024 on 11 Aura Edition PCs.
+summary: I led the design vision for the tap, a cross-platform feature that connects iPhone and Android phones to PCs. I took it from rough concepts to launch at IFA 2024 on 11 Lenovo Aura Edition PCs.
+impactIntro: The tap introduced a new way to connect phones and PCs, and grew into Tap to Pair for earphones, headsets and mice.
 impact:
-  - { value: '11', label: 'Aura Edition devices at launch' }
+  - { value: '11', label: 'Lenovo Aura Edition PCs at launch' }
   - { value: '80–88%', label: 'of repeat launches came from the tap experience' }
   - { value: '~70%', label: 'of active Smart Share users engaged with it weekly' }
-  - { value: '86', label: 'System Usability Scale score, well above the 68 average' }
+  - { value: '86 SUS', label: 'Well above the 68 average' }
 client: Lenovo UXD · Project Fuji
 years: 2023–2026
 role: Lead UX Designer
@@ -43,13 +44,13 @@ spotlight:
   - {
       src: ./images/smart-share-spotlight.jpg,
       alt: 'Smart Share open beside Photoshop on a Lenovo laptop, a hand holding a phone with the same photos, and a Tap and share label between them',
-      label: 'Tap and share, from the Smart Share film',
+      label: 'Tap and share, from the Smart Share promotional video',
     }
 video:
   src: /media/magic-move/smart-share.mp4
   poster: ./images/smart-share-spotlight.jpg
-  title: Lenovo Aura Edition Smart Share film
-  summary: One tap opens Smart Share, and photos move from phone to PC with a drag.
+  title: Lenovo Aura Edition Smart Share promotional video
+  summary: One tap opens Smart Share so photos can move from phone to PC.
   duration: '0:53'
   # Music only, no narration: no captions needed. This describes what the film shows.
   description: >-
@@ -62,6 +63,7 @@ sections:
   - { id: overview, label: Overview }
   - { id: impact, label: Impact }
   - { id: challenge, label: Challenge }
+  - { id: role, label: My role }
   - { id: process, label: Process }
   - { id: delivery, label: Delivery }
   - { id: outcome, label: Outcome }
@@ -97,7 +99,7 @@ import screenDropToPhone from './images/screen-7-drop-to-phone.jpg';
 
 ## Challenge
 
-Getting a photo from your phone to your PC was possible, but never frictionless. In Smart Share research, most people emailed photos to themselves, and many used chat or cloud apps instead.
+Our challenge was to let people move content from their iPhone or Android phone to their PC instantly and effortlessly. It was already possible, but cumbersome. In our research, most people emailed photos to themselves, and many used chat or cloud storage apps instead.
 
 <StatGrid
   items={[
@@ -107,13 +109,27 @@ Getting a photo from your phone to your PC was possible, but never frictionless.
   ]}
 />
 
-We asked a different question:
+So we asked ourselves:
 
-> What if moving something between devices felt like physically handing it over?
+> What if sharing something between devices felt like physically handing it over?
 
-That question raised harder ones. Would people actually want to tap their phone against the side of their PC? Would an unfamiliar gesture feel natural, or just awkward?
+> What if a simple tap of your phone against your PC made it happen?
+
+Those questions raised harder ones. Would people actually want to tap their phone against the side of their PC? Would an unfamiliar gesture feel natural, or just awkward?
 
 And could it even be built? We needed hardware and engineering teams to tell us whether a laptop could reliably sense a tap at all. We had a vision, and a long road ahead.
+
+</CaseStudySection>
+
+<CaseStudySection id="role">
+
+## My role
+
+Magic Move, our internal project name for what shipped as Smart Share, sat between our software and hardware teams and two outside partners, spread across the globe.
+
+As lead designer, I owned the user experience end to end and kept the experience vision intact across every team, from design through development.
+
+I regularly presented design progress to our cross-functional teams, partners and executive directors for input, critique and alignment. The UX delivery specification became the shared reference that kept those teams building towards the design vision.
 
 </CaseStudySection>
 
@@ -121,24 +137,9 @@ And could it even be built? We needed hardware and engineering teams to tell us 
 
 ## Process
 
-Magic Move, our working name for what shipped as Smart Share, sat between hardware, software and two outside partners, with teams across the US, China, Japan and Norway. Most of my job was keeping one experience and UX vision intact across all of them. As the lead designer, I owned the experience end to end, working with product management, hardware and software engineering, quality assurance and our partners.
+### Setting the vision
 
-I presented the work regularly to our executive design director and to directors in product management and engineering, and it was shown to Lenovo’s CEO, Yang Yuanqing. The UX specification became the shared reference that kept those teams building the same thing.
-
-To build shared understanding early, we partnered with a third-party design agency on a vision video. I worked directly with the agency, producing the design artifacts they needed to create it. The video gave stakeholders and cross-functional teams one clear picture of where we were headed, and helped align everyone around it.
-
-<Video
-  src="/media/magic-move/early-concept.mp4"
-  poster={earlyConceptPoster}
-  title="Smart Share vision video"
-  summary="Made with the agency to show where the experience was headed."
-  duration="0:40"
-  description="A 40-second silent vision video filmed from above. A phone with a photo gallery is held next to a laptop; the Magic Move window opens on the laptop showing the phone's recent photos. A finger then drags photos from that window onto the laptop screen by touch, and the phone is set down beside the laptop while the window stays open."
-/>
-
-### Defining the experience
-
-We started with the experience, then wove in the technology, cost and the hardware constraints of Lenovo PCs, iPhones and Android phones. Early work mapped user journeys and analyzed competitors. Then we envisioned how the tap should look and feel, and what it could do, focusing on three key experiences:
+To create shared understanding of where we were headed, we made a vision video showing the tap experience. It gave everyone one clear picture to rally around, and helped build alignment and support throughout the design and development process. The vision centered on three key experiences:
 
 <KeyExperiences
   items={[
@@ -157,6 +158,19 @@ We started with the experience, then wove in the technology, cost and the hardwa
   ]}
 />
 
+<Video
+  src="/media/magic-move/early-concept.mp4"
+  poster={earlyConceptPoster}
+  title="Smart Share vision video"
+  summary="An early look at how the tap experience would work."
+  duration="0:40"
+  description="A 40-second silent vision video filmed from above. A phone with a photo gallery is held next to a laptop; the Magic Move window opens on the laptop showing the phone's recent photos. A finger then drags photos from that window onto the laptop screen by touch, and the phone is set down beside the laptop while the window stays open."
+/>
+
+### Defining the experience
+
+With the vision set, we focused on the user experience, and only then wove in the technology, cost estimates and hardware constraints. Early work mapped the user journey, evaluated jobs to be done (JTBD), analyzed similar competitor experiences and sketched rough flows. From there we worked out how the tap should look and feel, and what each experience needed to do.
+
 <Gallery
   label="Early exploration"
   items={[
@@ -168,8 +182,6 @@ We started with the experience, then wove in the technology, cost and the hardwa
     },
   ]}
 />
-
-> The UI wasn’t the core idea. The interaction between the physical devices was the product.
 
 ### Low-fidelity flows
 
@@ -240,7 +252,7 @@ We built a working prototype early: tap the phone against the side of the laptop
   question="Does the interaction model work?"
   meta="Usability study, partnered with the user research team · 2023 · 15 hybrid workers and creatives"
   saw="Tapping made the link between devices clearest. Drag and drop worked, but seven people clicked a photo before finding they could drag it. People moved photos in batches."
-  changed="Tap became the primary path, with F11 as the fallback. Discoverability became the priority, multi-select joined the core flow, and the PC layout stopped mirroring the phone."
+  changed="Tap became the primary path, with the F11 key as the fallback launch interaction. Discoverability became the priority, and multi-select joined the core flow."
 />
 
 <Study
@@ -250,7 +262,7 @@ We built a working prototype early: tap the phone against the side of the laptop
   changed="Onboarding got animated guidance, and permissions and an on/off control moved into the core experience."
 />
 
-Research never told us to drop the gesture. It showed what had to surround it: guidance, feedback, bulk actions, a PC-native layout and trust controls.
+The studies confirmed the tap experience was valuable, and showed what had to be designed to support it: guidance, feedback, bulk actions, a PC-native layout and trust controls.
 
 </CaseStudySection>
 
@@ -258,36 +270,7 @@ Research never told us to drop the gesture. It showed what had to surround it: g
 
 ## Delivery
 
-In September 2024, the tap launched at IFA in Berlin as the way to open Smart Share, a signature feature of the Lenovo Aura Edition, shipping on 11 PCs at once.
-
-Through launch, I stayed close to engineering, answering questions as they came up and making sure the tap and photo transfer shipped as designed. Here's what shipped.
-
-{/* TODO(mike): capture Smart Connect Tap to Launch screens and add them to this carousel */}
-
-<Gallery
-  label="The shipped experience"
-  ratio="16 / 9"
-  items={[
-    {
-      src: filmSync,
-      alt: 'Phone and PC showing the same photo gallery, with a Synchronize galleries label',
-      label: 'Synchronize galleries',
-      text: 'Phone and PC show the same photos, so moving between them stops being a task.',
-    },
-    {
-      src: filmLaunch,
-      alt: 'Smart Share opens on the PC with a Drop photos to your PC prompt over a photo',
-      label: 'Drop photos to your PC',
-      text: 'A clear prompt shows where the photo will land, so the first drag feels safe.',
-    },
-    {
-      src: filmDrag,
-      alt: 'A photo being dragged out of the Smart Share recent photos panel next to Photoshop',
-      label: 'Drag into any app',
-      text: 'Photos go straight from the panel into Photoshop, a chat or anywhere else on the PC.',
-    },
-  ]}
-/>
+From handoff to launch, I partnered closely with engineering and quality assurance, with the UX delivery specification as our source of truth. As our engineering teams built it, I constantly tested staging builds on test phones and PCs, resolved design questions as they came up and made sure the tap and photo transfer shipped as designed.
 
 The final screens take people from first run to their first transfer:
 
@@ -353,6 +336,35 @@ The final screens take people from first run to their first transfer:
   ]}
 />
 
+In September 2024, the tap launched at IFA in Berlin as the way to open Smart Share, a signature feature of the Lenovo Aura Edition, shipping on 11 PCs at once. Lenovo's promotional video showed it in action:
+
+{/* TODO(mike): capture Smart Connect Tap to Launch screens and add them to this carousel */}
+
+<Gallery
+  label="The shipped experience"
+  ratio="16 / 9"
+  items={[
+    {
+      src: filmSync,
+      alt: 'Phone and PC showing the same photo gallery, with a Synchronize galleries label',
+      label: 'Synchronize galleries',
+      text: 'Phone and PC show the same photos, so moving between them stops being a task.',
+    },
+    {
+      src: filmLaunch,
+      alt: 'Smart Share opens on the PC with a Drop photos to your PC prompt over a photo',
+      label: 'Drop photos to your PC',
+      text: 'A clear prompt shows where the photo will land, so the first drag feels safe.',
+    },
+    {
+      src: filmDrag,
+      alt: 'A photo being dragged out of the Smart Share recent photos panel next to Photoshop',
+      label: 'Drag into any app',
+      text: 'Photos go straight from the panel into Photoshop, a chat or anywhere else on the PC.',
+    },
+  ]}
+/>
+
 </CaseStudySection>
 
 <CaseStudySection id="outcome">
@@ -365,8 +377,8 @@ Seeing this experience ship is still one of the proudest moments of my career. I
 
 And it kept going. The tap became the main way people opened Smart Share. It spread to more consumer, commercial and all-in-one PCs, carried into Lenovo Smart Connect as Tap to Launch, and grew into Tap to Pair, connecting earphones, headsets and mice with the same gesture. The Aura Edition team’s work earned a Lenovo Corporate Award for Team Excellence.
 
-After launch, a study of 1,484 Aura Edition owners and Smart Share telemetry showed how the tap held up in everyday use. Among active users, about 70% used Smart Share weekly, and 80% to 88% of repeat launches came through the tap rather than menus or keyboard shortcuts. Smart Share earned an overall System Usability Scale score of 86.
+After launch, a study of 1,484 Aura Edition owners, backed by Smart Share telemetry, showed the tap held up in everyday use. Most repeat launches came through the tap rather than menus or keyboard shortcuts.
 
-Leading the UX for this experience was a privilege, and I’m deeply grateful to the designers, engineers, product managers, researchers and partners across four countries who made a tap feel like magic. Projects like this are why I love designing where hardware meets software.
+Leading the UX for this experience was a privilege, and I’m deeply grateful to the designers, engineers, product managers, researchers and partners around the globe who made a tap feel like magic. Projects like this are why I love designing where hardware meets software.
 
 </CaseStudySection>

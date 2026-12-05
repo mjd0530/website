@@ -37,6 +37,8 @@ const projects = defineCollection({
           .array(z.object({ value: z.string(), label: z.string() }))
           .max(4)
           .optional(),
+        // Optional sentence above the impact stats, for impact a number can't show
+        impactIntro: z.string().optional(),
         cover: media,
         hero: media,
         // Optional film shown first on the case study instead of the hero image. Never autoplays.
