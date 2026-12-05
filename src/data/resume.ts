@@ -156,12 +156,16 @@ export const skillGroups: SkillGroup[] = [
     label: 'Design',
     items: [
       'Experience strategy',
+      'AI design',
       'AI experience design',
       'Interaction design',
       'Prototyping',
+      'AI prototyping',
       'Design systems',
+      'Accessibility',
       'User research',
       'UX specifications',
+      'Process design',
     ],
   },
   {
