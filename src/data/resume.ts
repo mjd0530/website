@@ -166,12 +166,31 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     label: 'Leadership',
-    items: ['Design leadership', 'Mentoring', 'Cross-functional leadership'],
+    items: [
+      'Design leadership',
+      'Coaching and mentoring',
+      'Team building',
+      'Cross-functional leadership',
+      'Cross-functional collaboration',
+      'Stakeholder management',
+      'Design operations',
+      'Workshop facilitation',
+      'Storytelling',
+      'Agile',
+    ],
   },
   {
     label: 'Tools',
-    // TODO(mike): add any other tools you want listed.
-    items: ['Figma', 'Claude Code', 'AI-assisted design to code'],
+    items: [
+      'Figma',
+      'Claude',
+      'Claude Code',
+      'Cursor',
+      'Copilot',
+      'GitHub',
+      'Vercel',
+      'AI-assisted design to code',
+    ],
   },
 ];
 
