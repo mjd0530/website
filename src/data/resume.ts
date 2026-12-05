@@ -9,21 +9,31 @@ export interface Role {
 export interface Job {
   company: string;
   roles: Role[];
+  /** One or two sentences before the points: why I was there and how the role grew. */
+  context?: string;
   points: string[];
+}
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
 }
 
 export const headline = 'Lead UX Designer';
 
 export const summary =
-  "I design at the intersection of hardware, software, and AI. For 18 years I've taken products from early vision to ship, across consumer devices, enterprise software, and design systems. Today I lead a team of designers at Lenovo while staying hands-on in the work.";
+  "I design software and AI experiences. For 18 years I've taken products from early vision to ship, across enterprise software, design systems, and consumer devices. Today I lead a team of designers at Lenovo while staying hands-on in the work.";
 
 export const experience: Job[] = [
   {
     company: 'Lenovo',
     roles: [{ title: 'Lead UX Designer', dates: 'Apr 2022 – Present' }],
+    // TODO(mike): draft from the points below; add how you came in and how the role grew.
+    context:
+      'I design software and AI experiences across Lenovo’s PC portfolio. I lead a team of five designers and stay hands-on, from the Lenovo Design System to signature software features.',
     points: [
       'Lead a team of 5 designers, setting direction and raising the bar through design process, critique, workshops, hiring, mentoring, and culture.',
-      'Drive Hello (HelloPC), the Lenovo design system, as its lead designer, and evangelize it across product teams. Recognized with a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award for the One Lenovo Cake design language.',
+      'Drive the Lenovo Design System (formerly Cake) as its lead designer, and evangelize it across product teams. Recognized with a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award for the One Lenovo Cake design language.',
       'Took Smart Share, a signature feature of Lenovo Aura Edition PCs, from vision to launch at IFA 2024 on 11 PCs, earning a Lenovo Corporate Team Excellence Award.',
       'Align product, engineering, and outside partners across the US, China, Japan, and Norway, presenting regularly to executive leadership. My UX specifications become the shared reference teams build from.',
       'Design hardware, software, and AI experiences across Lenovo’s PC portfolio, including Lenovo Vantage, Lenovo Device Orchestration, and Lenovo IT Assist (LITA).',
@@ -34,6 +44,9 @@ export const experience: Job[] = [
   {
     company: 'Citrix',
     roles: [{ title: 'Senior Product Designer', dates: 'Jul 2018 – Apr 2022' }],
+    // TODO(mike): draft from the points below; confirm or rewrite.
+    context:
+      'I worked on Citrix Workspace, the flagship product, and helped start the Citrix Design System and the team behind it.',
     points: [
       'Designed Citrix Workspace, the flagship product, from system models and vision concepts to prototypes and detailed features.',
       'Helped found the Citrix Design System and its team, owning tooling, process, and component documentation, and ran reviews with engineering to keep design and code in sync.',
@@ -42,6 +55,9 @@ export const experience: Job[] = [
   {
     company: 'Bronto (acquired by Oracle)',
     roles: [{ title: 'Lead Product Designer', dates: 'Jul 2015 – Jul 2018' }],
+    // TODO(mike): draft from the points below; confirm or rewrite.
+    context:
+      'I led design on a cross-functional UX team serving several product teams, and led the redesign that gave the platform one design language.',
     points: [
       'Led design on a cross-functional UX team serving several product teams, and built its process and culture through critiques, show-and-tells, and workshops.',
       'Led the UI redesign by building and evolving a living style guide, giving the platform and its apps one shared design language.',
@@ -131,22 +147,55 @@ export const education = {
 export const volunteer = {
   role: 'Volunteer, SuiteImpact Team',
   org: 'Urban Ministries of Durham',
-  dates: '2016 – Present',
+  dates: '2016',
 };
 
-export const skills = [
-  'Experience strategy',
-  'AI experience design',
-  'Interaction design',
-  'Prototyping',
-  'Design systems',
-  'User research',
-  'UX specifications',
-  'Design leadership',
-  'Mentoring',
-  'Cross-functional leadership',
-  'AI-assisted design to code',
-  'Figma',
+// Shown beside Experience on the resume, one list per group.
+export const skillGroups: SkillGroup[] = [
+  {
+    label: 'Design',
+    items: [
+      'Experience strategy',
+      'AI design',
+      'AI experience design',
+      'Interaction design',
+      'Prototyping',
+      'AI prototyping',
+      'Design systems',
+      'Accessibility',
+      'User research',
+      'UX specifications',
+      'Process design',
+    ],
+  },
+  {
+    label: 'Leadership',
+    items: [
+      'Design leadership',
+      'Coaching and mentoring',
+      'Team building',
+      'Cross-functional leadership',
+      'Cross-functional collaboration',
+      'Stakeholder management',
+      'Design operations',
+      'Workshop facilitation',
+      'Storytelling',
+      'Agile',
+    ],
+  },
+  {
+    label: 'Tools',
+    items: [
+      'Figma',
+      'Claude',
+      'Claude Code',
+      'Cursor',
+      'Copilot',
+      'GitHub',
+      'Vercel',
+      'AI-assisted design to code',
+    ],
+  },
 ];
 
 export const pdfPath = '/mike-demar-resume.pdf';
