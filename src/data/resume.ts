@@ -147,7 +147,7 @@ export const education = {
 export const volunteer = {
   role: 'Volunteer, SuiteImpact Team',
   org: 'Urban Ministries of Durham',
-  dates: '2016 – Present',
+  dates: '2016',
 };
 
 // Shown beside Experience on the resume, one list per group.
