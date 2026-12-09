@@ -105,6 +105,7 @@ Poppins and Roboto were considered and rejected: both read as template defaults 
 | 2026-11-19 | High-contrast theme paused; the Theme dropdown is replaced by a sun/moon light ⇄ dark toggle at the right of the header (Mike) |
 | 2026-12-09 | Project title: "Smart Share" (slug `smart-share`; ADR-010) |
 | 2026-12-09 | Design system case study title: "Hello PC" (was "From Cake to Hello PC"; slug stays `hello-design-system`) |
+| 2026-12-09 | Home project images lift on hover with a soft shadow (`--shadow-lift`) instead of a border change; no shadow in the contrast theme, no movement under reduced motion (Mike) |
 | 2026-12-04 | Type: Instrument Serif + Instrument Sans replaced by Geist (headings 600, -0.03em) for a modern sans; one family with Geist Mono |
 | 2026-12-04 | Case study header order: title, subtitle, summary, Role / Awards / Focus (one row each), hero image or video, then Impact stats. Impact sits under the media so the stats read after the feature is shown, while still inside the Overview (Mike) |
 | 2026-12-04 | Home intro: portrait moved to the right so the name and bio start on the same left edge as the project spotlights |
