@@ -59,6 +59,7 @@ import Gallery from '../../../components/patterns/Gallery.astro';
 import StatGrid from '../../../components/patterns/StatGrid.astro';
 import cakeEarlyComponents from './images/cake-early-components.jpg';
 import vantageUi4 from './images/vantage-ui-4.jpg';
+import windowsHighContrast from './images/windows-high-contrast.jpg';
 import vantageUi4Battery from './images/vantage-ui-4-battery.jpg';
 
 <CaseStudySection id="challenge">
@@ -229,7 +230,14 @@ Accessibility is part of each component's definition. We updated the core compon
 
 <Gallery
   label="Accessibility"
+  ratio="16 / 9"
   items={[
+    {
+      src: windowsHighContrast,
+      alt: 'Figma variables for Windows High Contrast: six color variables (canvas, canvas text, highlight, highlight text, hyperlink, disabled) across the aquatic, desert, dusk and nightsky themes, above a Search button shown in the default theme and each of the four high-contrast themes',
+      label: 'Windows High Contrast',
+      text: 'High-contrast colors as Figma variables, so one component works in all four Windows contrast themes.',
+    },
     {
       alt: 'A component spec showing its states, focus order and contrast notes',
       label: 'Accessible by default',
