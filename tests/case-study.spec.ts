@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const caseStudies = ['/work/smart-share/', '/work/hello-design-system/', '/work/vantage/'];
+const caseStudies = ['/work/smart-share/', '/work/hello-design-system/'];
 
 for (const path of caseStudies) {
   test(`${path}: every table-of-contents link has a target`, async ({ page }) => {

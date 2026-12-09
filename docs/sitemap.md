@@ -9,7 +9,7 @@ _Last updated: 2026-11-09_
 | `/work/` | Work | PageLayout | All projects, featured first |
 | `/work/smart-share/` | Case study | CaseStudyLayout | Smart Share (`/work/magic-move/` and `/work/tap-to-launch/` redirect here) |
 | `/work/hello-design-system/` | Case study | CaseStudyLayout | Hello PC (design system) |
-| `/work/vantage/` | Case study | CaseStudyLayout | Vantage |
+| `/work/vantage/` | Case study | CaseStudyLayout | Vantage. **Hidden** (`status: archive`, 2026-12-09): not built |
 | `/about/` | About | PageLayout | Portrait, bio, point of view, experience, patents, resume links |
 | `/contact/` | Contact | PageLayout | Email, LinkedIn, Dribbble, resume |
 | `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download. Content in `src/data/resume.ts`: experience (with an optional context line per job), grouped skills beside it, recognition, education, volunteer |
