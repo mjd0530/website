@@ -3,10 +3,11 @@
  * Label / value pairs for a case study header, one pair per row:
  * labels sit in their own column (as wide as the longest label) with values
  * aligned beside them on a shared baseline; stacked below 640px.
- * List values read as text joined with " · ".
+ * List values read as text joined with " · ", or, with `icon`, as a list with
+ * one item per line, each led by a small decorative icon in the accent colour.
  */
 interface Props {
-  items: { label: string; value: string | string[] }[];
+  items: { label: string; value: string | string[]; icon?: 'trophy' }[];
 }
 
 const { items } = Astro.props;
@@ -16,7 +17,40 @@ const { items } = Astro.props;
   {items.map((i) => (
     <div>
       <dt class="meta">{i.label}</dt>
-      <dd>{Array.isArray(i.value) ? i.value.join(' · ') : i.value}</dd>
+      <dd>
+        {i.icon ? (
+          <ul class="icon-list">
+            {[i.value].flat().map((v) => (
+              <li>
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                  focusable="false"
+                  fill="currentColor"
+                >
+                  <path d="M6 2h12v7a6 6 0 0 1-12 0V2Z" />
+                  <path
+                    d="M6 4H3v2a4 4 0 0 0 4 4M18 4h3v2a4 4 0 0 1-4 4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path d="M10.5 14.5h3V18h-3z" />
+                  <path d="M7 19.5a1.5 1.5 0 0 1 1.5-1.5h7a1.5 1.5 0 0 1 1.5 1.5V22H7v-2.5Z" />
+                </svg>
+                <span>{v}</span>
+              </li>
+            ))}
+          </ul>
+        ) : Array.isArray(i.value) ? (
+          i.value.join(' · ')
+        ) : (
+          i.value
+        )}
+      </dd>
     </div>
   ))}
 </dl>
@@ -33,6 +67,34 @@ const { items } = Astro.props;
     margin: var(--space-1) 0 0;
     font-size: var(--text-ui);
     line-height: var(--leading-body);
+  }
+
+  .icon-list {
+    display: grid;
+    gap: var(--space-1);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .icon-list li {
+    display: flex;
+    gap: var(--space-2);
+    align-items: baseline;
+  }
+
+  .icon {
+    flex: none;
+    width: 1em;
+    height: 1em;
+    color: var(--color-accent);
+    transform: translateY(0.125em);
+  }
+
+  @media (forced-colors: active) {
+    .icon {
+      color: CanvasText;
+    }
   }
 
   @media (min-width: 40em) {
