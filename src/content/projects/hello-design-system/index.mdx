@@ -57,6 +57,8 @@ order: 1
 import CaseStudySection from '../../../components/sections/CaseStudySection.astro';
 import Gallery from '../../../components/patterns/Gallery.astro';
 import StatGrid from '../../../components/patterns/StatGrid.astro';
+import vantageUi4 from './images/vantage-ui-4.jpg';
+import vantageUi4Battery from './images/vantage-ui-4-battery.jpg';
 
 <CaseStudySection id="challenge">
 
@@ -95,14 +97,19 @@ We shared the foundations but let products adapt where their users and platforms
 
 Cake's first step into code came through product teams. I partnered with their developers to mirror the Figma library in their own code repos. Lenovo Vantage was one of the first to adopt Cake, and Vantage UI 4.0 was built on it.
 
-{/* TODO(mike): add the Vantage UI 4.0 redesign image(s) and a one-line caption */}
-
 <Gallery
   label="Vantage UI 4.0"
+  ratio="16 / 9"
   items={[
     {
-      alt: 'Lenovo Vantage UI 4.0 redesign built with the Cake design system',
+      src: vantageUi4,
+      alt: 'Lenovo Vantage redesign home screen: a device card for a Yoga 7 laptop with serial and BIOS details, battery at 50% and warranty status rings, a Get support panel and a Google Workspace offer, with a navigation rail on the left',
       label: 'Vantage UI 4.0, built on Cake',
+    },
+    {
+      src: vantageUi4Battery,
+      alt: 'Lenovo Vantage redesign Device settings, Power page: battery charge capacity bar, temperature and battery warranty cards with Good status badges, and a table of charge, capacity, charge cycles, chemistry and power wattage',
+      label: 'Device settings: battery health',
     },
   ]}
 />
