@@ -7,9 +7,9 @@ _Last updated: 2026-11-09_
 | --- | --- | --- | --- |
 | `/` | Home | PageLayout | Hero (name label, point-of-view statement as h1, bio, "See my work" link, portrait on the right), then one ProjectSpotlight per project |
 | `/work/` | Work | PageLayout | All projects, featured first |
-| `/work/tap-to-launch/` | Case study | CaseStudyLayout | Tap to Launch (was `/work/magic-move/`, which redirects here) |
-| `/work/hello-design-system/` | Case study | CaseStudyLayout | From Cake to Hello PC (design system) |
-| `/work/vantage/` | Case study | CaseStudyLayout | Vantage |
+| `/work/smart-share/` | Case study | CaseStudyLayout | Smart Share (`/work/magic-move/` and `/work/tap-to-launch/` redirect here) |
+| `/work/hello-design-system/` | Case study | CaseStudyLayout | Hello PC (design system) |
+| `/work/vantage/` | Case study | CaseStudyLayout | Vantage. **Hidden** (`status: archive`, 2026-12-09): not built |
 | `/about/` | About | PageLayout | Portrait, bio, point of view, experience, patents, resume links |
 | `/contact/` | Contact | PageLayout | Email, LinkedIn, Dribbble, resume |
 | `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download. Content in `src/data/resume.ts`: experience (with an optional context line per job), grouped skills beside it, recognition, education, volunteer |
@@ -28,6 +28,7 @@ title: Smart Share / Magic Move     # required
 subtitle: One-line headline         # required, gray line under the title
 subtitleLink: { text, href, label? } # optional; links `text` inside the subtitle on the case study page only
 summary: Outcome-first sentence(s). # required, home spotlight + case-study intro
+lede: …                             # optional, replaces summary in the case-study header (avoids repeating the home spotlight)
 intro: ["…"]                        # optional, extra overview paragraph(s), case-study header only
 client: Lenovo UXD · Project Fuji   # required (screen-reader text on the card)
 years: "2023–2026"                  # required; shown as "Years" in the case study header
@@ -84,7 +85,7 @@ Each group is a `<CaseStudySection id="…">` wrapping one or more `##` headings
 Put each project's images in its own folder, next to its `index.mdx`:
 
 ```
-src/content/projects/tap-to-launch/
+src/content/projects/smart-share/
   index.mdx
   images/
     cover.png  hero.png  spotlight-wide.png  spotlight-a.png  spotlight-b.png

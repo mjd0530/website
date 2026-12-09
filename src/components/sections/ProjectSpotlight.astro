@@ -121,7 +121,7 @@ const headingId = `spotlight-${project.id}`;
       overflow: visible;
     }
   }
-  /* Same lift as the work cards: the image opens the case study */
+  /* Hover: the image lifts toward the cursor with a soft shadow (no border change) */
   .shot {
     display: block;
     border-radius: var(--radius-card);
@@ -130,15 +130,20 @@ const headingId = `spotlight-${project.id}`;
   .shot :global(.media) {
     transition:
       transform var(--duration-base) var(--ease-out),
-      border-color var(--duration-fast) var(--ease-out);
+      box-shadow var(--duration-base) var(--ease-out);
   }
 
   .shot:hover :global(.media) {
-    transform: translateY(-2px);
-    border-color: var(--color-border);
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lift);
   }
 
+  /* Reduced motion: keep the shadow, drop the movement */
   @media (prefers-reduced-motion: reduce) {
+    .shot :global(.media) {
+      transition: box-shadow var(--duration-fast) linear;
+    }
+
     .shot:hover :global(.media) {
       transform: none;
     }

@@ -34,7 +34,7 @@ export const experience: Job[] = [
     points: [
       'Lead a team of 5 designers, setting direction and raising the bar through design process, critique, workshops, hiring, mentoring, and culture.',
       'Drive the Lenovo Design System (formerly Cake) as its lead designer, and evangelize it across product teams. Recognized with a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award for the One Lenovo Cake design language.',
-      'Took Smart Share, a signature feature of Lenovo Aura Edition PCs, from vision to launch at IFA 2024 on 11 PCs, earning a Lenovo Corporate Team Excellence Award.',
+      'Took Smart Share, a signature feature of Lenovo Aura Edition PCs, from vision to launch at the IFA 2024 tech show in Berlin on 11 PCs, earning a Lenovo Corporate Team Excellence Award.',
       'Align product, engineering, and outside partners across the US, China, Japan, and Norway, presenting regularly to executive leadership. My UX specifications become the shared reference teams build from.',
       'Design hardware, software, and AI experiences across Lenovo’s PC portfolio, including Lenovo Vantage, Lenovo Device Orchestration, and Lenovo IT Assist (LITA).',
       'Build design-to-code workflows with Claude Code that take designs straight into working code.',
@@ -119,6 +119,7 @@ export const awards = [
     detail: 'Lenovo User Experience Design and Product Diversity Office',
     year: '2024',
   },
+  { name: 'Nominated: UXD Innovation Award', detail: 'Lenovo · Smart Share', year: '2024' },
   { name: 'Team Excellence Award', detail: 'Lenovo · Cake Design System', year: '2023' },
   {
     name: 'Team Excellence Award',
