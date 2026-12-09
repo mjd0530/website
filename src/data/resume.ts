@@ -119,6 +119,7 @@ export const awards = [
     detail: 'Lenovo User Experience Design and Product Diversity Office',
     year: '2024',
   },
+  { name: 'Nominated: UXD Innovation Award', detail: 'Lenovo · Smart Share', year: '2024' },
   { name: 'Team Excellence Award', detail: 'Lenovo · Cake Design System', year: '2023' },
   {
     name: 'Team Excellence Award',
