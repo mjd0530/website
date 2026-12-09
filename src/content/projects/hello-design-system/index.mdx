@@ -56,6 +56,7 @@ order: 1
 
 import CaseStudySection from '../../../components/sections/CaseStudySection.astro';
 import Gallery from '../../../components/patterns/Gallery.astro';
+import StatGrid from '../../../components/patterns/StatGrid.astro';
 
 <CaseStudySection id="challenge">
 
@@ -98,7 +99,18 @@ Cake's first step into code came through product teams. I partnered with their d
 
 Cake was the foundation our team designed and built on for about three years, until the Motorola partnership began in late 2025. It earned the Cake team a Lenovo Team Excellence Award in 2023, and in 2024 the One Lenovo Cake design language won a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award.
 
-{/* TODO(mike): add Cake's own numbers here, e.g. how many components it had, how many products or teams used it, or time saved */}
+The Cake Figma library is still in use today:
+
+<StatGrid
+  items={[
+    { value: '81', label: 'teams using it' },
+    { value: '133', label: 'components' },
+    { value: '266', label: 'styles' },
+    { value: '431', label: 'variables' },
+  ]}
+/>
+
+{/* TODO(mike): product adoption counts, once cleared to publish */}
 
 ### Letting go of Cake
 
