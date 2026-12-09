@@ -8,7 +8,7 @@ _Last updated: 2026-11-09_
 | `/` | Home | PageLayout | Hero (name label, point-of-view statement as h1, bio, "See my work" link, portrait on the right), then one ProjectSpotlight per project |
 | `/work/` | Work | PageLayout | All projects, featured first |
 | `/work/smart-share/` | Case study | CaseStudyLayout | Smart Share (`/work/magic-move/` and `/work/tap-to-launch/` redirect here) |
-| `/work/hello-design-system/` | Case study | CaseStudyLayout | From Cake to Hello PC (design system) |
+| `/work/hello-design-system/` | Case study | CaseStudyLayout | Hello PC (design system) |
 | `/work/vantage/` | Case study | CaseStudyLayout | Vantage |
 | `/about/` | About | PageLayout | Portrait, bio, point of view, experience, patents, resume links |
 | `/contact/` | Contact | PageLayout | Email, LinkedIn, Dribbble, resume |
