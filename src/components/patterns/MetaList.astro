@@ -1,0 +1,56 @@
+---
+/**
+ * Label / value pairs for a case study header, one pair per row:
+ * labels sit in their own column (as wide as the longest label) with values
+ * aligned beside them on a shared baseline; stacked below 640px.
+ * List values read as text joined with " · ".
+ */
+interface Props {
+  items: { label: string; value: string | string[] }[];
+}
+
+const { items } = Astro.props;
+---
+
+<dl class="meta-list">
+  {items.map((i) => (
+    <div>
+      <dt class="meta">{i.label}</dt>
+      <dd>{Array.isArray(i.value) ? i.value.join(' · ') : i.value}</dd>
+    </div>
+  ))}
+</dl>
+
+<style>
+  .meta-list {
+    display: grid;
+    gap: var(--space-4);
+    margin: var(--space-2) 0 0;
+    max-width: 60rem;
+  }
+
+  dd {
+    margin: var(--space-1) 0 0;
+    font-size: var(--text-ui);
+    line-height: var(--leading-body);
+  }
+
+  @media (min-width: 40em) {
+    .meta-list {
+      grid-template-columns: max-content minmax(0, 1fr);
+      column-gap: var(--space-6);
+      row-gap: var(--space-3);
+    }
+
+    .meta-list > div {
+      display: grid;
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-items: baseline;
+    }
+
+    dd {
+      margin: 0;
+    }
+  }
+</style>

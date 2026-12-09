@@ -1,0 +1,210 @@
+---
+title: From Cake to Hello PC
+subtitle: Lenovo's design system for Windows and web apps
+summary: In 2022 I led a grassroots effort to build Cake, a shared Figma library that grew into Lenovo's design system for PC software, with Storybook, React components and docs. It became the starting point for Hello PC, with a visual language we shaped together with Motorola.
+client: Lenovo UXD
+years: 2022–2026
+role: Lead UX Designer, Design Systems Lead
+scope:
+  [
+    Design systems,
+    Design tokens,
+    Visual design language,
+    Accessibility,
+    Design to code,
+    AI-assisted workflows,
+    Governance,
+  ]
+awards: 'Circle of Excellence “Dream Team” Award (2024) · VP Team Excellence Award (2024) · Team Excellence Award, Cake Design System (2023) · Lenovo Cloud & Software Team Excellence Award, Vantage UI 4.0 (2023)'
+team: 'Core: me, a design contributor and a summer intern · Partners: design system teams for PC, mobile, tablet and Qira AI'
+impactIntro: Cake grew from a grassroots Figma library into Hello PC, Lenovo's design system for PC software.
+# TODO(mike): confirm the 1,200+ research figure is cleared to publish before this goes public
+impact:
+  - { value: '30+', label: 'component families in Figma and React' }
+  - { value: '25+', label: 'products built on Hello PC' }
+  - { value: '1,200+', label: 'research participants validated the shared visual language' }
+# TODO(mike): add the remaining images (body slots) (see docs/sitemap.md, Adding images)
+cover:
+  {
+    src: ./images/hero.png,
+    alt: "Hello PC design system overview: the hello pc logo and the line Lenovo's design system for Windows and web apps, a palette of nine color families with light and dark shades, the Rookery New typeface in regular, medium and bold, a set of line icons, four app icons, and two redesigned apps built with it, Lenovo Vantage and Lenovo Aura Ignition",
+    label: 'Hello PC design system',
+  }
+hero:
+  {
+    src: ./images/hero.png,
+    alt: "Hello PC design system overview: the hello pc logo and the line Lenovo's design system for Windows and web apps, a palette of nine color families with light and dark shades, the Rookery New typeface in regular, medium and bold, a set of line icons, four app icons, and two redesigned apps built with it, Lenovo Vantage and Lenovo Aura Ignition",
+    label: 'Hello PC design system overview',
+  }
+spotlight:
+  - {
+      src: ./images/hero.png,
+      alt: 'Hello PC design system: color palette, Rookery New type, icons and two apps built with it, Lenovo Vantage and Lenovo Aura Ignition',
+      label: 'Hello PC design system overview',
+    }
+sections:
+  - { id: overview, label: Overview }
+  - { id: impact, label: Impact }
+  - { id: challenge, label: Challenge }
+  - { id: process, label: Process }
+  - { id: accessibility, label: Accessibility }
+  - { id: outcome, label: Outcome }
+order: 2
+---
+
+import CaseStudySection from '../../../components/sections/CaseStudySection.astro';
+import Gallery from '../../../components/patterns/Gallery.astro';
+
+<CaseStudySection id="challenge">
+
+## Challenge
+
+Lenovo builds software for consumer, commercial, enterprise, gaming and device experiences. When I joined in 2022, many of those teams were solving the same UX problems on their own.
+
+- Products had grown their own design languages. Individual designers and teams maintained product-specific systems, with nothing tying them together at a core level.
+- Designers weren't sure which colors, patterns or interactions were current, and designs drifted from what shipped.
+- Interaction states and accessibility were treated as extras, so they were often missing.
+- Repeat work in design and development kept the team from scaling, and made a coherent experience across our apps difficult.
+
+We needed a shared core that could serve very different products without forcing every team into the same solution. That's what I helped build, first with Cake and later with Hello PC.
+
+<Gallery
+  label="Before"
+  items={[
+    {
+      alt: 'Product-specific design languages side by side, each with its own colors, type and components',
+      label: 'Many systems, no shared core',
+    },
+  ]}
+/>
+
+</CaseStudySection>
+
+<CaseStudySection id="process">
+
+## Process
+
+### Starting small
+
+My team was small and working in Adobe XD. Cake began as a grassroots effort: I led our move to Figma so we could build one shared library instead of copying screens between files. Then I built out its components, tokens, type and interaction patterns, with accessibility written into each component rather than added later.
+
+We shared the foundations but let products adapt where their users and platforms needed it. That let Cake support several subsystems, including PC software, enterprise and gaming, and later data visualization.
+
+Cake's first step into code came through product teams. I partnered with their developers to mirror the Figma library in their own code repos. Lenovo Vantage was one of the first to adopt Cake, and Vantage UI 4.0 was built on it.
+
+{/* TODO(mike): optional. Which components or foundations came first in Cake, and why */}
+
+### Letting go of Cake
+
+The hardest call was how to grow Cake into a shared system without losing what made it work. We'd spent years on Cake, and there was good thinking behind its decisions. But as we aligned with Motorola and other Lenovo teams, I had to ask what was best for the whole organization, not just my team.
+
+In the end we made a brand-new cut of the design system and rebuilt every existing component from scratch. We gave up Cake's look, its name and part of the team culture that had grown around it to make way for the One Lenovo vision. It was hard to let go of a product we cared about that much, and that's what made the work so rewarding: building a shared visual language with Motorola that serves the whole company.
+
+### Shaping Hello with Motorola
+
+That work started with our partnership with Motorola to build Hello, one design system for both companies. The first question: how do you create one visual language for two global brands without losing what makes each recognizable? We didn't want to settle it on opinion, so we explored three directions, Editorial, Atmospheric and Glass, each with its own take on color, type and surfaces.
+
+Together with Motorola, we prepared research stimuli across phone, tablet and PC, in light and dark themes, with different primary colors and in different languages. A visual language that only works on one hero screen isn't a design system.
+
+Atmospheric came out ahead. Participants responded to its sense of space, soft shadows, rounded corners, blurred backgrounds and color. One of its hero concepts was a redesign of Lenovo Vantage.
+
+I led the PC explorations as we refined the visual language in the Atmospheric style, working with designers on the Motorola and tablet teams to match the look across phone and tablet. The final visual language was validated in global research with more than 1,200 participants, who strongly preferred it to both companies' previous visual languages. That work shaped the look and feel of Hello PC.
+
+{/* TODO(mike): confirm the research findings against the report, and which ones directly shaped the final direction */}
+
+<Gallery
+  label="Visual language"
+  items={[
+    {
+      alt: 'The Editorial, Atmospheric and Glass concepts side by side on PC and mobile',
+      label: 'Three directions',
+    },
+    {
+      alt: 'Research results comparing the three concepts',
+      label: 'Research results',
+    },
+    {
+      alt: 'Early Atmospheric concepts beside refined PC screens built with Hello PC components',
+      label: 'From concept to Hello PC',
+    },
+  ]}
+/>
+
+### Scaling into Hello PC
+
+With the visual language set, Cake became the starting point for Hello PC, the design system for Lenovo's Windows, desktop, web and enterprise apps. I lead design for Hello PC.
+
+We started with an audit of our components, to decide which could be shared across both brands and which should stay PC-specific. I supported product teams as they adopted it, and set up a contribution process so teams could propose, review and add reusable components. The system went from something a small team maintained to something other teams build on.
+
+### Connecting design and code with AI
+
+A design system only helps if teams can build from it, and AI is now part of how we build and run ours. As Hello PC took shape, we used AI-assisted design-to-code workflows to stand up our own React component kit and Storybook. Designers use AI tools grounded in the PC design system to build interactive prototypes, hosted on Vercel. I connected our component docs and coded prototypes so those tools produce results that match the system.
+
+We also use AI to help build and deploy the Figma library, the dev kit and Storybook, and to help manage governance. The aim is less repetitive work, so designers spend their time on user problems.
+
+{/* TODO(mike): one concrete example, e.g. which tools, what AI does in governance (reviewing contributions? checking token use?), or time saved */}
+
+We set up [cake.lenovo.com](https://cake.lenovo.com/), which still carries Cake's name, as the one place to find everything:
+
+- Figma libraries for components and foundations
+- Storybook for interactive component docs
+- React components published as an npm package
+- Guidelines and templates for consistent implementation
+- AI-ready documentation for design-to-code workflows
+
+<Gallery
+  label="Cake"
+  items={[
+    {
+      alt: 'Cake foundations: color, type and spacing tokens, with a few core components',
+      label: 'Cake foundations',
+    },
+    {
+      alt: 'One component traced from the Figma library to Storybook to a shipped screen',
+      label: 'Figma to Storybook to product',
+    },
+  ]}
+/>
+
+</CaseStudySection>
+
+<CaseStudySection id="accessibility">
+
+## Accessibility
+
+Accessibility is part of each component's definition. We updated the core components to meet WCAG 2.2, so teams get the right behavior by default. Contrast rules live in the tokens, every component has visible focus, and components support light and dark themes and Windows High Contrast.
+
+{/* TODO(mike): confirm the level (WCAG 2.2 AA?) and whether "I led the update" is accurate */}
+
+<Gallery
+  label="Accessibility"
+  items={[
+    {
+      alt: 'A component spec showing its states, focus order and contrast notes',
+      label: 'Accessible by default',
+    },
+  ]}
+/>
+
+</CaseStudySection>
+
+<CaseStudySection id="outcome">
+
+## Outcome
+
+Teams across Lenovo now build from one shared core instead of their own product-specific systems.
+
+- Faster delivery, and less rework for designers and developers.
+- Fewer decisions to make and less cognitive load, because the core answers already live in the system.
+- An AI-readable system: designers and developers using AI tools can reference and pull from it directly.
+- 30+ component families in Figma and React, used by 25+ products, including Lenovo Vantage and enterprise apps.
+- One source of truth across Figma, Storybook, docs and React.
+- A clear way for teams to propose and contribute components.
+- Recognition for the Cake team: a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award in 2024, and a Team Excellence Award in 2023.
+- Lenovo Vantage UI 4.0, built on Cake, earned its delivery team a Lenovo Cloud & Software Team Excellence Award in 2023.
+
+{/* TODO(mike): a quote from an engineer or product lead, if you have one you can share */}
+
+The biggest thing I learned is to treat a design system as a product, with designers, developers and cross-functional partners as its users. It isn't about owning the components. It works when people trust it, understand it and want to build on it. Documentation matters as much as the components, and adoption comes from understanding the problems teams actually have, not from asking them to follow standards.
+
+</CaseStudySection>
