@@ -7,7 +7,7 @@ _Last updated: 2026-11-09_
 | --- | --- | --- | --- |
 | `/` | Home | PageLayout | Hero (name label, point-of-view statement as h1, bio, "See my work" link, portrait on the right), then one ProjectSpotlight per project |
 | `/work/` | Work | PageLayout | All projects, featured first |
-| `/work/tap-to-launch/` | Case study | CaseStudyLayout | Tap to Launch (was `/work/magic-move/`, which redirects here) |
+| `/work/smart-share/` | Case study | CaseStudyLayout | Smart Share (`/work/magic-move/` and `/work/tap-to-launch/` redirect here) |
 | `/work/hello-design-system/` | Case study | CaseStudyLayout | From Cake to Hello PC (design system) |
 | `/work/vantage/` | Case study | CaseStudyLayout | Vantage |
 | `/about/` | About | PageLayout | Portrait, bio, point of view, experience, patents, resume links |
@@ -84,7 +84,7 @@ Each group is a `<CaseStudySection id="…">` wrapping one or more `##` headings
 Put each project's images in its own folder, next to its `index.mdx`:
 
 ```
-src/content/projects/tap-to-launch/
+src/content/projects/smart-share/
   index.mdx
   images/
     cover.png  hero.png  spotlight-wide.png  spotlight-a.png  spotlight-b.png
