@@ -57,8 +57,10 @@ order: 1
 import CaseStudySection from '../../../components/sections/CaseStudySection.astro';
 import Gallery from '../../../components/patterns/Gallery.astro';
 import StatGrid from '../../../components/patterns/StatGrid.astro';
-import cakeEarlyComponents from './images/cake-early-components.jpg';
-import vantageUi4 from './images/vantage-ui-4.jpg';
+import cakeFoundations from './images/cake-foundations.jpg';
+import cakeVariables from './images/cake-variables.jpg';
+import vantageUi4Light from './images/vantage-ui-4-light.jpg';
+import vantageUi4Dark from './images/vantage-ui-4-dark.jpg';
 import windowsHighContrast from './images/windows-high-contrast.jpg';
 import vantageUi4Battery from './images/vantage-ui-4-battery.jpg';
 
@@ -100,10 +102,16 @@ My team was small and working in Adobe XD. Cake began as a grassroots effort: I 
   ratio="16 / 9"
   items={[
     {
-      src: cakeEarlyComponents,
-      alt: 'Cake system architecture in Figma: product-agnostic Buttons, Checkboxes and Chips pages, showing basic, text, icon and dropdown buttons, checkbox states and labels, and status chips',
-      label: 'Early component work',
-      text: 'Product-agnostic buttons, checkboxes and chips, each with every state worked out.',
+      src: cakeFoundations,
+      alt: 'Cake design system in Figma: color tokens for text, primary, secondary, error, warning, info, success, background and border, beside button and menu component pages',
+      label: 'Cake foundations',
+      text: 'Color tokens, buttons and menus, among the first pieces of the shared library.',
+    },
+    {
+      src: cakeVariables,
+      alt: 'Cake color variables in Figma: 47 variables grouped by text, primary, secondary, error, warning, info, success, background and border, each with values for light, dark, Windows High Contrast and an alternate mode',
+      label: 'Figma variables',
+      text: 'Every color as a variable with light, dark and high-contrast modes, so one component adapts to each theme.',
     },
     {
       src: windowsHighContrast,
@@ -123,9 +131,15 @@ Cake's first step into code came through product teams. I partnered with their d
   ratio="16 / 9"
   items={[
     {
-      src: vantageUi4,
-      alt: 'Lenovo Vantage redesign home screen: a device card for a Yoga 7 laptop with serial and BIOS details, battery at 50% and warranty status rings, a Get support panel and a Google Workspace offer, with a navigation rail on the left',
+      src: vantageUi4Light,
+      alt: 'Lenovo Vantage UI 4.0 home screen in light theme: a device card for a Yoga 7 laptop with serial and BIOS details, battery at 50% and warranty status rings, a Get support panel and a Google Workspace offer',
       label: 'Vantage UI 4.0, built on Cake',
+    },
+    {
+      src: vantageUi4Dark,
+      alt: 'The same Lenovo Vantage UI 4.0 home screen in dark theme',
+      label: 'Dark theme',
+      text: 'The same screen in dark theme, from the same components and tokens.',
     },
     {
       src: vantageUi4Battery,
