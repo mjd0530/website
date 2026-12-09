@@ -28,6 +28,7 @@ title: Smart Share / Magic Move     # required
 subtitle: One-line headline         # required, gray line under the title
 subtitleLink: { text, href, label? } # optional; links `text` inside the subtitle on the case study page only
 summary: Outcome-first sentence(s). # required, home spotlight + case-study intro
+lede: …                             # optional, replaces summary in the case-study header (avoids repeating the home spotlight)
 intro: ["…"]                        # optional, extra overview paragraph(s), case-study header only
 client: Lenovo UXD · Project Fuji   # required (screen-reader text on the card)
 years: "2023–2026"                  # required; shown as "Years" in the case study header

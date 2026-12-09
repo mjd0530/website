@@ -25,6 +25,9 @@ const projects = defineCollection({
           .object({ text: z.string(), href: z.string().url(), label: z.string().optional() })
           .optional(),
         summary: z.string(),
+        // Optional case-study opening that replaces `summary` in the case study header, so a
+        // reader arriving from the home spotlight doesn't read the same sentence twice.
+        lede: z.string().optional(),
         // Extra overview paragraph(s) shown only in the case study header, after the summary
         intro: z.array(z.string()).optional(),
         client: z.string(),

@@ -28,6 +28,7 @@ const {
   subtitle,
   subtitleLink,
   summary,
+  lede,
   intro,
   impact,
   impactIntro,
@@ -88,7 +89,7 @@ const meta = [
             subtitle
           )}
         </p>
-        <p>{summary}</p>
+        <p>{lede ?? summary}</p>
         {intro?.map((para) => (
           <p>{para}</p>
         ))}
