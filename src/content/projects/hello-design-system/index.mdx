@@ -57,6 +57,7 @@ order: 1
 import CaseStudySection from '../../../components/sections/CaseStudySection.astro';
 import Gallery from '../../../components/patterns/Gallery.astro';
 import StatGrid from '../../../components/patterns/StatGrid.astro';
+import cakeEarlyComponents from './images/cake-early-components.jpg';
 import vantageUi4 from './images/vantage-ui-4.jpg';
 import vantageUi4Battery from './images/vantage-ui-4-battery.jpg';
 
@@ -92,6 +93,19 @@ We needed a shared core that could serve very different products without forcing
 ### Starting small
 
 My team was small and working in Adobe XD. Cake began as a grassroots effort: I led our move to Figma so we could build one shared library instead of copying screens between files. Then I built out its components, tokens, type and interaction patterns, with accessibility written into each component rather than added later.
+
+<Gallery
+  label="Early component work"
+  ratio="16 / 9"
+  items={[
+    {
+      src: cakeEarlyComponents,
+      alt: 'Cake system architecture in Figma: product-agnostic Buttons, Checkboxes and Chips pages, showing basic, text, icon and dropdown buttons, checkbox states and labels, and status chips',
+      label: 'Early component work',
+      text: 'Product-agnostic buttons, checkboxes and chips, each with every state worked out.',
+    },
+  ]}
+/>
 
 We shared the foundations but let products adapt where their users and platforms needed it. That let Cake support several subsystems, including PC software, enterprise and gaming, and later data visualization.
 
