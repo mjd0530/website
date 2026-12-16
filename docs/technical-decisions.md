@@ -63,7 +63,12 @@ _2026-11-09 · Accepted_
 **CI/CD.** `.github/workflows/ci.yml`: every push and PR runs check, lint, build, tests and Lighthouse; pushes to `main` then build with `withastro/action@v6` and deploy with `actions/deploy-pages@v5`.
 **One-time setup (Mike).** Repo Settings → Pages → Source: GitHub Actions. Custom domain is set by `public/CNAME`; DNS cut-over follows ADR-003.
 
-## ADR-009 Case-study slug: Tap to Launch
+## ADR-009 Case-study slug: Tap to Launch (superseded by ADR-010)
 _2026-11-19 · Accepted_
 
 The Magic Move case study moves from `/work/magic-move/` to `/work/tap-to-launch/` to match its title and the feature's final public name. `astro.config.mjs` redirects the old address. Media files keep their `/media/magic-move/` paths, which visitors rarely see.
+
+## ADR-010 Case-study name and slug: Smart Share
+_2026-12-09 · Accepted (Mike) · Supersedes ADR-009_
+
+The case study is titled **Smart Share**, the name the product shipped under, and moves to `/work/smart-share/`. "Tap to Launch" was the name the tap later carried in Lenovo Smart Connect, so as the title it clashed with a body, resume, video and metrics that all say Smart Share. The case study now mentions Tap to Launch once, in the Outcome, as that later feature name. Magic Move, the internal project name, is no longer mentioned in the text (2026-12-09, Mike); it still shows in some screenshots and their alt text. `astro.config.mjs` redirects both `/work/magic-move/` and `/work/tap-to-launch/`. Media keeps its `/media/magic-move/` paths.

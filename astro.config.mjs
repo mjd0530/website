@@ -8,8 +8,10 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'always',
   integrations: [mdx(), sitemap()],
-  // Old case-study address from before the Tap to Launch rename (2026-11-19)
+  // Old case-study addresses: Smart Share rename (2026-12-09), Cake & HelloPC rename (2026-12-16)
   redirects: {
-    '/work/magic-move/': '/work/tap-to-launch/',
+    '/work/hello-design-system/': '/work/cake-hello-pc/',
+    '/work/magic-move/': '/work/smart-share/',
+    '/work/tap-to-launch/': '/work/smart-share/',
   },
 });
