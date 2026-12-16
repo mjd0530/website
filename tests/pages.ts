@@ -2,7 +2,7 @@
 export const pages = [
   '/',
   '/work/smart-share/',
-  '/work/hello-design-system/',
+  '/work/cake-hello-pc/',
   '/about/',
   '/resume/',
   '/contact/',

@@ -1,0 +1,273 @@
+---
+title: Cake & HelloPC
+subtitle: Lenovo's AI-ready design system for Windows and web apps
+summary: I lead design for HelloPC, Lenovo's design system for Windows, desktop, web and enterprise apps. It started in 2022 as Cake, a grassroots Figma library my small team built, and now underpins 25+ products.
+lede: Cake grew from a grassroots Figma library into HelloPC, Lenovo's AI-ready design system for Windows and web experiences.
+client: Lenovo UXD
+years: 2022–Present
+role: Lead UX Designer, Design Systems Lead
+scope:
+  [
+    Design systems,
+    Design tokens,
+    Visual design language,
+    Accessibility,
+    Design to code,
+    AI-assisted workflows,
+    Governance,
+  ]
+awards: 'Circle of Excellence “Dream Team” Award (2024) · VP Team Excellence Award (2024) · Team Excellence Award, Cake Design System (2023) · Lenovo Cloud & Software Team Excellence Award, Vantage UI 4.0 (2023)'
+team: 'HelloPC: me, a design contributor and a summer intern · Partners: design system teams for PC, mobile, tablet and Qira AI'
+# TODO(mike): add the remaining images (body slots) (see docs/sitemap.md, Adding images)
+cover:
+  {
+    src: ./images/hero.png,
+    alt: "HelloPC design system overview: the hello pc logo and the line Lenovo's design system for Windows and web apps, a palette of nine color families with light and dark shades, the Rookery New typeface in regular, medium and bold, a set of line icons, four app icons, and two redesigned apps built with it, Lenovo Vantage and Lenovo Aura Ignition",
+    label: 'HelloPC design system',
+  }
+hero:
+  {
+    src: ./images/hellopc-figma-library-hero.jpg,
+    alt: 'HelloPC Design System, Figma library: foundations, components and AI patterns designed once in Figma and themed through variable modes, beside the Atmospheric Lenovo Vantage home screen on a Windows desktop and panels of the color ramps, typography, an AI query input and buttons',
+    label: 'HelloPC Figma library',
+  }
+spotlight:
+  - {
+      src: ./images/hero.png,
+      alt: 'HelloPC design system: color palette, Rookery New type, icons and two apps built with it, Lenovo Vantage and Lenovo Aura Ignition',
+      label: 'HelloPC design system overview',
+    }
+sections:
+  - { id: overview, label: Overview }
+  - { id: challenge, label: Challenge }
+  - { id: process, label: Process }
+  - { id: outcome, label: Outcome }
+featured: true
+order: 1
+---
+
+import CaseStudySection from '../../../components/sections/CaseStudySection.astro';
+import Gallery from '../../../components/patterns/Gallery.astro';
+import StatGrid from '../../../components/patterns/StatGrid.astro';
+import fragmentedApps from './images/fragmented-apps-desktop.jpg';
+import buttonAudit from './images/button-audit.jpg';
+import cardAudit from './images/card-audit.jpg';
+import vdlEditorialOverview from './images/vdl-editorial-overview.jpg';
+import vdlAtmosphericOverview from './images/vdl-atmospheric-overview.jpg';
+import vdlGlassOverview from './images/vdl-glass-overview.jpg';
+import vdlAtmosphericVantageLight from './images/vdl-atmospheric-vantage-light.jpg';
+import helloPcSiteHome from './images/hello-pc-site-desktop-v2.jpg';
+import cakeFigmaLibrary from './images/cake-figma-library-v2.jpg';
+import helloPcResources from './images/hello-pc-resources-desktop-v2.jpg';
+import helloPcStorybookButton from './images/hello-pc-button-variants-desktop-v2.jpg';
+
+<CaseStudySection id="challenge">
+
+## Challenge
+
+Lenovo builds software for consumer, commercial, enterprise, gaming and device experiences. When I joined in 2022, many of those teams were solving the same UX problems on their own.
+
+- Each product had its own design language, with nothing shared at the core.
+- Designs drifted from what shipped, and interaction states and accessibility were often missing.
+- Repeat work kept the team from scaling and made a coherent experience across our apps difficult.
+
+We needed a shared core that could serve very different products without forcing every team into the same solution.
+
+<Gallery
+  label="Before"
+  ratio="3060 / 1816"
+  items={[
+    {
+      src: fragmentedApps,
+      alt: 'Three Lenovo apps overlapping on a Windows 11 desktop: the older consumer Lenovo Vantage with a teal header and dark promo cards, Lenovo Commercial Vantage in a dark theme with blue pill buttons, and Lenovo Freestyle in light grey and purple with navy device tiles. Each uses its own colors, type, buttons and layout',
+      label: 'Many systems, no shared core',
+      text: 'Three Lenovo apps on one desktop, each with its own colors, type, buttons and layout.',
+    },
+  ]}
+/>
+
+</CaseStudySection>
+
+<CaseStudySection id="process">
+
+## Process
+
+### Starting small
+
+My team was small and working in Adobe XD. Cake began as a grassroots effort: I led our move to Figma and built out one shared library of components, tokens, type and interaction patterns, with accessibility written into each component rather than added later.
+
+### Auditing our components
+
+In an early Cake workshop, my team pulled components from each of our apps and sorted them by type. Each app had solved the same jobs again, in its own style.
+
+<Gallery
+  label="Component audit"
+  ratio="3840 / 2155"
+  items={[
+    {
+      src: buttonAudit,
+      alt: 'Buttons: one component, many treatments. 52 different button examples across 8 Lenovo apps at the start of the design system effort, in columns by app: Vantage Consumer (19), Vantage Commercial (10), LVF (5), Freestyle (3), Lenovo Welcome (10), Lenovo Go (2), Asset Tagging (2) and Mode Switcher (1), with pill, square, gradient, outlined, text-link and icon buttons in different colors and sizes',
+      label: 'Buttons across 8 apps',
+      text: '52 different buttons from 8 Lenovo apps, at the start of Cake.',
+    },
+    {
+      src: cardAudit,
+      alt: 'Cards: one component, many treatments. 37 different card examples across 6 Lenovo apps at the start of the design system effort, in columns by app: Vantage Consumer (16), Vantage Commercial (2), LVF (6), Freestyle (8), Lenovo Welcome (4) and Lenovo Go (1), mixing light and dark cards, gradient pricing cards, photo cards and settings panels',
+      label: 'Cards across 6 apps',
+      text: '37 different cards from 6 Lenovo apps, at the start of Cake.',
+    },
+  ]}
+/>
+
+Seeing how many versions of the same component we'd built was eye-opening for my team. It was just as powerful with senior leadership: the audit made the cost of having no shared system easy to see, and it helped build momentum for the design system.
+
+{/* TODO(mike): optional. One thing the audit showed that shaped what Cake built first */}
+
+### Building components and tokens
+
+I built product-agnostic components with every state worked out, and set up every color as a Figma variable so one component adapts to each theme.
+
+Products shared the foundations but could adapt where they needed to, so Cake grew to cover PC software, enterprise, gaming and data visualization. I partnered with product developers to mirror the library in their code. Lenovo Vantage was one of the first to adopt it, and Vantage UI 4.0 was built on it.
+
+<Gallery
+  label="Cake Figma library"
+  ratio="16 / 9"
+  items={[
+    {
+      src: cakeFigmaLibrary,
+      alt: "Cake Design System Figma library: the line Lenovo's one design system, with foundations, components and AI patterns designed once in Figma and themed through variable modes, beside a Lenovo Vantage home screen on a Windows desktop and panels of the color ramps, typography, alerts and toasts, an AI chat greeting and buttons in every state",
+      label: 'Cake Figma library',
+      text: 'Foundations, components and AI patterns designed once in Figma and themed through variable modes, shown with Lenovo Vantage.',
+    },
+  ]}
+/>
+
+{/* TODO(mike): optional. Which components or foundations came first in Cake, and why */}
+
+Cake was the foundation our team designed, maintained and built on for about three years, until the Motorola partnership began in late 2025. At the end of its life cycle, the Cake Figma library had:
+
+<StatGrid
+  items={[
+    { value: '81', label: 'teams using it' },
+    { value: '34', label: 'products built on it' },
+    { value: '133', label: 'components' },
+  ]}
+  tone="accent"
+/>
+
+Reusable foundations, components and guidance meant teams stopped redesigning the same patterns, and experiences across our apps became more consistent.
+
+### Shaping Hello with Motorola
+
+With Motorola, we set out to build Hello, one visual language for two global brands spanning web, PC, tablet, phone and AI experiences. One of the first exercises our teams ran together was a visual design language exploration. We explored three directions, Editorial, Atmospheric and Liquid Glass, and tested them across phone, tablet and PC, in light and dark themes and different languages. I led the Atmospheric workstream. It's the direction people responded to most, it came out ahead in the research, and we chose it as the foundation of the Hello visual language.
+
+<Gallery
+  label="Three directions"
+  ratio="16 / 9"
+  items={[
+    {
+      src: vdlAtmosphericOverview,
+      alt: 'Concept B, Atmospheric: Lenovo Vantage home and the Lenovo Now welcome flow, each in light and dark, with blue gradient hero panels and soft rounded cards',
+      label: 'Concept B: Atmospheric',
+      text: 'Blue gradient panels and soft rounded cards. This is the direction I led and the one we chose.',
+    },
+    {
+      src: vdlAtmosphericVantageLight,
+      alt: 'Atmospheric Lenovo Vantage home in light mode: a blue gradient About card for the device, cards for system update, parts and health report, a battery ring, quick links and a warranty promo',
+      label: 'Atmospheric: Lenovo Vantage, light',
+      text: 'The Atmospheric direction applied to the Lenovo Vantage home screen.',
+    },
+    {
+      src: vdlEditorialOverview,
+      alt: 'Concept A, Editorial: Lenovo Vantage home and the Lenovo Now welcome flow, each in light and dark, with bold type, a large device photo and hairline dividers',
+      label: 'Concept A: Editorial',
+      text: 'Bold type, large device photos and hairline dividers, in light and dark.',
+    },
+    {
+      src: vdlGlassOverview,
+      alt: 'Concept C, Liquid Glass: Lenovo Vantage home and the Lenovo Now welcome flow, each in light and dark, with frosted translucent panels over the wallpaper and photography',
+      label: 'Concept C: Liquid Glass',
+      text: 'Frosted, translucent panels over the wallpaper and photography.',
+    },
+  ]}
+/>
+
+From there I led the PC explorations as we refined it, working with the Motorola and tablet designers to keep the look consistent across devices. Global research then validated the final visual language, and it shaped the look and feel of HelloPC.
+
+{/* TODO(mike): confirm the research findings against the report, and which ones directly shaped the final direction */}
+
+### Letting go of Cake
+
+Growing Cake into a system for the whole organization meant a brand-new cut: we rebuilt every component from scratch and gave up Cake's look, its name and part of the culture around it to make way for the One Lenovo vision. It was hard to let go of something we cared about that much, and that's what made the work so rewarding.
+
+### Scaling into HelloPC
+
+Cake's lessons and structure carried into HelloPC, the design system for Lenovo's Windows, desktop, web and enterprise apps, and I lead its design. We audited our components to decide what to share across both brands and what to keep PC-specific, and I set up a contribution process so other teams could propose and add components.
+
+### Designing AI patterns
+
+With my design systems team, I designed the AI patterns in the system, including AI chat and the AI query input. They serve Lenovo's AI tools across the portfolio, from consumer and commercial products to internal ones.
+
+### Making HelloPC AI-ready
+
+HelloPC began as AI tools became capable of producing React components for the design system, so I set out to make the system itself something AI could build from. We used AI-assisted design-to-code workflows to stand up our own React component kit and [Storybook](https://cake.lenovo.com/storybook/), and AI still helps us build and deploy the Figma library and the [dev kit](https://cake.lenovo.com/storybook/?path=/docs/introduction--docs).
+
+I created a repo of agent skills tuned to HelloPC and connected it to our component docs, so AI agents build interactive prototypes that follow the system's rules, hosted on Vercel. The skills are tool-agnostic: designers, product owners and engineers can use whichever AI tool they prefer. On the design side, we mostly use Cursor and Claude.
+
+{/* TODO(mike): the clipboard widget prototype as the example: what was built with the skills, how quickly, and what it shows */}
+
+The same approach runs our governance. When a team sends an intake request, my AI agent checks it against what's already in the system and proposes consolidations, refactors or pushback when a component already exists. It helps set up the next phase, and it supports me through the whole life of an intake request or a team's contribution.
+
+Everything lives in one place, [cake.lenovo.com](https://cake.lenovo.com/), which still carries Cake's name: the Figma library, Storybook docs, the React package, guidelines, AI-ready documentation and a [data visualization playground](https://cake.lenovo.com/datavis/), where anyone can chart real data and paste the result into a coded prototype or a Figma file.
+
+<Gallery
+  label="HelloPC site and Storybook"
+  ratio="8 / 5"
+  items={[
+    {
+      src: helloPcSiteHome,
+      alt: 'The hello pc site at cake.lenovo.com in a browser window on a Windows desktop: a purple gradient hero reading hello pc is the new age of PC and web software design for Lenovo and Motorola, above four cards: Modern, Accessible, One Lenovo and AI-ready',
+      label: 'cake.lenovo.com',
+      text: "The home of HelloPC, which still carries Cake's name.",
+    },
+    {
+      src: helloPcResources,
+      alt: 'The Resources page of the hello pc site in a browser window on a Windows desktop: four cards for the hello pc Figma file, Storybook, Devkit starter kit and data visualization playground, each with a short description and a link',
+      label: 'Resources',
+      text: 'The Figma file, Storybook, dev kit and data visualization playground, all in one place.',
+    },
+    {
+      src: helloPcStorybookButton,
+      alt: 'The hello pc Storybook in a browser window on a Windows desktop, showing every Button variant: fill, outline, tonal and ghost styles in primary, secondary and destructive intents with disabled states, four sizes, and inverse buttons on a dark surface',
+      label: 'Storybook: Button variants',
+      text: 'Every Button style, intent, size and state, documented in Storybook.',
+    },
+  ]}
+/>
+
+</CaseStudySection>
+
+<CaseStudySection id="outcome">
+
+## Outcome
+
+Teams across Lenovo now build from one shared core instead of their own product-specific systems.
+
+<StatGrid
+  items={[
+    { value: '42', label: 'documented foundation and component pages' },
+    { value: '25+', label: 'products built on HelloPC' },
+    { value: '1,200+', label: 'research participants validated the shared visual language' },
+  ]}
+  tone="accent"
+/>
+
+- One source of truth across Figma, Storybook, docs and React.
+- An AI-readable system that design and development tools can pull from directly.
+- A clear way for teams to propose and contribute components.
+
+{/* TODO(mike): a quote from an engineer or product lead, if you have one you can share */}
+
+The biggest thing I learned is to treat a design system as a product, with designers, developers and partners as its users. It works when people trust it, understand it and want to build on it, and adoption comes from understanding the problems teams actually have.
+
+</CaseStudySection>
