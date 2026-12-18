@@ -7,14 +7,14 @@ import ProjectCard from '../../components/patterns/ProjectCard.astro';
 const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
   (a, b) => a.data.order - b.data.order,
 );
-const earlier = (await getCollection('archive', (p) => p.data.status === 'public')).sort(
+const bSides = (await getCollection('archive', (p) => p.data.status === 'public')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 ---
 
 <BaseLayout
   title="Work"
-  description="Case studies by Mike DeMar: design systems, hardware and software experiences, and AI patterns at Lenovo, plus earlier work from Bronto."
+  description="Case studies by Mike DeMar: design systems, hardware and software experiences, and AI patterns at Lenovo, plus B-sides: earlier projects and things made for fun."
 >
   <div class="container work">
     <header class="intro">
@@ -24,17 +24,17 @@ const earlier = (await getCollection('archive', (p) => p.data.status === 'public
     {projects.map((p, i) => (
       <ProjectSpotlight project={p} priority={i === 0} />
     ))}
-    {earlier.length > 0 && (
-      <section id="earlier-work" class="earlier" aria-labelledby="earlier-heading">
-        <header class="earlier-intro">
-          <h2 id="earlier-heading">Earlier work</h2>
-          <p>Projects from before Lenovo, kept here for the record.</p>
+    {bSides.length > 0 && (
+      <section id="b-sides" class="b-sides" aria-labelledby="b-sides-heading">
+        <header class="b-sides-intro">
+          <h2 id="b-sides-heading">B-sides</h2>
+          <p>Earlier projects and things I made for fun, from Bronto to logos.</p>
         </header>
-        <ul class="earlier-grid" role="list">
-          {earlier.map((p) => (
+        <ul class="b-sides-grid" role="list">
+          {bSides.map((p) => (
             <li>
               <ProjectCard
-                href={`/work/earlier/${p.id}/`}
+                href={`/work/b-sides/${p.id}/`}
                 title={p.data.title}
                 client={p.data.company ?? ''}
                 cover={p.data.cover}
@@ -62,23 +62,23 @@ const earlier = (await getCollection('archive', (p) => p.data.status === 'public
     max-width: var(--measure);
   }
 
-  .earlier {
+  .b-sides {
     display: grid;
     gap: var(--space-6);
     scroll-margin-block-start: var(--sticky-top);
   }
 
-  .earlier-intro {
+  .b-sides-intro {
     display: grid;
     gap: var(--space-2);
     max-width: var(--measure);
   }
 
-  .earlier-intro p {
+  .b-sides-intro p {
     color: var(--color-text-muted);
   }
 
-  .earlier-grid {
+  .b-sides-grid {
     display: grid;
     gap: var(--space-6) var(--card-gap);
     margin: 0;
@@ -87,13 +87,13 @@ const earlier = (await getCollection('archive', (p) => p.data.status === 'public
   }
 
   @media (min-width: 40em) {
-    .earlier-grid {
+    .b-sides-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @media (min-width: 64em) {
-    .earlier-grid {
+    .b-sides-grid {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
