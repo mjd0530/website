@@ -1,6 +1,6 @@
 ---
 /**
- * B-side: a light project page for earlier or fun work (no hero, stats or table of contents).
+ * Archive: a light project page for earlier or fun work (no hero, stats or table of contents).
  * Title, a one-line summary, the facts, a short story, then every image in a grid
  * that opens in the shared viewer. Content: src/content/archive/<slug>/index.md.
  */
@@ -42,9 +42,9 @@ const shareImage = cover.src
 ---
 
 <BaseLayout title={title} description={summary} image={shareImage}>
-  <div class="container b-sides">
-    <a class="back" href="/work/#b-sides">
-      <span aria-hidden="true">←&nbsp;</span>B-sides
+  <div class="container archive">
+    <a class="back" href="/work/#archive">
+      <span aria-hidden="true">←&nbsp;</span>Archive
     </a>
     <header class="head">
       <h1>{title}</h1>
@@ -64,8 +64,8 @@ const shareImage = cover.src
     )}
     {next && (
       <nav class="next" aria-label="Next project">
-        <a href={`/work/b-sides/${next.id}/`}>
-          <span class="meta">Next B-side</span>
+        <a href={`/work/archive/${next.id}/`}>
+          <span class="meta">Next in archive</span>
           <span class="next-title">
             {next.data.title}
             <span aria-hidden="true">&nbsp;→</span>
@@ -77,7 +77,7 @@ const shareImage = cover.src
 </BaseLayout>
 
 <style>
-  .b-sides {
+  .archive {
     display: grid;
     gap: var(--space-6);
     padding-block: var(--space-6) 0;

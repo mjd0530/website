@@ -83,7 +83,7 @@ Poppins and Roboto were considered and rejected: both read as template defaults 
 | Personal photo | Replace with the new portrait, cropped tighter |
 | Brand blue #1074bc | Keep as accent lineage, retuned per theme |
 | Thumbnail grid and lightbox | Retire |
-| Bronto / Intuit projects | Retired 2026-11-09; **brought back 2026-12-18** as a "B-sides" section on /work/ with light pages (Bronto and logos public; Intuit Health hidden) |
+| Bronto / Intuit projects | Retired 2026-11-09; **brought back 2026-12-18** as an "Archive" section (first called B-sides) on /work/ with light pages (Bronto and logos public; Intuit Health hidden) |
 | jQuery, Skeleton, Shadowbox, Universal Analytics, zoom-blocking viewport | Retire |
 
 ## From charleshonig.design (inspiration, not a spec)
@@ -115,4 +115,4 @@ Poppins and Roboto were considered and rejected: both read as template defaults 
 | 2026-12-04 | Impact becomes its own case-study section (h2, in the TOC) right after the overview, instead of a small label under the hero media. Challenge gets its own `challenge` id (Mike) |
 | 2026-12-04 | Resume: Skills moves into the rail beside Experience, grouped Design / Leadership / Tools; Experience's heading sits at the top of the content column. Each job can open with a one- or two-sentence `context` line before its points. Skills follows Experience in the source, so it reads after it on small screens and for screen readers. Inspired by designbymurphy.com (Mike). TODO(mike): rewrite the drafted context lines |
 | 2026-12-05 | Case study header adds Years and Team: Role / Years / Team / Awards / Focus. Recruiters need when and with whom at a glance (simulated recruiter study, `docs/research/2026-12-recruiter-simulation.md`). Awards shortened to the award name; the full context stays in Outcome. Home bio names the team size (Mike) |
-| 2026-12-18 | B-sides (first called Earlier work; renamed the same day so it also fits fun experiments like the UXD Insider sticker): fun and legacy projects (Bronto, logos, later Citrix) get a captioned card grid under the case studies on /work/ and light pages at /work/b-sides/<slug>/, so they aren't lost but don't compete with the hero case studies. Not on home. Images and copy from the 2019 site, rewritten in today's voice (Mike) |
+| 2026-12-18 | B-sides (first called Earlier work; renamed the same day so it also fits fun experiments like the UXD Insider sticker): fun and legacy projects (Bronto, logos, later Citrix) get a captioned card grid under the case studies on /work/ and light pages at /work/archive/<slug>/, so they aren't lost but don't compete with the hero case studies. Images and copy from the 2019 site, rewritten in today's voice (Mike). Later the same day: renamed "Archive" (URLs /work/archive/, old b-sides URLs redirect) and added it below the case studies on the home page too. |

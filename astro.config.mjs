@@ -13,5 +13,6 @@ export default defineConfig({
     '/work/hello-design-system/': '/work/cake-hello-pc/',
     '/work/magic-move/': '/work/smart-share/',
     '/work/tap-to-launch/': '/work/smart-share/',
+    '/work/b-sides/[slug]': '/work/archive/[slug]',
   },
 });

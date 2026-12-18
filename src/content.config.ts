@@ -75,7 +75,7 @@ const projects = defineCollection({
   },
 });
 
-// B-sides: earlier and fun projects, as light pages listed under the case studies on /work/ (docs/sitemap.md).
+// Archive: earlier and fun projects, as light pages listed under the case studies on /work/ (docs/sitemap.md).
 // No hero, stats or table of contents: a short story, the facts and a grid of images.
 const archive = defineCollection({
   loader: glob({ pattern: '**/index.md', base: './src/content/archive' }),
