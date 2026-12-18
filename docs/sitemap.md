@@ -24,7 +24,7 @@ _Last updated: 2026-11-09_
 - Footer: © year, Email, LinkedIn, Dribbble, X, Resume, MDOS.
 
 ## B-sides content model
-Fun and legacy projects that aren't hero case studies (2026-12-18; section named "B-sides" so it also fits new experiments like stickers). They're listed as captioned cards under the case studies on `/work/` (`#b-sides`) and each gets a light page. One folder per project: `src/content/archive/<slug>/index.md` plus `images/`. Not on the home page.
+Fun and legacy projects that aren't hero case studies (2026-12-18; section named "B-sides" so it also fits new experiments like stickers). They're listed as captioned cards under the case studies on the home page and on `/work/` (both `#b-sides`), and each gets a light page. One folder per project: `src/content/archive/<slug>/index.md` plus `images/`.
 
 ```yaml
 title: Pangea UI                     # required
