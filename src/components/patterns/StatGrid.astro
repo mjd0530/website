@@ -111,8 +111,10 @@ const feature = layout === 'feature' && items.length > 1;
     margin-block-end: var(--space-3);
   }
 
+  /* Bigger than the rows, but lighter, so the headline reads large without feeling heavy */
   .feature li:first-child .value {
-    font-size: clamp(3rem, 2.2rem + 3.5vw, 5rem);
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    font-weight: 500;
     white-space: nowrap;
   }
 

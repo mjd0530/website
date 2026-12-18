@@ -244,12 +244,13 @@ const [first, second] = layers;
     opacity: 0;
   }
 
-  /* Key: the F11 cap (236, 272; 297 wide) sits on its violet side and presses down 22px */
+  /* Key: the F11 cap (241, 277; 287 × 176) sits on its violet side and presses down 26px,
+     so its bottom edge lands exactly on the side's bottom edge */
   .stage .key {
     position: absolute;
-    left: 30.729%; /* 236 */
-    top: 20.732%; /* 272 */
-    width: 38.672%; /* 297 */
+    left: 31.38%; /* 241 */
+    top: 21.113%; /* 277 */
+    width: 37.37%; /* 287 */
   }
 
   @keyframes drag {
@@ -296,7 +297,7 @@ const [first, second] = layers;
     }
   }
 
-  /* Down 22px (of the cap's 181), held, then back up */
+  /* Down 26px (of the cap's 176), held, then back up */
   @keyframes press {
     0%,
     20% {
@@ -304,7 +305,7 @@ const [first, second] = layers;
     }
     35%,
     55% {
-      transform: translateY(12.15%);
+      transform: translateY(14.77%);
     }
     75%,
     100% {
