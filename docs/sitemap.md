@@ -17,7 +17,7 @@ _Last updated: 2026-11-09_
 | `/404` | Not found | PageLayout | Friendly message, links home and to Work |
 
 ## Navigation
-- Primary: Home · About · Resume · Contact (text links, left-aligned; active page bold, `aria-current="page"`). No logo in v1. Theme switcher at the right end of the nav row.
+- Primary: Home · About · Resume · Contact as tabs (left-aligned; muted text, the current page full-strength with a 3px accent bar under it and `aria-current="page"`, a faint bar on hover; 2026-12-18). No logo in v1. Theme switcher at the right end of the nav row.
 - Mobile: the same four links stay inline on one row (no hamburger). The header is sticky with a frosted backdrop at every size.
 - Mobile header: one row down to 320px; the MDOS link leaves the header below 30em.
 - Footer: © year, Email, LinkedIn, Dribbble, X, Resume, MDOS.
