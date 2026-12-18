@@ -95,7 +95,8 @@ const archive = defineCollection({
       role: z.string().optional(),
       focus: z.array(z.string()).min(1),
       cover: media,
-      images: z.array(media),
+      // `wide: true` spans the whole grid at the image's own shape
+      images: z.array(media.extend({ wide: z.boolean().optional() })),
       // Shape of every tile in the image grid; the viewer shows each image whole
       ratio: z.string().default('3 / 2'),
       columns: z.union([z.literal(2), z.literal(3)]).default(2),

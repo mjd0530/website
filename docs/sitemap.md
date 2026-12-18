@@ -35,7 +35,7 @@ role: Lead Product Designer          # optional
 focus: [Design system]               # required
 cover: { src: ./images/a.png, alt }  # card image
 images:                              # page grid, in order; each opens in the viewer
-  - { src: ./images/a.png, alt: "…" }
+  - { src: ./images/a.png, alt: "…" }   # add wide: true to span the grid at its own shape
 ratio: '3 / 2'                       # tile shape for the grid (default 3 / 2)
 columns: 3                           # optional; 3 for phone screens and logos
 order: 1

@@ -5,12 +5,14 @@
  * never ends on a lone half-width card.
  * `columns={3}` suits small or portrait images (phone screens, logos): two columns
  * on tablets, three from 1024px, and no wide last card.
+ * An item with `wide: true` spans every column at its own shape (no crop), e.g. a
+ * landscape mockup after a grid of square stickers.
  */
 import Media from '../primitives/Media.astro';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
-  items: { src?: ImageMetadata; alt: string; label?: string }[];
+  items: { src?: ImageMetadata; alt: string; label?: string; wide?: boolean }[];
   ratio?: string;
   columns?: 2 | 3;
 }
@@ -20,13 +22,13 @@ const lastIsWide = columns === 2 && items.length % 2 === 1 && items.length > 1;
 ---
 
 <div class:list={['media-grid', { three: columns === 3 }]}>
-  {items.map((item, i) => {
-    const wide = lastIsWide && i === items.length - 1;
+  {items.map(({ wide: ownShape, ...item }, i) => {
+    const wide = ownShape || (lastIsWide && i === items.length - 1);
     return (
       <div class:list={['cell', { wide }]}>
         <Media
           {...item}
-          ratio={ratio}
+          ratio={ownShape ? 'auto' : ratio}
           sizes={
             wide
               ? '(min-width: 64em) 66vw, 100vw'
