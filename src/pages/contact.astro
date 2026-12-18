@@ -1,24 +1,144 @@
 ---
-// Placeholder until the Contact page is built in Phase 5.
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/primitives/Button.astro';
 import { email, profiles } from '../data/site';
+import { pdfPath } from '../data/resume';
+
+const elsewhere = [
+  { label: 'LinkedIn', href: profiles.linkedin },
+  { label: 'Dribbble', href: profiles.dribbble },
+  { label: 'X', href: profiles.x },
+];
 ---
 
-<BaseLayout title="Contact" description="Get in touch with Mike DeMar.">
-  <div class="container stub">
-    <h1>Contact</h1>
-    <p>
-      Email me at <a href={`mailto:${email}`}>{email}</a>, or reach me on{' '}
-      <a href={profiles.linkedin}>LinkedIn</a>. You can also find my work on{' '}
-      <a href={profiles.dribbble}>Dribbble</a>.
-    </p>
-  </div>
+<BaseLayout
+  title="Contact"
+  description="Get in touch with Mike DeMar, Lead UX Designer at Lenovo in Raleigh-Durham, NC, about design leadership, design systems and AI product work."
+>
+  <article class="container contact">
+    <header class="rail-layout">
+      <h1>Contact</h1>
+      <div class="prose">
+        {/* TODO(mike): say which roles you're open to (e.g. Lead, Staff or Principal; IC or manager) and remote / hybrid / on-site. */}
+        <p class="intro">
+          I'm always happy to talk about design leadership, design systems and AI product work.
+          Email is the best way to reach me.
+        </p>
+        <p class="email">
+          <a href={`mailto:${email}`}>{email}</a>
+        </p>
+        <dl class="facts">
+          <div>
+            <dt class="meta">Based in</dt>
+            <dd>Raleigh-Durham, North Carolina (Eastern Time)</dd>
+          </div>
+          <div>
+            <dt class="meta">Currently</dt>
+            <dd>Lead UX Designer at Lenovo, leading a team of five designers</dd>
+          </div>
+          <div>
+            <dt class="meta">Freelance</dt>
+            <dd>Through Orchard UX, my personal design studio</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <section class="rail-layout block" aria-labelledby="resume">
+      <h2 id="resume">Resume</h2>
+      <div class="prose">
+        <p>My experience, skills and recognition on one page, or as a PDF to share.</p>
+        <p class="actions">
+          <Button variant="secondary" href="/resume/">
+            View resume
+          </Button>
+          <Button variant="secondary" href={pdfPath} download>
+            Download PDF
+          </Button>
+        </p>
+      </div>
+    </section>
+
+    <section class="rail-layout block" aria-labelledby="elsewhere">
+      <h2 id="elsewhere">Elsewhere</h2>
+      <ul class="links">
+        {elsewhere.map((l) => (
+          <li>
+            <a href={l.href}>{l.label}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </article>
 </BaseLayout>
 
 <style>
-  .stub {
+  .contact {
+    display: grid;
+    gap: var(--section-gap);
+    padding-block: var(--space-6) 0;
+  }
+
+  .prose {
     display: grid;
     gap: var(--space-5);
-    padding-block: var(--space-8);
+    max-width: var(--measure);
+    line-height: var(--leading-body);
+  }
+
+  .intro {
+    font-size: var(--text-subtitle);
+  }
+
+  .email {
+    font-size: var(--text-h3);
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .email a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+  }
+
+  .facts {
+    display: grid;
+    gap: var(--space-4);
+    margin: 0;
+  }
+
+  .facts div {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .facts dd {
+    margin: 0;
+  }
+
+  .block h2 {
+    font-size: var(--text-h2);
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .links {
+    display: grid;
+    gap: var(--space-2);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-weight: 500;
   }
 </style>

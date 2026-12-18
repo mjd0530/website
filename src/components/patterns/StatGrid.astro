@@ -3,18 +3,30 @@
  * Headline impact numbers. Each stat reads as one phrase ("86 System Usability Scale
  * score"), so it is a list item with the value first. Up to four share a row; exactly
  * four sit 2 × 2.
+ * layout="feature": the first stat is the headline, set large in its own card, and the
+ * rest sit beside it as rows (value, then label) split by hairlines. Stacks on phones.
+ * Put the most important stat first.
  * Final values are in the HTML: no count-up animation.
  */
 interface Props {
   items: { value: string; label: string }[];
   /** 'accent' for results (case study Impact), so they read apart from problem stats */
   tone?: 'neutral' | 'accent';
+  /** 'feature': one large headline stat with the others as rows beside it */
+  layout?: 'grid' | 'feature';
 }
 
-const { items, tone = 'neutral' } = Astro.props;
+const { items, tone = 'neutral', layout = 'grid' } = Astro.props;
+const feature = layout === 'feature' && items.length > 1;
 ---
 
-<ul class:list={['stats', { accent: tone === 'accent', four: items.length === 4 }]}>
+<ul
+  class:list={[
+    'stats',
+    { accent: tone === 'accent', four: !feature && items.length === 4, feature },
+  ]}
+  style={feature ? `--rows: ${items.length - 1}` : undefined}
+>
   {items.map((s) => (
     <li>
       <span class="value">{s.value}</span> <span class="label">{s.label}</span>
@@ -81,6 +93,86 @@ const { items, tone = 'neutral' } = Astro.props;
 
   .accent .value {
     color: var(--color-accent);
+  }
+
+  /*
+   * Feature: headline card on the left spanning every row, the rest as rows on the right.
+   * Phones: headline card on top, rows below it.
+   */
+  .stats.feature {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .feature li:first-child {
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding: var(--space-6);
+    margin-block-end: var(--space-3);
+  }
+
+  /* Bigger than the rows, but lighter, so the headline reads large without feeling heavy */
+  .feature li:first-child .value {
+    font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .feature li:first-child .label {
+    max-width: 28ch;
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+    color: var(--color-text);
+  }
+
+  .feature li:not(:first-child) {
+    display: grid;
+    /* A fixed value column, so the labels line up from row to row */
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    align-items: baseline;
+    gap: var(--space-4);
+    padding: var(--space-4) 0;
+    background: none;
+    border: 0;
+    border-block-end: 1px solid var(--color-border-subtle);
+    border-radius: 0;
+  }
+
+  .feature li:not(:first-child) .value {
+    font-size: var(--text-h2);
+    white-space: nowrap;
+  }
+
+  .feature li:not(:first-child) .label {
+    line-height: var(--leading-body);
+  }
+
+  @media (min-width: 40em) {
+    .stats.feature {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      grid-auto-rows: auto;
+      column-gap: var(--space-7);
+    }
+
+    .feature li:first-child {
+      grid-row: 1 / span var(--rows);
+      margin-block-end: 0;
+    }
+
+    .feature li:nth-child(2) {
+      border-block-start: 1px solid var(--color-border-subtle);
+    }
+
+    .feature li:not(:first-child) {
+      align-self: stretch;
+      align-content: center;
+    }
+  }
+
+  :global([data-theme='contrast']) .feature li:not(:first-child) {
+    background: none;
+    border: 0;
+    border-block-end: 2px solid var(--color-border);
   }
 
   :global([data-theme='contrast']) .accent li {

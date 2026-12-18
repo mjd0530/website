@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import { caseStudyLd, siteUrl } from '../../data/structured-data';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Media from '../../components/primitives/Media.astro';
 import Video from '../../components/primitives/Video.astro';
@@ -40,6 +42,7 @@ const {
   hero,
   video,
   sections,
+  cover,
 } = project.data;
 const { Content } = await render(project);
 
@@ -52,6 +55,17 @@ if (impact && !sections.some((s) => s.id === 'impact')) {
   throw new Error(`${project.id}: has impact stats, so sections must include { id: impact }`);
 }
 
+// Link preview: the cover (or hero) cropped to the 1200×630 social card size
+const shareSource = cover.src ?? hero.src;
+const shareImage = shareSource
+  ? {
+      src: (
+        await getImage({ src: shareSource, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+      ).src,
+      alt: cover.src ? cover.alt : hero.alt,
+    }
+  : undefined;
+
 const meta = [
   { label: 'Role', value: role },
   { label: 'Years', value: years },
@@ -61,10 +75,24 @@ const meta = [
 ];
 ---
 
-<BaseLayout title={title} description={summary}>
+<BaseLayout
+  title={title}
+  description={summary}
+  image={shareImage}
+  structuredData={[
+    caseStudyLd({
+      slug: project.id,
+      title,
+      summary,
+      role,
+      years,
+      image: shareImage && new URL(shareImage.src, siteUrl).href,
+    }),
+  ]}
+>
   <div class="container rail-layout case-study">
     <aside class="rail">
-      <a class="back" href="/#work-title">
+      <a class="back" href={`/#project-${project.id}`}>
         <span aria-hidden="true">←&nbsp;</span>Back
       </a>
       <TOC sections={sections} />
@@ -104,7 +132,7 @@ const meta = [
         <CaseStudySection id="impact">
           <h2>Impact</h2>
           {impactIntro && <p>{impactIntro}</p>}
-          <StatGrid items={impact} tone="accent" />
+          <StatGrid items={impact} tone="accent" layout="feature" />
         </CaseStudySection>
       )}
       <div class="content">
@@ -180,6 +208,28 @@ const meta = [
   .cs-header :global(.media),
   .cs-header :global(.video) {
     margin-block-start: var(--space-5);
+  }
+
+  /*
+   * Phones: the hero image or film comes straight after the title and subtitle, so the
+   * first screen has a picture instead of only text and the meta list. Visual order only:
+   * nothing between them is focusable, so the tab order still matches what's on screen.
+   */
+  @media (max-width: 39.99em) {
+    .cs-header > :global(*) {
+      order: 2;
+    }
+
+    .cs-header > h1,
+    .cs-header > .subtitle {
+      order: 0;
+    }
+
+    .cs-header > :global(.media),
+    .cs-header > :global(.video) {
+      order: 1;
+      margin-block: var(--space-2);
+    }
   }
 
   .content {

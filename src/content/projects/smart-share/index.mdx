@@ -11,11 +11,12 @@ summary: I led the design vision for Smart Share, a cross-platform feature that 
 lede: One tap of a phone against the side of a laptop, and its photos are on the PC. I led the experience from the first concept and vision video, through three rounds of testing, to launch at the IFA 2024 tech show in Berlin.
 impactIntro: The tap introduced a new way to connect phones and PCs, and grew into Tap to Pair for earphones, headsets and mice. A post-launch study of Aura Edition owners, backed by telemetry, showed it held up in everyday use.
 impact:
-  - { value: '11', label: 'Lenovo Aura Edition PCs at launch' }
+  # The first stat is the headline (shown large); the rest sit beside it as rows
   - {
       value: '80–88%',
       label: 'of repeat launches came from a tap, not menus or keyboard shortcuts',
     }
+  - { value: '11', label: 'Lenovo Aura Edition PCs at launch' }
   - { value: '~70%', label: 'of active Smart Share users engaged with the tap every week' }
   - { value: '86', label: 'usability score (SUS), against an industry average of 68' }
 client: Lenovo UXD · Project Fuji
@@ -82,6 +83,15 @@ import Video from '../../../components/primitives/Video.astro';
 import StatGrid from '../../../components/patterns/StatGrid.astro';
 import KeyExperiences from '../../../components/patterns/KeyExperiences.astro';
 import Study from '../../../components/patterns/Study.astro';
+import GuideDemo from '../../../components/patterns/GuideDemo.astro';
+import GuideDemos from '../../../components/patterns/GuideDemos.astro';
+import tapGently from './images/tap-gently-3dots.png';
+import tapGentlyPhone from './images/tap-gently-phone.png';
+import tapGentlyScreen from './images/tap-gently-screen.png';
+import dragDrop from './images/drag-drop-3dots.png';
+import dragDropPhoto from './images/drag-drop-photo.png';
+import f11 from './images/f11-3dots.png';
+import f11Key from './images/f11-key.png';
 import earlyConceptPoster from './images/early-concept-poster.jpg';
 import processMapping from './images/process-mapping.png';
 import midFlows from './images/mid-fidelity-flows.png';
@@ -92,9 +102,6 @@ import deliveryBoard from './images/delivery-board.png';
 import filmSync from './images/film-sync-galleries.jpg';
 import filmLaunch from './images/film-launch.jpg';
 import filmDrag from './images/film-drag.jpg';
-import screenOnboardingTransfer from './images/screen-1-onboarding-transfer.jpg';
-import screenOnboardingKey from './images/screen-2-onboarding-key.jpg';
-import screenOnboardingTap from './images/screen-3-onboarding-tap.jpg';
 import screenRecentPhotos from './images/screen-4-recent-photos.jpg';
 import screenDrag from './images/screen-5-drag.jpg';
 import screenTransferring from './images/screen-6-transferring.jpg';
@@ -249,8 +256,8 @@ We built a working prototype early: tap the phone against the side of the laptop
 <Study
   question="Will people understand the gesture?"
   meta="Guerrilla testing · Dec 2023 · 6 sessions"
-  saw="People tapped at different angles, too lightly, or held the phone to the laptop like NFC. One worried about damaging the devices."
-  changed="The question became how to make the tap forgiving and easy to learn. I wrote guidance that asks people to tap gently against the side of the PC, to answer both the light taps and the worry about damage. We also added success feedback, error recovery and first-use education."
+  saw="People tapped at different angles, too lightly, or held the phone to the laptop like NFC, looking for a spot to rest it on. Some worried about tapping too hard and damaging the devices."
+  changed="The question became how to make the tap forgiving and easy to learn. I wrote guidance that asks people to gently tap their phone to the side of the PC. “Gently” answers the worry about tapping too hard, and “the side of your PC” replaces the NFC habit of looking for a spot to hold the phone. We also added success feedback, error recovery and first-use education."
 />
 
 <Study
@@ -269,6 +276,35 @@ We built a working prototype early: tap the phone against the side of the laptop
 
 The studies confirmed the tap experience was valuable, and showed what had to be designed to support it: guidance, feedback, bulk actions, a PC-native layout and trust controls.
 
+The first-use screens answer what we saw, one step at a time:
+
+<GuideDemos label="Smart Share first-use screens, animated">
+  <GuideDemo
+    variant="drag"
+    base={dragDrop}
+    layers={[dragDropPhoto]}
+    alt="Smart Share's How it works screen: a laptop showing the Smart Share phone window full of photos, the heading Transfer photos from your phone to your PC, the line Simply drag and drop to transfer photos from your phone to your PC, and a Next button."
+    label="Drag and drop"
+    text="Seven people clicked a photo before finding they could drag it, so first use shows it."
+  />
+  <GuideDemo
+    variant="key"
+    base={f11}
+    layers={[f11Key]}
+    alt="Smart Share's How it works screen: a large F11 key between its neighbours on the keyboard, the heading Use the F11 Key, the line Open Smart Share by pressing F11 on your keyboard, and Back and Next buttons."
+    label="The F11 key"
+    text="The keyboard fallback for opening Smart Share."
+  />
+  <GuideDemo
+    variant="tap"
+    base={tapGently}
+    layers={[tapGentlyPhone, tapGentlyScreen]}
+    alt="Smart Share's How it works screen: a laptop with a phone beside it, the heading Experience the phone tap, and the line You can also open Smart Share by gently tapping your phone to the side of your PC, with gently in bold. A note says phone tap requires a Bluetooth connection, and a Got it button closes the screen."
+    label="Tap gently"
+    text="“Gently” and “the side of your PC” came straight from the first study."
+  />
+</GuideDemos>
+
 </CaseStudySection>
 
 <CaseStudySection id="delivery">
@@ -277,30 +313,12 @@ The studies confirmed the tap experience was valuable, and showed what had to be
 
 From handoff to launch, I partnered closely with engineering and quality assurance, with the UX delivery specification as our source of truth. As our engineering teams built it, I constantly tested staging builds on test phones and PCs, resolved design questions as they came up and made sure the tap and photo transfer shipped as designed.
 
-The final screens take people from first run to their first transfer. They use Magic Move, our working name before it shipped as Smart Share:
+The final screens take people from opening the app to their first transfer. They use Magic Move, our working name before it shipped as Smart Share:
 
 <Gallery
   label="Final delivery screens"
   ratio="16 / 9"
   items={[
-    {
-      src: screenOnboardingTransfer,
-      alt: 'Magic Move onboarding card titled Transfer photos from your PC to your phone, explaining that drag and drop works in reverse too',
-      label: 'Onboarding: both directions',
-      text: 'First run shows that photos move from PC to phone too, not only the other way.',
-    },
-    {
-      src: screenOnboardingKey,
-      alt: 'Magic Move onboarding card titled Use the Magic Key, showing the F11 key that opens and closes the app',
-      label: 'Onboarding: the Magic Key',
-      text: 'F11 opens and closes the app, the keyboard fallback the research called for.',
-    },
-    {
-      src: screenOnboardingTap,
-      alt: 'Magic Move onboarding card titled Experience the Magic Tap, showing a phone tapped against the side of a laptop',
-      label: 'Onboarding: the Magic Tap',
-      text: 'The tap is taught before people try it, so the first one works.',
-    },
     {
       src: screenRecentPhotos,
       alt: 'Magic Move window on the Windows desktop showing a grid of the phone’s recent photos',

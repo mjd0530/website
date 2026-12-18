@@ -1,22 +1,235 @@
 ---
-// Placeholder until the About page is built in Phase 5.
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/primitives/Button.astro';
+import { mdosUrl } from '../data/site';
+import { patents, awards, pdfPath } from '../data/resume';
+
+// Lead with the most recent awards; the full list is on the resume.
+const recentAwards = awards.slice(0, 3);
 ---
 
 <BaseLayout
   title="About"
-  description="About Mike DeMar, UX and product designer in Cary, North Carolina."
+  description="Mike DeMar is a Lead UX Designer at Lenovo in Raleigh-Durham, NC. He leads a team of five designers and has shipped products since 2008."
 >
-  <div class="container stub">
-    <h1>About</h1>
-    <p>This page is on the way.</p>
-  </div>
+  <article class="container about">
+    <header class="rail-layout about-header">
+      <div class="title">
+        <h1>About</h1>
+        <Image
+          class="portrait"
+          src={portrait}
+          alt="Mike DeMar smiling, wearing glasses and a plaid shirt, with autumn leaves behind him"
+          widths={[192, 384]}
+          sizes="192px"
+          loading="eager"
+        />
+      </div>
+      <div class="prose lead">
+        {/* TODO(mike): read through in your own voice; tweak anything that doesn't sound like you. */}
+        <p class="intro">
+          I'm Mike DeMar, a Lead UX Designer at Lenovo. I design software and AI experiences for
+          Lenovo's PCs, and I lead a team of five designers while staying hands-on in the work.
+        </p>
+        <p>
+          I've been designing products since 2008, across enterprise software at Citrix, Bronto and
+          Teradata, health care at Intuit and Medfusion, and now consumer and commercial devices at
+          Lenovo. Along the way I've helped build design systems at Citrix, Bronto and Lenovo,
+          shipped features on new hardware, and earned two design patents.
+        </p>
+        <p>I live in the Raleigh-Durham area of North Carolina.</p>
+      </div>
+    </header>
+
+    <section class="rail-layout block" aria-labelledby="work">
+      <h2 id="work">How I work</h2>
+      <div class="prose">
+        <p>
+          I like taking a product from a rough idea all the way to launch. I start with research and
+          early concepts, test with real people, and keep refining until the details are right. On
+          Smart Share that meant three rounds of testing before launch at the IFA 2024 tech show.
+        </p>
+        <p>
+          I write UX specifications that become the shared reference product, engineering and
+          partner teams build from, and I build design systems so the next team doesn't have to
+          start from scratch. Cake began as a small Figma library my team built and grew into
+          HelloPC, Lenovo's design system for Windows and web apps.
+        </p>
+        <p>
+          Lately I'm using AI to close the gap between design and code. I build design-to-code
+          workflows with Claude Code that take designs straight into working components, and I
+          design the AI patterns, like chat and the AI query input, that Lenovo's AI tools use.
+        </p>
+        <p>
+          <a href="/work/">See my case studies</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="rail-layout block" aria-labelledby="lead">
+      <h2 id="lead">How I lead</h2>
+      <div class="prose">
+        {/* TODO(mike): add a specific example: someone you hired or mentored, or a ritual your team still runs. */}
+        <p>
+          I lead a team of five designers at Lenovo. I set direction and raise the bar through
+          critique, workshops and a clear design process, and I invest in hiring, mentoring and team
+          culture.
+        </p>
+        <p>
+          I'm a player-coach: I stay hands-on in the design work alongside the team. I also bring
+          teams together: product, engineering and partners globally, and I present the work
+          regularly to executive leadership.
+        </p>
+      </div>
+    </section>
+
+    <section class="rail-layout block" aria-labelledby="recognition">
+      <h2 id="recognition">Recognition</h2>
+      <div class="prose">
+        <ul class="entries">
+          {patents.map((p) => (
+            <li>
+              <span class="name">
+                Design patent: {p.name}
+                <span class="meta detail">{p.id}</span>
+              </span>
+              <span class="meta year">{p.year}</span>
+            </li>
+          ))}
+          {recentAwards.map((a) => (
+            <li>
+              <span class="name">
+                {a.name}
+                <span class="meta detail">{a.detail}</span>
+              </span>
+              <span class="meta year">{a.year}</span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/resume/#recognition">See all {awards.length} awards on my resume</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="rail-layout block" aria-labelledby="outside">
+      <h2 id="outside">Outside work</h2>
+      <div class="prose">
+        {/* TODO(mike): add a detail or two, e.g. what position you play or what you do with the family. */}
+        <p>
+          When I'm not designing, you'll usually find me playing hockey or spending time with my
+          family.
+        </p>
+        <p>
+          I also run Orchard UX, my personal design studio, and I keep a side project called{' '}
+          <a href={mdosUrl}>MDOS</a>: a retro, desktop-style OS in the browser where I try out
+          design-to-code ideas just for fun.
+        </p>
+      </div>
+    </section>
+
+    <section class="rail-layout block" aria-labelledby="next">
+      <h2 id="next">Say hello</h2>
+      <div class="prose">
+        <p>The fastest way to reach me is email. My full experience is on my resume.</p>
+        <p class="actions">
+          <Button href="/contact/">Get in touch</Button>
+          <Button variant="secondary" href="/resume/">
+            View resume
+          </Button>
+          <Button variant="secondary" href={pdfPath} download>
+            Download PDF
+          </Button>
+        </p>
+      </div>
+    </section>
+  </article>
 </BaseLayout>
 
 <style>
-  .stub {
+  .about {
+    display: grid;
+    gap: var(--section-gap);
+    padding-block: var(--space-6) 0;
+  }
+
+  .title {
     display: grid;
     gap: var(--space-5);
-    padding-block: var(--space-8);
+    align-content: start;
+    justify-items: start;
+  }
+
+  .portrait {
+    width: 6rem;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-subtle);
+  }
+
+  @media (min-width: 64em) {
+    .portrait {
+      width: 100%;
+      max-width: 12rem;
+    }
+  }
+
+  .prose {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+    line-height: var(--leading-body);
+  }
+
+  .lead .intro {
+    font-size: var(--text-subtitle);
+  }
+
+  .block h2 {
+    font-size: var(--text-h2);
+  }
+
+  .entries {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .entries li {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-1) var(--space-5);
+  }
+
+  .name {
+    font-weight: 500;
+  }
+
+  .detail {
+    display: block;
+    margin-block-start: var(--space-1);
+    font-weight: 400;
+  }
+
+  .year {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-block-start: var(--space-2);
   }
 </style>

@@ -1,0 +1,315 @@
+---
+/**
+ * One of Smart Share's "How it works" screens with its illustration brought to life, on a loop:
+ * - tap: the phone glides to the side of the laptop, taps it gently, and Smart Share opens on the PC
+ * - drag: a photo lifts out of the phone window, is dragged to the desktop and dropped there
+ * - key: the F11 key is pressed and released
+ *
+ * Each is built from cut-outs of a 768×1312 screenshot (see the Smart Share images folder):
+ * `base` is the screen with the moving part removed, `layers` are the moving parts. The
+ * positions below are measured in that screenshot's pixels and set as percentages, so they
+ * scale with the image.
+ *
+ * The motion is decorative: the image's alt text and the caption carry the meaning.
+ * Use inside GuideDemos, which sets them in a row and plays each once (5s or less) when
+ * it scrolls into view, on hover or on tap. With reduced motion each shows its end state.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  variant: 'tap' | 'drag' | 'key';
+  base: ImageMetadata;
+  /** tap: [phone, Smart Share window]; drag: [photo]; key: [key cap] */
+  layers: ImageMetadata[];
+  alt: string;
+  /** Caption lead-in, as in Gallery */
+  label: string;
+  /** Caption line after the label */
+  text: string;
+}
+
+const { variant, base, layers, alt, label, text } = Astro.props;
+const [first, second] = layers;
+---
+
+<figure class="guide-demo" data-variant={variant} data-guide-demo>
+  <div class="tile">
+    <div class="stage">
+      <Image src={base} alt={alt} widths={[288, 576]} sizes="(min-width: 40em) 15rem, 60vw" />
+      {variant === 'tap' && second && (
+        <>
+          <Image class="screen" src={second} alt="" aria-hidden="true" />
+          <span class="ripple" aria-hidden="true" />
+          <Image class="phone" src={first!} alt="" aria-hidden="true" />
+        </>
+      )}
+      {variant === 'drag' && (
+        <span class="drag" aria-hidden="true">
+          <Image class="photo" src={first!} alt="" />
+          <svg class="cursor" viewBox="0 0 12 18">
+            <path d="M1 1v14l3.5-3.5L7 17l2.5-1-2.5-5.5H12Z" />
+          </svg>
+        </span>
+      )}
+      {variant === 'key' && <Image class="key" src={first!} alt="" aria-hidden="true" />}
+    </div>
+  </div>
+  <figcaption>
+    <strong>{label}.</strong> <span>{text}</span>
+  </figcaption>
+</figure>
+
+<style>
+  /* Caption under the tile, as in Gallery */
+  .guide-demo {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    margin: 0;
+  }
+
+  /* The screenshot sits straight on the page, like the case study's other images */
+  .tile {
+    display: grid;
+    justify-items: start;
+  }
+
+  figcaption {
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
+  }
+
+  figcaption strong {
+    font-weight: 500;
+    color: var(--color-text);
+  }
+
+  .stage {
+    position: relative;
+    width: min(100%, 15rem);
+  }
+
+  .stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Overlay positions, in percent of the 768×1312 screenshot */
+  .stage .phone {
+    position: absolute;
+    left: 72.786%; /* 559 */
+    top: 20.884%; /* 274 */
+    width: 11.719%; /* 90 */
+  }
+
+  .stage .screen {
+    position: absolute;
+    left: 24.219%; /* 186 */
+    top: 19.817%; /* 260 */
+    width: 43.75%; /* 336 */
+  }
+
+  .ripple {
+    position: absolute;
+    left: 69.79%; /* 536, the laptop's right edge */
+    top: 27.13%; /* 356, the phone's middle */
+    width: 6%;
+    aspect-ratio: 1;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    opacity: 0;
+    translate: -50% -50%;
+  }
+
+  /* Without motion (reduced motion, or before it plays): the end state */
+  .stage .screen {
+    opacity: 1;
+  }
+
+  /*
+   * Each demo plays once, in 5 seconds or less (so no pause control is needed, WCAG
+   * 2.2.2), when GuideDemos sets data-play: on scrolling into view, on hover or on tap.
+   * Every animation ends on the same end state shown without motion.
+   */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-play] .phone {
+      animation: tap 4s var(--ease-out) both;
+    }
+
+    [data-play] .screen {
+      animation: open 4s ease-out both;
+    }
+
+    [data-play] .ripple {
+      animation: ripple 4s ease-out both;
+    }
+
+    [data-play] .drag {
+      animation: drag 4s var(--ease-out) both;
+    }
+
+    [data-play] .drag .photo {
+      animation: lift 4s ease-out both;
+    }
+
+    [data-play] .cursor {
+      animation: cursor 4s linear both;
+    }
+
+    [data-play] .key {
+      animation: press 1.6s ease-in-out both;
+    }
+  }
+
+  /* The phone glides in slowly and only just touches the laptop: a gentle tap, not a knock */
+  @keyframes tap {
+    0%,
+    10% {
+      transform: translateX(0) rotate(0);
+    }
+    32% {
+      transform: translateX(-24.5%) rotate(-2deg);
+      animation-timing-function: ease-in;
+    }
+    38%,
+    46% {
+      transform: translateX(-27.8%) rotate(0);
+      animation-timing-function: ease-in-out;
+    }
+    70%,
+    100% {
+      transform: translateX(0) rotate(0);
+    }
+  }
+
+  @keyframes ripple {
+    0%,
+    37% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    40% {
+      opacity: 0.8;
+      scale: 0.6;
+    }
+    58%,
+    100% {
+      opacity: 0;
+      scale: 2.2;
+    }
+  }
+
+  @keyframes open {
+    0%,
+    40% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    54%,
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Drag: the photo starts over the phone window's middle-left photo (348, 343; 37 × 38) */
+  .drag {
+    position: absolute;
+    left: 45.313%; /* 348 */
+    top: 26.143%; /* 343 */
+    width: 4.818%; /* 37 */
+    /* Reduced motion: the photo already on the desktop */
+    transform: translate(-265%, -110%);
+  }
+
+  .drag .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  .cursor {
+    position: absolute;
+    left: 55%;
+    top: 55%;
+    width: 45%;
+    fill: #fff;
+    stroke: #000;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+
+  /* Key: the F11 cap (241, 277; 287 × 176) sits on its violet side and presses down 26px,
+     so its bottom edge lands exactly on the side's bottom edge */
+  .stage .key {
+    position: absolute;
+    left: 31.38%; /* 241 */
+    top: 21.113%; /* 277 */
+    width: 37.37%; /* 287 */
+  }
+
+  @keyframes drag {
+    0%,
+    20% {
+      transform: translate(0, 0);
+    }
+    65%,
+    100% {
+      transform: translate(-265%, -110%);
+    }
+  }
+
+  /* Lifts as it's picked up, settles when it's dropped */
+  @keyframes lift {
+    0%,
+    10% {
+      transform: scale(1);
+      filter: none;
+    }
+    18%,
+    65% {
+      transform: scale(1.15);
+      filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.3));
+    }
+    72%,
+    100% {
+      transform: scale(1);
+      filter: none;
+    }
+  }
+
+  @keyframes cursor {
+    0% {
+      opacity: 0;
+    }
+    6%,
+    78% {
+      opacity: 1;
+    }
+    90%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  /* Down 26px (of the cap's 176), held, then back up */
+  @keyframes press {
+    0%,
+    20% {
+      transform: translateY(0);
+    }
+    35%,
+    55% {
+      transform: translateY(14.77%);
+    }
+    75%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+</style>

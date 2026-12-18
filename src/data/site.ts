@@ -15,14 +15,16 @@ export const profiles = {
   x: 'https://x.com/mikedemar',
 };
 
+// MDOS: a retro OS playground for design-to-code experiments (repo mjd0530/mdos).
+// TODO(mike): switch to https://os.mikedemar.com/ once its DNS is set up (MDOS D-013).
+export const mdosUrl = 'https://mjd0530.github.io/mdos/';
+
+// MDOS is in the footer at every size; the header link hides on phones to keep the nav on one row.
 export const footerLinks = [
   { label: 'Email', href: `mailto:${email}` },
   { label: 'LinkedIn', href: profiles.linkedin },
   { label: 'Dribbble', href: profiles.dribbble },
   { label: 'X', href: profiles.x },
   { label: 'Resume', href: '/resume/' },
+  { label: 'MDOS', href: mdosUrl },
 ];
-
-// MDOS: a retro OS playground for design-to-code experiments (repo mjd0530/mdos).
-// TODO(mike): switch to https://os.mikedemar.com/ once its DNS is set up (MDOS D-013).
-export const mdosUrl = 'https://mjd0530.github.io/mdos/';

@@ -1,0 +1,78 @@
+---
+/**
+ * A row of GuideDemo animations (Smart Share's first-use screens). Three across from 640px;
+ * a swipe row on phones. Each demo plays once when it scrolls into view, and again on
+ * hover or tap. Every run is 5s or less, so no pause control is needed (WCAG 2.2.2).
+ * With reduced motion nothing plays.
+ */
+interface Props {
+  /** Accessible name for the group */
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="guide-demos" role="group" aria-label={label} data-guide-demos>
+  <div class="row" tabindex="0" role="region" aria-label={`${label}, scrollable`}>
+    <slot />
+  </div>
+</div>
+
+<script>
+  const motionOk = matchMedia('(prefers-reduced-motion: no-preference)');
+
+  // Restart a demo's one-off animation by re-adding data-play after a reflow
+  const play = (demo: HTMLElement) => {
+    if (!motionOk.matches) return;
+    demo.removeAttribute('data-play');
+    void demo.offsetWidth;
+    demo.setAttribute('data-play', '');
+  };
+
+  const demos = document.querySelectorAll<HTMLElement>('[data-guide-demos] [data-guide-demo]');
+  const seen = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) play(entry.target as HTMLElement);
+      }
+    },
+    { threshold: 0.6 },
+  );
+
+  demos.forEach((demo) => {
+    seen.observe(demo);
+    demo.addEventListener('mouseenter', () => play(demo));
+    demo.addEventListener('click', () => play(demo));
+  });
+</script>
+
+<style>
+  /* Phones: a swipe row, with the next screen peeking in */
+  .row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: var(--card-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .row > :global(*) {
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 40em) {
+    .row {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+</style>

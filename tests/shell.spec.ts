@@ -65,6 +65,27 @@ test('header fits at 320px without horizontal scroll', async ({ page }) => {
   expect(overflow).toBeLessThanOrEqual(0);
 });
 
+for (const width of [320, 375]) {
+  test(`nav stays on one row at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 640 });
+    await page.goto('/');
+    const links = page.getByRole('navigation', { name: 'Primary' }).getByRole('link');
+    const tops = await links.evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+    expect(new Set(tops).size).toBe(1);
+  });
+}
+
+test('MDOS has a visible label in the header on wide screens and a footer link everywhere', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/');
+  await expect(page.locator('header').getByRole('link', { name: /^MDOS/ })).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 800 });
+  await expect(page.locator('header').getByRole('link', { name: /^MDOS/ })).toBeHidden();
+  await expect(page.locator('footer').getByRole('link', { name: 'MDOS' })).toBeVisible();
+});
+
 test('header stays visible while scrolling', async ({ page }) => {
   await page.goto('/work/smart-share/');
   const header = page.locator('[data-site-header]');

@@ -1,0 +1,106 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectSpotlight from '../../components/sections/ProjectSpotlight.astro';
+import ProjectCard from '../../components/patterns/ProjectCard.astro';
+
+const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const bSides = (await getCollection('archive', (p) => p.data.status === 'public')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Work"
+  description="Case studies by Mike DeMar: design systems, hardware and software experiences, and AI patterns at Lenovo, plus B-sides: earlier projects and things made for fun."
+>
+  <div class="container work">
+    <header class="intro">
+      <h1>Work</h1>
+      <p>Selected case studies from my work at Lenovo.</p>
+    </header>
+    {projects.map((p, i) => (
+      <ProjectSpotlight project={p} priority={i === 0} />
+    ))}
+    {bSides.length > 0 && (
+      <section id="b-sides" class="b-sides" aria-labelledby="b-sides-heading">
+        <header class="b-sides-intro">
+          <h2 id="b-sides-heading">B-sides</h2>
+          <p>Earlier projects and things I made for fun, from Bronto to stickers.</p>
+        </header>
+        <ul class="b-sides-grid" role="list">
+          {bSides.map((p) => (
+            <li>
+              <ProjectCard
+                href={`/work/b-sides/${p.id}/`}
+                title={p.data.title}
+                client={p.data.company ?? ''}
+                cover={p.data.cover}
+                summary={p.data.summary}
+                meta={[p.data.company, p.data.years].filter(Boolean).join(' · ') || undefined}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .work {
+    display: grid;
+    gap: var(--section-gap);
+    padding-block: var(--space-6) 0;
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+
+  .b-sides {
+    display: grid;
+    gap: var(--space-6);
+    scroll-margin-block-start: var(--sticky-top);
+  }
+
+  .b-sides-intro {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--measure);
+  }
+
+  .b-sides-intro p {
+    color: var(--color-text-muted);
+  }
+
+  .b-sides-grid {
+    display: grid;
+    gap: var(--space-6) var(--card-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40em) {
+    .b-sides-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .b-sides-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  .intro p {
+    font-size: var(--text-subtitle);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
+  }
+</style>

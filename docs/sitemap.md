@@ -6,19 +6,41 @@ _Last updated: 2026-11-09_
 | URL | Page | Template | Content |
 | --- | --- | --- | --- |
 | `/` | Home | PageLayout | Hero (name label, point-of-view statement as h1, bio, "See my work" link, portrait on the right), then one ProjectSpotlight per project |
-| `/work/` | Work | PageLayout | All projects, featured first |
+| `/work/` | Work | PageLayout | h1 + one ProjectSpotlight per public project, in `order` (built 2026-12-18) |
 | `/work/smart-share/` | Case study | CaseStudyLayout | Smart Share (`/work/magic-move/` and `/work/tap-to-launch/` redirect here) |
 | `/work/cake-hello-pc/` | Case study | CaseStudyLayout | Cake & HelloPC (design system); `/work/hello-design-system/` redirects here |
 | `/work/vantage/` | Case study | CaseStudyLayout | Vantage. **Hidden** (`status: archive`, 2026-12-09): not built |
-| `/about/` | About | PageLayout | Portrait, bio, point of view, experience, patents, resume links |
-| `/contact/` | Contact | PageLayout | Email, LinkedIn, Dribbble, resume |
+| `/work/b-sides/<slug>/` | B-side | PageLayout | Light project page: back link, title, one-line summary, Company / Role / Years / Focus, a short story, then every image in a grid (opens in the viewer), and a link to the next B-side. Content in `src/content/archive/<slug>/index.md`; `status: hidden` keeps one out (Citrix and Intuit Health for now) |
+| `/about/` | About | PageLayout | Rail layout like Resume: portrait + intro, How I work, How I lead, Recognition (patents + 3 latest awards from `resume.ts`), Outside work (hockey, family, Orchard UX, MDOS), Say hello (contact, resume, PDF) |
+| `/contact/` | Contact | PageLayout | Intro, email, Based in / Currently / Freelance, resume links, Elsewhere (LinkedIn, Dribbble, X). TODO(mike): roles open to, remote/hybrid |
 | `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download. Content in `src/data/resume.ts`: experience (with an optional context line per job), grouped skills beside it, recognition, education, volunteer |
+| `/llms.txt` | Site summary for AI tools | Endpoint (`src/pages/llms.txt.ts`) | Built from `resume.ts` and the public case studies: headline, location, case studies with role and years, experience, skills, links. Facts only (2026-12-18) |
 | `/404` | Not found | PageLayout | Friendly message, links home and to Work |
 
 ## Navigation
-- Primary: Home · About · Resume · Contact (text links, left-aligned; active page bold, `aria-current="page"`). No logo in v1. Theme switcher at the right end of the nav row.
-- Mobile: the same four links stay inline (no hamburger); the theme button becomes icon-only. The header is sticky with a frosted backdrop at every size.
-- Footer: © year, LinkedIn, Dribbble, Resume.
+- Primary: Home · About · Resume · Contact as tabs (left-aligned; muted text, the current page full-strength with a 3px accent bar under it and `aria-current="page"`, a faint bar on hover; 2026-12-18). No logo in v1. Theme switcher at the right end of the nav row.
+- Mobile: the same four links stay inline on one row (no hamburger). The header is sticky with a frosted backdrop at every size.
+- Mobile header: one row down to 320px; the MDOS link leaves the header below 30em.
+- Footer: © year, Email, LinkedIn, Dribbble, X, Resume, MDOS.
+
+## B-sides content model
+Fun and legacy projects that aren't hero case studies (2026-12-18; section named "B-sides" so it also fits new experiments like stickers). They're listed as captioned cards under the case studies on `/work/` (`#b-sides`) and each gets a light page. One folder per project: `src/content/archive/<slug>/index.md` plus `images/`. Not on the home page.
+
+```yaml
+title: Pangea UI                     # required
+summary: One line.                   # required, card text and the page's subtitle
+company: Bronto                      # optional, card meta + page facts
+years: '2016'                        # optional
+role: Lead Product Designer          # optional
+focus: [Design system]               # required
+cover: { src: ./images/a.png, alt }  # card image
+images:                              # page grid, in order; each opens in the viewer
+  - { src: ./images/a.png, alt: "…" }   # add wide: true to span the grid at its own shape
+ratio: '3 / 2'                       # tile shape for the grid (default 3 / 2)
+columns: 3                           # optional; 3 for phone screens and logos
+order: 1
+status: hidden                       # optional; default public
+```
 
 ## Case study content model
 One folder per project: `src/content/projects/<slug>/index.mdx` plus its images. The schema lives in `src/content.config.ts`; a missing required field fails the build.
@@ -111,3 +133,6 @@ src/content/projects/smart-share/
   ```
   Keep web copies under ~25 MB (GitHub warns at 50 MB, rejects at 100 MB).
 - Never commit confidential or unreleased material: this repo is public.
+
+## Structured data
+Every page has schema.org JSON-LD (`src/data/structured-data.ts`, rendered by BaseLayout): the Person (title, employer, location, education, skills, profiles). Case studies add a CreativeWork (title, summary, role and years, cover image). Facts only, never instructions to AI tools.
