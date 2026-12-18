@@ -7,6 +7,7 @@ export const pages = [
   '/work/b-sides/bronto-pangea/',
   '/work/b-sides/bronto-mobile/',
   '/work/b-sides/identity/',
+  '/work/b-sides/uxd-insider/',
   '/about/',
   '/resume/',
   '/contact/',
