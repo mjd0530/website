@@ -84,6 +84,7 @@ import StatGrid from '../../../components/patterns/StatGrid.astro';
 import KeyExperiences from '../../../components/patterns/KeyExperiences.astro';
 import Study from '../../../components/patterns/Study.astro';
 import GuideDemo from '../../../components/patterns/GuideDemo.astro';
+import GuideDemos from '../../../components/patterns/GuideDemos.astro';
 import tapGently from './images/tap-gently.png';
 import tapGentlyPhone from './images/tap-gently-phone.png';
 import tapGentlyScreen from './images/tap-gently-screen.png';
@@ -262,37 +263,12 @@ We built a working prototype early: tap the phone against the side of the laptop
   changed="The question became how to make the tap forgiving and easy to learn. I wrote guidance that asks people to gently tap their phone to the side of the PC. “Gently” answers the worry about tapping too hard, and “the side of your PC” replaces the NFC habit of looking for a spot to hold the phone. We also added success feedback, error recovery and first-use education."
 />
 
-<GuideDemo
-  variant="tap"
-  base={tapGently}
-  layers={[tapGentlyPhone, tapGentlyScreen]}
-  alt="Smart Share's How it works screen: a laptop with a phone beside it, the heading Experience the phone tap, and the line You can also open Smart Share by gently tapping your phone to the side of your PC, with gently in bold. A note says phone tap requires a Bluetooth connection, and a Got it button closes the screen."
-  caption="First-use guidance after research: “gently” and “the side of your PC” came straight from what we saw in testing."
-/>
-
 <Study
   question="Does the interaction model work?"
   meta="Usability study, partnered with the user research team · 2023 · 15 hybrid workers and creatives"
   saw="Tapping made the link between devices clearest. Drag and drop worked, but seven people clicked a photo before finding they could drag it. People moved photos in batches."
   changed="Tap became the primary path, with the F11 key as the fallback launch interaction. Discoverability became the priority, and multi-select joined the core flow."
 />
-
-<div class="guide-pair">
-  <GuideDemo
-    variant="drag"
-    base={dragDrop}
-    layers={[dragDropPhoto]}
-    alt="Smart Share's How it works screen: a laptop showing the Smart Share phone window full of photos, the heading Transfer photos from your phone to your PC, the line Simply drag and drop to transfer photos from your phone to your PC, and a Next button."
-    caption="Seven people clicked a photo before finding they could drag it, so first use now shows a photo being dragged to the desktop."
-  />
-  <GuideDemo
-    variant="key"
-    base={f11}
-    layers={[f11Key]}
-    alt="Smart Share's How it works screen: a large F11 key between its neighbours on the keyboard, the heading Use the F11 Key, the line Open Smart Share by pressing F11 on your keyboard, and Back and Next buttons."
-    caption="F11 became the fallback way to open Smart Share, so first use shows the key being pressed."
-  />
-</div>
 
 <Study
   question="What does it need for everyday use?"
@@ -302,6 +278,35 @@ We built a working prototype early: tap the phone against the side of the laptop
 />
 
 The studies confirmed the tap experience was valuable, and showed what had to be designed to support it: guidance, feedback, bulk actions, a PC-native layout and trust controls.
+
+The first-use screens answer what we saw, one step at a time:
+
+<GuideDemos label="Smart Share first-use screens, animated">
+  <GuideDemo
+    variant="tap"
+    base={tapGently}
+    layers={[tapGentlyPhone, tapGentlyScreen]}
+    alt="Smart Share's How it works screen: a laptop with a phone beside it, the heading Experience the phone tap, and the line You can also open Smart Share by gently tapping your phone to the side of your PC, with gently in bold. A note says phone tap requires a Bluetooth connection, and a Got it button closes the screen."
+    label="Tap gently"
+    text="“Gently” and “the side of your PC” came straight from the first study."
+  />
+  <GuideDemo
+    variant="drag"
+    base={dragDrop}
+    layers={[dragDropPhoto]}
+    alt="Smart Share's How it works screen: a laptop showing the Smart Share phone window full of photos, the heading Transfer photos from your phone to your PC, the line Simply drag and drop to transfer photos from your phone to your PC, and a Next button."
+    label="Drag and drop"
+    text="Seven people clicked a photo before finding they could drag it, so first use shows it."
+  />
+  <GuideDemo
+    variant="key"
+    base={f11}
+    layers={[f11Key]}
+    alt="Smart Share's How it works screen: a large F11 key between its neighbours on the keyboard, the heading Use the F11 Key, the line Open Smart Share by pressing F11 on your keyboard, and Back and Next buttons."
+    label="The F11 key"
+    text="The keyboard fallback for opening Smart Share."
+  />
+</GuideDemos>
 
 </CaseStudySection>
 

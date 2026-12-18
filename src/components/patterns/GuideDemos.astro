@@ -1,0 +1,100 @@
+---
+/**
+ * A row of GuideDemo animations (Smart Share's first-use screens) with one Pause button
+ * for all of them, since they loop (WCAG 2.2.2). Three across from 640px; a swipe row on
+ * phones. The button shows only when the animations run (not with reduced motion).
+ */
+interface Props {
+  /** Accessible name for the group */
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<div class="guide-demos" role="group" aria-label={label} data-guide-demos>
+  <div class="row" tabindex="0" role="region" aria-label={`${label}, scrollable`}>
+    <slot />
+  </div>
+  <div class="controls">
+    <button type="button" class="pause" aria-pressed="false" data-guide-pause hidden>
+      Pause animations
+    </button>
+  </div>
+</div>
+
+<script>
+  const motionOk = matchMedia('(prefers-reduced-motion: no-preference)');
+  document.querySelectorAll<HTMLElement>('[data-guide-demos]').forEach((group) => {
+    const button = group.querySelector<HTMLButtonElement>('[data-guide-pause]');
+    if (!button) return;
+    const sync = () => (button.hidden = !motionOk.matches);
+    motionOk.addEventListener('change', sync);
+    sync();
+    button.addEventListener('click', () => {
+      const paused = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(paused));
+      group.toggleAttribute('data-paused', paused);
+    });
+  });
+</script>
+
+<style>
+  .guide-demos {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  /* Phones: a swipe row, with the next screen peeking in */
+  .row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 72%;
+    gap: var(--card-gap);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .row > :global(*) {
+    scroll-snap-align: start;
+  }
+
+  @media (min-width: 40em) {
+    .row {
+      grid-auto-flow: row;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      overflow: visible;
+    }
+  }
+
+  .controls {
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  .pause {
+    min-height: var(--tap-target);
+    padding-inline: var(--space-4);
+    font: inherit;
+    font-size: var(--text-ui);
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .pause[hidden] {
+    display: none;
+  }
+
+  .pause:hover {
+    border-color: var(--color-text);
+  }
+</style>
