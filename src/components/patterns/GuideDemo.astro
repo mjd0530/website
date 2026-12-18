@@ -1,0 +1,371 @@
+---
+/**
+ * One of Smart Share's "How it works" screens with its illustration brought to life, on a loop:
+ * - tap: the phone glides to the side of the laptop, taps it gently, and Smart Share opens on the PC
+ * - drag: a photo lifts out of the phone window, is dragged to the desktop and dropped there
+ * - key: the F11 key is pressed and released
+ *
+ * Each is built from cut-outs of a 768×1312 screenshot (see the Smart Share images folder):
+ * `base` is the screen with the moving part removed, `layers` are the moving parts. The
+ * positions below are measured in that screenshot's pixels and set as percentages, so they
+ * scale with the image.
+ *
+ * The motion is decorative: the image's alt text and the caption carry the meaning.
+ * It loops, so a Pause button stops it (WCAG 2.2.2), and with reduced motion it shows
+ * one still frame of the end state.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  variant: 'tap' | 'drag' | 'key';
+  base: ImageMetadata;
+  /** tap: [phone, Smart Share window]; drag: [photo]; key: [key cap] */
+  layers: ImageMetadata[];
+  alt: string;
+  caption: string;
+}
+
+const { variant, base, layers, alt, caption } = Astro.props;
+const [first, second] = layers;
+---
+
+<figure class="guide-demo" data-guide-demo data-variant={variant}>
+  <div class="stage">
+    <Image src={base} alt={alt} widths={[384, 768]} sizes="(min-width: 40em) 384px, 90vw" />
+    {variant === 'tap' && second && (
+      <>
+        <Image class="screen" src={second} alt="" aria-hidden="true" />
+        <span class="ripple" aria-hidden="true" />
+        <Image class="phone" src={first!} alt="" aria-hidden="true" />
+      </>
+    )}
+    {variant === 'drag' && (
+      <span class="drag" aria-hidden="true">
+        <Image class="photo" src={first!} alt="" />
+        <svg class="cursor" viewBox="0 0 12 18">
+          <path d="M1 1v14l3.5-3.5L7 17l2.5-1-2.5-5.5H12Z" />
+        </svg>
+      </span>
+    )}
+    {variant === 'key' && <Image class="key" src={first!} alt="" aria-hidden="true" />}
+  </div>
+  <figcaption>
+    <span>{caption}</span>
+    <button type="button" class="pause" aria-pressed="false" data-guide-pause hidden>
+      Pause animation
+    </button>
+  </figcaption>
+</figure>
+
+<script>
+  // The Pause button only matters when the animation runs, so it shows only then.
+  const motionOk = matchMedia('(prefers-reduced-motion: no-preference)');
+  document.querySelectorAll<HTMLElement>('[data-guide-demo]').forEach((demo) => {
+    const button = demo.querySelector<HTMLButtonElement>('[data-guide-pause]');
+    if (!button) return;
+    const sync = () => (button.hidden = !motionOk.matches);
+    motionOk.addEventListener('change', sync);
+    sync();
+    button.addEventListener('click', () => {
+      const paused = button.getAttribute('aria-pressed') !== 'true';
+      button.setAttribute('aria-pressed', String(paused));
+      demo.toggleAttribute('data-paused', paused);
+    });
+  });
+</script>
+
+<style>
+  /* Two demos side by side from tablet up: <div class="guide-pair"> in MDX */
+  :global(.guide-pair) {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  @media (min-width: 40em) {
+    :global(.guide-pair) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .guide-demo {
+    display: grid;
+    gap: var(--space-3);
+    justify-items: center;
+    margin: 0;
+    padding: var(--space-6) var(--space-4);
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+  }
+
+  .stage {
+    position: relative;
+    width: min(100%, 24rem);
+  }
+
+  .stage img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  /* Overlay positions, in percent of the 768×1312 screenshot */
+  .stage .phone {
+    position: absolute;
+    left: 72.786%; /* 559 */
+    top: 20.884%; /* 274 */
+    width: 11.719%; /* 90 */
+  }
+
+  .stage .screen {
+    position: absolute;
+    left: 24.219%; /* 186 */
+    top: 19.817%; /* 260 */
+    width: 43.75%; /* 336 */
+  }
+
+  .ripple {
+    position: absolute;
+    left: 69.79%; /* 536, the laptop's right edge */
+    top: 27.13%; /* 356, the phone's middle */
+    width: 6%;
+    aspect-ratio: 1;
+    border: 2px solid var(--color-accent);
+    border-radius: 50%;
+    opacity: 0;
+    translate: -50% -50%;
+  }
+
+  /* Reduced motion (and no-preference before the animation starts): the end state */
+  .stage .screen {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .stage .phone {
+      animation: tap 5s var(--ease-out) infinite;
+    }
+
+    .stage .screen {
+      animation: open 5s ease-out infinite;
+    }
+
+    .ripple {
+      animation: ripple 5s ease-out infinite;
+    }
+
+    [data-paused] .stage * {
+      animation-play-state: paused;
+    }
+  }
+
+  /* The phone glides in slowly and only just touches the laptop: a gentle tap, not a knock */
+  @keyframes tap {
+    0%,
+    12% {
+      transform: translateX(0) rotate(0);
+    }
+    30% {
+      transform: translateX(-24.5%) rotate(-2deg);
+      animation-timing-function: ease-in;
+    }
+    34% {
+      transform: translateX(-27.8%) rotate(0);
+    }
+    40% {
+      transform: translateX(-27.8%) rotate(0);
+      animation-timing-function: ease-in-out;
+    }
+    58%,
+    100% {
+      transform: translateX(0) rotate(0);
+    }
+  }
+
+  @keyframes ripple {
+    0%,
+    33% {
+      opacity: 0;
+      scale: 0.4;
+    }
+    35% {
+      opacity: 0.8;
+      scale: 0.6;
+    }
+    50%,
+    100% {
+      opacity: 0;
+      scale: 2.2;
+    }
+  }
+
+  @keyframes open {
+    0%,
+    36% {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    46%,
+    88% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    96%,
+    100% {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+
+  /* Drag: the photo starts over the phone window's middle-left photo (348, 343; 37 × 38) */
+  .drag {
+    position: absolute;
+    left: 45.313%; /* 348 */
+    top: 26.143%; /* 343 */
+    width: 4.818%; /* 37 */
+    /* Reduced motion: the photo already on the desktop */
+    transform: translate(-265%, -110%);
+  }
+
+  .drag .photo {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 2px;
+  }
+
+  .cursor {
+    position: absolute;
+    left: 55%;
+    top: 55%;
+    width: 45%;
+    fill: #fff;
+    stroke: #000;
+    stroke-width: 1;
+    stroke-linejoin: round;
+    opacity: 0;
+  }
+
+  /* Key: the F11 cap (236, 272; 297 wide) sits on its violet side and presses down 22px */
+  .stage .key {
+    position: absolute;
+    left: 30.729%; /* 236 */
+    top: 20.732%; /* 272 */
+    width: 38.672%; /* 297 */
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .drag {
+      animation: drag 5s var(--ease-out) infinite;
+    }
+
+    .drag .photo {
+      animation: lift 5s ease-out infinite;
+    }
+
+    .cursor {
+      animation: cursor 5s linear infinite;
+    }
+
+    .stage .key {
+      animation: press 2.4s ease-in-out infinite;
+    }
+  }
+
+  @keyframes drag {
+    0%,
+    18% {
+      transform: translate(0, 0);
+      opacity: 1;
+    }
+    52%,
+    88% {
+      transform: translate(-265%, -110%);
+      opacity: 1;
+    }
+    96%,
+    100% {
+      transform: translate(-265%, -110%);
+      opacity: 0;
+    }
+  }
+
+  /* Lifts as it's picked up, settles when it's dropped */
+  @keyframes lift {
+    0%,
+    10% {
+      transform: scale(1);
+      filter: none;
+    }
+    16%,
+    52% {
+      transform: scale(1.15);
+      filter: drop-shadow(0 2px 1px rgb(0 0 0 / 0.3));
+    }
+    58%,
+    100% {
+      transform: scale(1);
+      filter: none;
+    }
+  }
+
+  @keyframes cursor {
+    0% {
+      opacity: 0;
+    }
+    6%,
+    64% {
+      opacity: 1;
+    }
+    72%,
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes press {
+    0%,
+    35% {
+      transform: translateY(0);
+    }
+    45%,
+    60% {
+      transform: translateY(12.15%); /* 22 of the cap's 181px */
+    }
+    72%,
+    100% {
+      transform: translateY(0);
+    }
+  }
+
+  figcaption {
+    display: grid;
+    gap: var(--space-2);
+    justify-items: center;
+    max-width: 40ch;
+    font-size: var(--text-small);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
+    text-align: center;
+  }
+
+  .pause {
+    min-height: var(--tap-target);
+    padding-inline: var(--space-4);
+    font: inherit;
+    color: var(--color-text);
+    background: transparent;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  .pause[hidden] {
+    display: none;
+  }
+
+  .pause:hover {
+    border-color: var(--color-text);
+  }
+</style>
