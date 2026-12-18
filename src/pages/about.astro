@@ -87,26 +87,31 @@ const recentAwards = awards.slice(0, 3);
 
     <section class="rail-layout block" aria-labelledby="recognition">
       <h2 id="recognition">Recognition</h2>
-      <ul class="entries">
-        {patents.map((p) => (
-          <li>
-            <span class="name">
-              Design patent: {p.name}
-              <span class="meta detail">{p.id}</span>
-            </span>
-            <span class="meta year">{p.year}</span>
-          </li>
-        ))}
-        {recentAwards.map((a) => (
-          <li>
-            <span class="name">
-              {a.name}
-              <span class="meta detail">{a.detail}</span>
-            </span>
-            <span class="meta year">{a.year}</span>
-          </li>
-        ))}
-      </ul>
+      <div class="prose">
+        <ul class="entries">
+          {patents.map((p) => (
+            <li>
+              <span class="name">
+                Design patent: {p.name}
+                <span class="meta detail">{p.id}</span>
+              </span>
+              <span class="meta year">{p.year}</span>
+            </li>
+          ))}
+          {recentAwards.map((a) => (
+            <li>
+              <span class="name">
+                {a.name}
+                <span class="meta detail">{a.detail}</span>
+              </span>
+              <span class="meta year">{a.year}</span>
+            </li>
+          ))}
+        </ul>
+        <p>
+          <a href="/resume/#recognition">See all {awards.length} awards on my resume</a>
+        </p>
+      </div>
     </section>
 
     <section class="rail-layout block" aria-labelledby="outside">
