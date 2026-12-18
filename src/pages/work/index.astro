@@ -2,15 +2,19 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectSpotlight from '../../components/sections/ProjectSpotlight.astro';
+import ProjectCard from '../../components/patterns/ProjectCard.astro';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const earlier = (await getCollection('archive', (p) => p.data.status === 'public')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 ---
 
 <BaseLayout
   title="Work"
-  description="Case studies by Mike DeMar: design systems, hardware and software experiences, and AI patterns at Lenovo."
+  description="Case studies by Mike DeMar: design systems, hardware and software experiences, and AI patterns at Lenovo, plus earlier work from Bronto."
 >
   <div class="container work">
     <header class="intro">
@@ -20,6 +24,28 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
     {projects.map((p, i) => (
       <ProjectSpotlight project={p} priority={i === 0} />
     ))}
+    {earlier.length > 0 && (
+      <section id="earlier-work" class="earlier" aria-labelledby="earlier-heading">
+        <header class="earlier-intro">
+          <h2 id="earlier-heading">Earlier work</h2>
+          <p>Projects from before Lenovo, kept here for the record.</p>
+        </header>
+        <ul class="earlier-grid" role="list">
+          {earlier.map((p) => (
+            <li>
+              <ProjectCard
+                href={`/work/earlier/${p.id}/`}
+                title={p.data.title}
+                client={p.data.company ?? ''}
+                cover={p.data.cover}
+                summary={p.data.summary}
+                meta={[p.data.company, p.data.years].filter(Boolean).join(' · ') || undefined}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
   </div>
 </BaseLayout>
 
@@ -34,6 +60,42 @@ const projects = (await getCollection('projects', (p) => p.data.status === 'publ
     display: grid;
     gap: var(--space-4);
     max-width: var(--measure);
+  }
+
+  .earlier {
+    display: grid;
+    gap: var(--space-6);
+    scroll-margin-block-start: var(--sticky-top);
+  }
+
+  .earlier-intro {
+    display: grid;
+    gap: var(--space-2);
+    max-width: var(--measure);
+  }
+
+  .earlier-intro p {
+    color: var(--color-text-muted);
+  }
+
+  .earlier-grid {
+    display: grid;
+    gap: var(--space-6) var(--card-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40em) {
+    .earlier-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .earlier-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
 
   .intro p {

@@ -1,0 +1,158 @@
+---
+/**
+ * Earlier work: a light project page (no hero, stats or table of contents).
+ * Title, a one-line summary, the facts, a short story, then every image in a grid
+ * that opens in the shared viewer. Content: src/content/archive/<slug>/index.md.
+ */
+import { getCollection, render } from 'astro:content';
+import { getImage } from 'astro:assets';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MetaList from '../../../components/patterns/MetaList.astro';
+import MediaGrid from '../../../components/patterns/MediaGrid.astro';
+
+export async function getStaticPaths() {
+  const items = (await getCollection('archive', (p) => p.data.status === 'public')).sort(
+    (a, b) => a.data.order - b.data.order,
+  );
+  return items.map((item, i) => ({
+    params: { slug: item.id },
+    props: { item, next: items.length > 1 ? items[(i + 1) % items.length] : undefined },
+  }));
+}
+
+const { item, next } = Astro.props;
+const { title, summary, company, years, role, focus, cover, images, ratio, columns } = item.data;
+const { Content } = await render(item);
+
+const meta = [
+  ...(company ? [{ label: 'Company', value: company }] : []),
+  ...(role ? [{ label: 'Role', value: role }] : []),
+  ...(years ? [{ label: 'Years', value: years }] : []),
+  { label: 'Focus', value: focus },
+];
+
+const shareImage = cover.src
+  ? {
+      src: (
+        await getImage({ src: cover.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' })
+      ).src,
+      alt: cover.alt,
+    }
+  : undefined;
+---
+
+<BaseLayout title={title} description={summary} image={shareImage}>
+  <div class="container earlier">
+    <a class="back" href="/work/#earlier-work">
+      <span aria-hidden="true">←&nbsp;</span>Earlier work
+    </a>
+    <header class="head">
+      <h1>{title}</h1>
+      <p class="subtitle">{summary}</p>
+      <MetaList items={meta} />
+    </header>
+    <div class="story">
+      <Content />
+    </div>
+    {images.length > 0 && (
+      <section aria-labelledby="images-heading">
+        <h2 id="images-heading" class="visually-hidden">
+          Images
+        </h2>
+        <MediaGrid items={images} ratio={ratio} columns={columns} />
+      </section>
+    )}
+    {next && (
+      <nav class="next" aria-label="Next project">
+        <a href={`/work/earlier/${next.id}/`}>
+          <span class="meta">Next earlier project</span>
+          <span class="next-title">
+            {next.data.title}
+            <span aria-hidden="true">&nbsp;→</span>
+          </span>
+        </a>
+      </nav>
+    )}
+  </div>
+</BaseLayout>
+
+<style>
+  .earlier {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-6) 0;
+  }
+
+  .back {
+    justify-self: start;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    font-size: var(--text-ui);
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .back:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+
+  .head {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+
+  .head h1 + .subtitle {
+    margin-block-start: calc(var(--space-2) * -1);
+  }
+
+  .story {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  .story :global(ol) {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-inline-start: 1.25em;
+  }
+
+  .next {
+    margin-block-start: var(--space-6);
+  }
+
+  .next a {
+    display: grid;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    color: var(--color-text);
+    text-decoration: none;
+    background: var(--color-surface-raised);
+    border: 1px solid var(--color-border-subtle);
+    border-radius: var(--radius-card);
+  }
+
+  .next a:hover .next-title {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .next a:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  .next-title {
+    font-family: var(--font-display);
+    font-weight: var(--weight-display);
+    font-size: var(--text-h2);
+    line-height: var(--leading-tight);
+    letter-spacing: var(--tracking-display);
+  }
+</style>

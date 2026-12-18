@@ -10,6 +10,7 @@ _Last updated: 2026-11-09_
 | `/work/smart-share/` | Case study | CaseStudyLayout | Smart Share (`/work/magic-move/` and `/work/tap-to-launch/` redirect here) |
 | `/work/cake-hello-pc/` | Case study | CaseStudyLayout | Cake & HelloPC (design system); `/work/hello-design-system/` redirects here |
 | `/work/vantage/` | Case study | CaseStudyLayout | Vantage. **Hidden** (`status: archive`, 2026-12-09): not built |
+| `/work/earlier/<slug>/` | Earlier work | PageLayout | Light project page: back link, title, one-line summary, Company / Role / Years / Focus, a short story, then every image in a grid (opens in the viewer), and a link to the next earlier project. Content in `src/content/archive/<slug>/index.md`; `status: hidden` keeps one out (Citrix and Intuit Health for now) |
 | `/about/` | About | PageLayout | Rail layout like Resume: portrait + intro, How I work, How I lead, Recognition (patents + 3 latest awards from `resume.ts`), Outside work (hockey, family, Orchard UX, MDOS), Say hello (contact, resume, PDF) |
 | `/contact/` | Contact | PageLayout | Intro, email, Based in / Currently / Freelance, resume links, Elsewhere (LinkedIn, Dribbble, X). TODO(mike): roles open to, remote/hybrid |
 | `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download. Content in `src/data/resume.ts`: experience (with an optional context line per job), grouped skills beside it, recognition, education, volunteer |
@@ -21,6 +22,25 @@ _Last updated: 2026-11-09_
 - Mobile: the same four links stay inline on one row (no hamburger). The header is sticky with a frosted backdrop at every size.
 - Mobile header: one row down to 320px; the MDOS link leaves the header below 30em.
 - Footer: © year, Email, LinkedIn, Dribbble, X, Resume, MDOS.
+
+## Earlier work content model
+Fun and legacy projects that aren't hero case studies (2026-12-18). They're listed as captioned cards under the case studies on `/work/` (`#earlier-work`) and each gets a light page. One folder per project: `src/content/archive/<slug>/index.md` plus `images/`. Not on the home page.
+
+```yaml
+title: Pangea UI                     # required
+summary: One line.                   # required, card text and the page's subtitle
+company: Bronto                      # optional, card meta + page facts
+years: '2016'                        # optional
+role: Lead Product Designer          # optional
+focus: [Design system]               # required
+cover: { src: ./images/a.png, alt }  # card image
+images:                              # page grid, in order; each opens in the viewer
+  - { src: ./images/a.png, alt: "…" }
+ratio: '3 / 2'                       # tile shape for the grid (default 3 / 2)
+columns: 3                           # optional; 3 for phone screens and logos
+order: 1
+status: hidden                       # optional; default public
+```
 
 ## Case study content model
 One folder per project: `src/content/projects/<slug>/index.mdx` plus its images. The schema lives in `src/content.config.ts`; a missing required field fails the build.

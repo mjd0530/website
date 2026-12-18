@@ -75,4 +75,34 @@ const projects = defineCollection({
   },
 });
 
-export const collections = { projects };
+// Earlier work: lighter project pages listed under the case studies on /work/ (docs/sitemap.md).
+// No hero, stats or table of contents: a short story, the facts and a grid of images.
+const archive = defineCollection({
+  loader: glob({ pattern: '**/index.md', base: './src/content/archive' }),
+  schema: ({ image }) => {
+    const media = z.object({
+      src: image().optional(),
+      alt: z.string(),
+      label: z.string().optional(),
+    });
+
+    return z.object({
+      title: z.string(),
+      // One line on the card and as the page's opening
+      summary: z.string(),
+      company: z.string().optional(),
+      years: z.string().optional(),
+      role: z.string().optional(),
+      focus: z.array(z.string()).min(1),
+      cover: media,
+      images: z.array(media),
+      // Shape of every tile in the image grid; the viewer shows each image whole
+      ratio: z.string().default('3 / 2'),
+      columns: z.union([z.literal(2), z.literal(3)]).default(2),
+      order: z.number().int(),
+      status: z.enum(['public', 'hidden']).default('public'),
+    });
+  },
+});
+
+export const collections = { projects, archive };
