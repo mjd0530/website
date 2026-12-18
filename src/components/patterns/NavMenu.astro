@@ -1,7 +1,7 @@
 ---
 /**
  * Primary navigation: text links, current page in bold with aria-current.
- * Stays inline at every width (four short links fit at 360px); wraps only when it must.
+ * Stays on one row at every width down to 320px (tighter gaps below 360px); wraps only when it must.
  */
 interface NavItem {
   label: string;
@@ -38,6 +38,12 @@ const isCurrent = (href: string) => (href === '/' ? current === '/' : current.st
     column-gap: clamp(var(--space-1), 3vw, var(--space-6));
     padding: 0;
     list-style: none;
+  }
+
+  @media (max-width: 22.49em) {
+    ul {
+      column-gap: 2vw;
+    }
   }
 
   a {

@@ -16,7 +16,8 @@
     "test": "playwright test",
     "lhci": "lhci autorun",
     "image": "node scripts/prepare-image.mjs",
-    "resume:pdf": "node scripts/resume-pdf.mjs"
+    "resume:pdf": "node scripts/resume-pdf.mjs",
+    "og": "node scripts/og-image.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.3",

@@ -9,9 +9,18 @@ import Lightbox from '../components/patterns/Lightbox.astro';
 interface Props {
   title: string;
   description: string;
+  /** Link-preview image (Open Graph / social card), a site path. Defaults to the 1200×630 card from `npm run og`. */
+  image?: { src: string; alt: string };
 }
 
-const { title, description } = Astro.props;
+const {
+  title,
+  description,
+  image = {
+    src: '/og/mike-demar.png',
+    alt: 'Mike DeMar: I design at the intersection of hardware, software, and AI. Lead UX Designer at Lenovo.',
+  },
+} = Astro.props;
 const siteName = 'Mike DeMar';
 const fullTitle = title === siteName ? title : `${title} · ${siteName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
@@ -30,6 +39,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:image" content={new URL(image.src, Astro.site)} />
+    <meta property="og:image:alt" content={image.alt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <!--
       Theme resolution before first paint: saved choice → prefers-color-scheme
       → light. Must stay inline to avoid a flash. The high-contrast theme is

@@ -40,8 +40,8 @@ const first = projects[0];
       )}
     </section>
 
-    {projects.map((p) => (
-      <ProjectSpotlight project={p} />
+    {projects.map((p, i) => (
+      <ProjectSpotlight project={p} priority={i === 0} />
     ))}
   </div>
 </BaseLayout>

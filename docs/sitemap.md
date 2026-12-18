@@ -6,19 +6,20 @@ _Last updated: 2026-11-09_
 | URL | Page | Template | Content |
 | --- | --- | --- | --- |
 | `/` | Home | PageLayout | Hero (name label, point-of-view statement as h1, bio, "See my work" link, portrait on the right), then one ProjectSpotlight per project |
-| `/work/` | Work | PageLayout | All projects, featured first |
+| `/work/` | Work | PageLayout | h1 + one ProjectSpotlight per public project, in `order` (built 2026-12-18) |
 | `/work/smart-share/` | Case study | CaseStudyLayout | Smart Share (`/work/magic-move/` and `/work/tap-to-launch/` redirect here) |
 | `/work/cake-hello-pc/` | Case study | CaseStudyLayout | Cake & HelloPC (design system); `/work/hello-design-system/` redirects here |
 | `/work/vantage/` | Case study | CaseStudyLayout | Vantage. **Hidden** (`status: archive`, 2026-12-09): not built |
-| `/about/` | About | PageLayout | Portrait, bio, point of view, experience, patents, resume links |
-| `/contact/` | Contact | PageLayout | Email, LinkedIn, Dribbble, resume |
+| `/about/` | About | PageLayout | Rail layout like Resume: portrait + intro, How I work, How I lead, Recognition (patents + 3 latest awards from `resume.ts`), Outside work (hockey, family, Orchard UX, MDOS), Say hello (contact, resume, PDF) |
+| `/contact/` | Contact | PageLayout | Intro, email, Based in / Currently / Freelance, resume links, Elsewhere (LinkedIn, Dribbble, X). TODO(mike): roles open to, remote/hybrid |
 | `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download. Content in `src/data/resume.ts`: experience (with an optional context line per job), grouped skills beside it, recognition, education, volunteer |
 | `/404` | Not found | PageLayout | Friendly message, links home and to Work |
 
 ## Navigation
 - Primary: Home · About · Resume · Contact (text links, left-aligned; active page bold, `aria-current="page"`). No logo in v1. Theme switcher at the right end of the nav row.
-- Mobile: the same four links stay inline (no hamburger); the theme button becomes icon-only. The header is sticky with a frosted backdrop at every size.
-- Footer: © year, LinkedIn, Dribbble, Resume.
+- Mobile: the same four links stay inline on one row (no hamburger). The header is sticky with a frosted backdrop at every size.
+- Mobile header: one row down to 320px; the MDOS link leaves the header below 30em.
+- Footer: © year, Email, LinkedIn, Dribbble, X, Resume, MDOS.
 
 ## Case study content model
 One folder per project: `src/content/projects/<slug>/index.mdx` plus its images. The schema lives in `src/content.config.ts`; a missing required field fails the build.

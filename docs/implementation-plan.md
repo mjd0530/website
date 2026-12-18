@@ -35,7 +35,7 @@ _Last updated: 2026-11-09 · Current phase: **3 + 4** (Phase 4 tooling done on `
 - [x] Home (placeholder images and copy)
 - [x] Content collection + case study template (placeholder images and copy)
 - [ ] Case studies: Magic Move, Hello Design System, Vantage
-- [ ] Work, About, Contact, Resume, 404
+- [x] Work, About, Contact, Resume, 404 (About and Contact written 2026-12-18; TODO(mike) markers left for personal details)
 - [ ] Motion polish
 
 ## Phase 6 — QA and launch
@@ -43,7 +43,7 @@ _Last updated: 2026-11-09 · Current phase: **3 + 4** (Phase 4 tooling done on `
 - [ ] Responsive: 360 / 768 / 1024 / 1280 / 1920; 400% zoom
 - [ ] Reduced motion; no-JS rendering
 - [ ] Lighthouse budgets; image weights
-- [ ] SEO: titles, descriptions, OG images, sitemap.xml, robots.txt
+- [x] SEO: titles, descriptions, OG images (default card + case study covers, 2026-12-18), sitemap.xml, robots.txt
 - [ ] `security-review`, `code-review`
 - [ ] DNS cut-over; HTTPS enforced; retire S3 bucket — _deferred (2026-11-10): content first_
 

@@ -89,7 +89,7 @@ export const experience: Job[] = [
 export const earlier: { title: string; company: string; dates: string }[] = [
   { title: 'Web Designer', company: 'Everest Agency', dates: '2012' },
   { title: 'Web Designer', company: 'East Carolina University', dates: '2010 – 2012' },
-  // TODO(mike): is Orchard UX still active? The Citrix-era PDF lists it as current.
+  // Mike's personal design studio; still open (confirmed 2026-12-18).
   {
     title: 'Owner',
     company: 'Orchard UX, independent design consultancy',

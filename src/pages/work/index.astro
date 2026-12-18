@@ -1,0 +1,44 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectSpotlight from '../../components/sections/ProjectSpotlight.astro';
+
+const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Work"
+  description="Case studies by Mike DeMar: design systems, hardware and software experiences, and AI patterns at Lenovo."
+>
+  <div class="container work">
+    <header class="intro">
+      <h1>Work</h1>
+      <p>Selected case studies from my work at Lenovo.</p>
+    </header>
+    {projects.map((p, i) => (
+      <ProjectSpotlight project={p} priority={i === 0} />
+    ))}
+  </div>
+</BaseLayout>
+
+<style>
+  .work {
+    display: grid;
+    gap: var(--section-gap);
+    padding-block: var(--space-6) 0;
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+
+  .intro p {
+    font-size: var(--text-subtitle);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
+  }
+</style>

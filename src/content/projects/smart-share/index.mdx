@@ -82,6 +82,10 @@ import Video from '../../../components/primitives/Video.astro';
 import StatGrid from '../../../components/patterns/StatGrid.astro';
 import KeyExperiences from '../../../components/patterns/KeyExperiences.astro';
 import Study from '../../../components/patterns/Study.astro';
+import TapDemo from '../../../components/patterns/TapDemo.astro';
+import tapGently from './images/tap-gently.png';
+import tapGentlyPhone from './images/tap-gently-phone.png';
+import tapGentlyScreen from './images/tap-gently-screen.png';
 import earlyConceptPoster from './images/early-concept-poster.jpg';
 import processMapping from './images/process-mapping.png';
 import midFlows from './images/mid-fidelity-flows.png';
@@ -249,8 +253,16 @@ We built a working prototype early: tap the phone against the side of the laptop
 <Study
   question="Will people understand the gesture?"
   meta="Guerrilla testing · Dec 2023 · 6 sessions"
-  saw="People tapped at different angles, too lightly, or held the phone to the laptop like NFC. One worried about damaging the devices."
-  changed="The question became how to make the tap forgiving and easy to learn. I wrote guidance that asks people to tap gently against the side of the PC, to answer both the light taps and the worry about damage. We also added success feedback, error recovery and first-use education."
+  saw="People tapped at different angles, too lightly, or held the phone to the laptop like NFC, looking for a spot to rest it on. Some worried about tapping too hard and damaging the devices."
+  changed="The question became how to make the tap forgiving and easy to learn. I wrote guidance that asks people to gently tap their phone to the side of the PC. “Gently” answers the worry about tapping too hard, and “the side of your PC” replaces the NFC habit of looking for a spot to hold the phone. We also added success feedback, error recovery and first-use education."
+/>
+
+<TapDemo
+  base={tapGently}
+  phone={tapGentlyPhone}
+  screen={tapGentlyScreen}
+  alt="Smart Share's How it works screen: a laptop with a phone beside it, the heading Experience the phone tap, and the line You can also open Smart Share by gently tapping your phone to the side of your PC, with gently in bold. A note says phone tap requires a Bluetooth connection, and a Got it button closes the screen."
+  caption="First-use guidance after research: “gently” and “the side of your PC” came straight from what we saw in testing."
 />
 
 <Study
