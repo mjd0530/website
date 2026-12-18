@@ -43,3 +43,20 @@ test('a saved theme wins over system preferences', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
+
+test('llms.txt summarises the site with links to every case study', async ({ request }) => {
+  const res = await request.get('/llms.txt');
+  expect(res.ok()).toBe(true);
+  const text = await res.text();
+  expect(text).toContain('# Mike DeMar');
+  expect(text).toContain('/work/smart-share/');
+  expect(text).toContain('/work/cake-hello-pc/');
+});
+
+test('every page has valid schema.org JSON-LD with the Person', async ({ page }) => {
+  await page.goto('/work/smart-share/');
+  const raw = await page.locator('script[type="application/ld+json"]').textContent();
+  const data = JSON.parse(raw ?? '{}');
+  const types = data['@graph'].map((n: { '@type': string }) => n['@type']);
+  expect(types).toEqual(['Person', 'CreativeWork']);
+});

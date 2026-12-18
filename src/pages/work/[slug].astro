@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import { getImage } from 'astro:assets';
+import { caseStudyLd, siteUrl } from '../../data/structured-data';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Media from '../../components/primitives/Media.astro';
 import Video from '../../components/primitives/Video.astro';
@@ -74,7 +75,21 @@ const meta = [
 ];
 ---
 
-<BaseLayout title={title} description={summary} image={shareImage}>
+<BaseLayout
+  title={title}
+  description={summary}
+  image={shareImage}
+  structuredData={[
+    caseStudyLd({
+      slug: project.id,
+      title,
+      summary,
+      role,
+      years,
+      image: shareImage && new URL(shareImage.src, siteUrl).href,
+    }),
+  ]}
+>
   <div class="container rail-layout case-study">
     <aside class="rail">
       <a class="back" href={`/#project-${project.id}`}>

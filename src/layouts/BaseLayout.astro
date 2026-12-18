@@ -5,17 +5,21 @@ import '../styles/global.css';
 import SiteHeader from '../components/sections/SiteHeader.astro';
 import SiteFooter from '../components/sections/SiteFooter.astro';
 import Lightbox from '../components/patterns/Lightbox.astro';
+import { jsonLd } from '../data/structured-data';
 
 interface Props {
   title: string;
   description: string;
   /** Link-preview image (Open Graph / social card), a site path. Defaults to the 1200×630 card from `npm run og`. */
   image?: { src: string; alt: string };
+  /** Extra schema.org nodes for this page; the Person is always included */
+  structuredData?: object[];
 }
 
 const {
   title,
   description,
+  structuredData = [],
   image = {
     src: '/og/mike-demar.png',
     alt: 'Mike DeMar: I design at the intersection of hardware, software, and AI. Lead UX Designer at Lenovo.',
@@ -43,6 +47,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image" content={new URL(image.src, Astro.site)} />
     <meta property="og:image:alt" content={image.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Site summary for AI tools" />
+    <script type="application/ld+json" set:html={jsonLd(structuredData)} />
     <!--
       Theme resolution before first paint: saved choice → prefers-color-scheme
       → light. Must stay inline to avoid a flash. The high-contrast theme is

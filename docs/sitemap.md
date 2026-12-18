@@ -13,6 +13,7 @@ _Last updated: 2026-11-09_
 | `/about/` | About | PageLayout | Rail layout like Resume: portrait + intro, How I work, How I lead, Recognition (patents + 3 latest awards from `resume.ts`), Outside work (hockey, family, Orchard UX, MDOS), Say hello (contact, resume, PDF) |
 | `/contact/` | Contact | PageLayout | Intro, email, Based in / Currently / Freelance, resume links, Elsewhere (LinkedIn, Dribbble, X). TODO(mike): roles open to, remote/hybrid |
 | `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download. Content in `src/data/resume.ts`: experience (with an optional context line per job), grouped skills beside it, recognition, education, volunteer |
+| `/llms.txt` | Site summary for AI tools | Endpoint (`src/pages/llms.txt.ts`) | Built from `resume.ts` and the public case studies: headline, location, case studies with role and years, experience, skills, links. Facts only (2026-12-18) |
 | `/404` | Not found | PageLayout | Friendly message, links home and to Work |
 
 ## Navigation
@@ -112,3 +113,6 @@ src/content/projects/smart-share/
   ```
   Keep web copies under ~25 MB (GitHub warns at 50 MB, rejects at 100 MB).
 - Never commit confidential or unreleased material: this repo is public.
+
+## Structured data
+Every page has schema.org JSON-LD (`src/data/structured-data.ts`, rendered by BaseLayout): the Person (title, employer, location, education, skills, profiles). Case studies add a CreativeWork (title, summary, role and years, cover image). Facts only, never instructions to AI tools.
