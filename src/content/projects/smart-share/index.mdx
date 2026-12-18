@@ -102,9 +102,6 @@ import deliveryBoard from './images/delivery-board.png';
 import filmSync from './images/film-sync-galleries.jpg';
 import filmLaunch from './images/film-launch.jpg';
 import filmDrag from './images/film-drag.jpg';
-import screenOnboardingTransfer from './images/screen-1-onboarding-transfer.jpg';
-import screenOnboardingKey from './images/screen-2-onboarding-key.jpg';
-import screenOnboardingTap from './images/screen-3-onboarding-tap.jpg';
 import screenRecentPhotos from './images/screen-4-recent-photos.jpg';
 import screenDrag from './images/screen-5-drag.jpg';
 import screenTransferring from './images/screen-6-transferring.jpg';
@@ -316,30 +313,12 @@ The first-use screens answer what we saw, one step at a time:
 
 From handoff to launch, I partnered closely with engineering and quality assurance, with the UX delivery specification as our source of truth. As our engineering teams built it, I constantly tested staging builds on test phones and PCs, resolved design questions as they came up and made sure the tap and photo transfer shipped as designed.
 
-The final screens take people from first run to their first transfer. They use Magic Move, our working name before it shipped as Smart Share:
+The final screens take people from opening the app to their first transfer. They use Magic Move, our working name before it shipped as Smart Share:
 
 <Gallery
   label="Final delivery screens"
   ratio="16 / 9"
   items={[
-    {
-      src: screenOnboardingTransfer,
-      alt: 'Magic Move onboarding card titled Transfer photos from your PC to your phone, explaining that drag and drop works in reverse too',
-      label: 'Onboarding: both directions',
-      text: 'First run shows that photos move from PC to phone too, not only the other way.',
-    },
-    {
-      src: screenOnboardingKey,
-      alt: 'Magic Move onboarding card titled Use the Magic Key, showing the F11 key that opens and closes the app',
-      label: 'Onboarding: the Magic Key',
-      text: 'F11 opens and closes the app, the keyboard fallback the research called for.',
-    },
-    {
-      src: screenOnboardingTap,
-      alt: 'Magic Move onboarding card titled Experience the Magic Tap, showing a phone tapped against the side of a laptop',
-      label: 'Onboarding: the Magic Tap',
-      text: 'The tap is taught before people try it, so the first one works.',
-    },
     {
       src: screenRecentPhotos,
       alt: 'Magic Move window on the Windows desktop showing a grid of the phone’s recent photos',
