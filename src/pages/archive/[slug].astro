@@ -6,9 +6,9 @@
  */
 import { getCollection, render } from 'astro:content';
 import { getImage } from 'astro:assets';
-import BaseLayout from '../../../layouts/BaseLayout.astro';
-import MetaList from '../../../components/patterns/MetaList.astro';
-import MediaGrid from '../../../components/patterns/MediaGrid.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MetaList from '../../components/patterns/MetaList.astro';
+import MediaGrid from '../../components/patterns/MediaGrid.astro';
 
 export async function getStaticPaths() {
   const items = (await getCollection('archive', (p) => p.data.status === 'public')).sort(
@@ -43,7 +43,7 @@ const shareImage = cover.src
 
 <BaseLayout title={title} description={summary} image={shareImage}>
   <div class="container archive">
-    <a class="back" href="/work/#archive">
+    <a class="back" href="/archive/">
       <span aria-hidden="true">←&nbsp;</span>Archive
     </a>
     <header class="head">
@@ -64,7 +64,7 @@ const shareImage = cover.src
     )}
     {next && (
       <nav class="next" aria-label="Next project">
-        <a href={`/work/archive/${next.id}/`}>
+        <a href={`/archive/${next.id}/`}>
           <span class="meta">Next in archive</span>
           <span class="next-title">
             {next.data.title}

@@ -2,19 +2,15 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProjectSpotlight from '../../components/sections/ProjectSpotlight.astro';
-import ProjectCard from '../../components/patterns/ProjectCard.astro';
 
 const projects = (await getCollection('projects', (p) => p.data.status === 'public')).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const archived = (await getCollection('archive', (p) => p.data.status === 'public')).sort(
   (a, b) => a.data.order - b.data.order,
 );
 ---
 
 <BaseLayout
   title="Work"
-  description="Case studies by Mike DeMar: design systems, hardware and software experiences, and AI patterns at Lenovo, plus an archive of earlier projects and things made for fun."
+  description="Case studies by Mike DeMar: design systems, hardware and software experiences, and AI patterns at Lenovo."
 >
   <div class="container work">
     <header class="intro">
@@ -24,28 +20,9 @@ const archived = (await getCollection('archive', (p) => p.data.status === 'publi
     {projects.map((p, i) => (
       <ProjectSpotlight project={p} priority={i === 0} />
     ))}
-    {archived.length > 0 && (
-      <section id="archive" class="archive" aria-labelledby="archive-heading">
-        <header class="archive-intro">
-          <h2 id="archive-heading">Archive</h2>
-          <p>Earlier projects and things I made for fun, from Bronto to stickers.</p>
-        </header>
-        <ul class="archive-grid" role="list">
-          {archived.map((p) => (
-            <li>
-              <ProjectCard
-                href={`/work/archive/${p.id}/`}
-                title={p.data.title}
-                client={p.data.company ?? ''}
-                cover={p.data.cover}
-                summary={p.data.summary}
-                meta={[p.data.company, p.data.years].filter(Boolean).join(' · ') || undefined}
-              />
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <p class="more">
+      Earlier projects and side experiments live in the <a href="/archive/">Archive</a>.
+    </p>
   </div>
 </BaseLayout>
 
@@ -62,40 +39,8 @@ const archived = (await getCollection('archive', (p) => p.data.status === 'publi
     max-width: var(--measure);
   }
 
-  .archive {
-    display: grid;
-    gap: var(--space-6);
-    scroll-margin-block-start: var(--sticky-top);
-  }
-
-  .archive-intro {
-    display: grid;
-    gap: var(--space-2);
-    max-width: var(--measure);
-  }
-
-  .archive-intro p {
+  .more {
     color: var(--color-text-muted);
-  }
-
-  .archive-grid {
-    display: grid;
-    gap: var(--space-6) var(--card-gap);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  @media (min-width: 40em) {
-    .archive-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media (min-width: 64em) {
-    .archive-grid {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
   }
 
   .intro p {
