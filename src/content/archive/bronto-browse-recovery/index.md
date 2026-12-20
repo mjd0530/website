@@ -6,7 +6,7 @@ company: Bronto
 years: 2015–2018
 role: Lead Product Designer
 focus: [Workflows, Wireframes, Prototypes]
-cover: { src: ./images/browse-01.png, alt: 'Browse Recovery dashboard on a laptop screen' }
+cover: { src: ./images/browse-card.png, alt: 'Browse Recovery dashboard on a laptop screen' }
 images:
   - { src: ./images/browse-02.png, alt: 'Setup step one of four: install, with a script to copy and a field to email a developer' }
   - { src: ./images/browse-03.png, alt: 'Empty state when no visitor data has arrived yet, with a short troubleshooting prompt' }

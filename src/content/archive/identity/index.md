@@ -3,7 +3,7 @@ title: Logos and badges
 summary: A few identity marks I've made over the years, for events, teams and small businesses.
 # TODO(mike): who were these for, and roughly when? Add a short line per mark if you like.
 focus: [Identity, Illustration]
-cover: { src: ./images/uxbrigade.png, alt: 'UX Brigade User Test Lab badge: a green hexagon with a flask' }
+cover: { src: ./images/uxbrigade-tile.png, alt: 'UX Brigade User Test Lab badge: a green hexagon with a flask' }
 images:
   - { src: ./images/cookout.jpg, alt: 'Badge reading Take Me Out to the Ballgame, Cary Annual Summer Cookout' }
   - { src: ./images/greenbeez.jpg, alt: 'Green Beez badge: sustainable, evolutionary, join our cause for a sustainable hive' }

@@ -6,7 +6,7 @@ company: Bronto
 years: 2015–2018
 role: Lead Product Designer
 focus: [Product design, Data visualisation, Design system]
-cover: { src: ./images/reporting-01.png, alt: 'Bronto Reporting dashboard on a laptop screen' }
+cover: { src: ./images/reporting-tile.png, alt: 'Bronto Reporting dashboard on a laptop screen' }
 images:
   - { src: ./images/reporting-01.png, alt: 'Reporting dashboard shown on a laptop' }
   - { src: ./images/reporting-02.png, alt: 'Full reporting dashboard: summary numbers, line and bar charts, and engagement charts' }
