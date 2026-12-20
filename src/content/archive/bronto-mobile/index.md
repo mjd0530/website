@@ -6,7 +6,7 @@ company: Bronto
 years: 2015–2018
 role: Lead Product Designer
 focus: [Whiteboard sessions, Sketching, Prototyping, Visual design]
-cover: { src: ./images/mobile-01.png, alt: 'Bronto Mobile dashboard on a phone held in one hand' }
+cover: { src: ./images/cover.jpg, alt: 'Three Bronto Mobile screens: key numbers, email performance and scheduled deliveries' }
 images:
   - { src: ./images/whiteboard-01.jpg, alt: 'Whiteboard covered in screen flows from an ideation session' }
   - { src: ./images/whiteboard-02.png, alt: 'Second whiteboard of screen sketches and notes' }

@@ -6,14 +6,13 @@ company: Bronto
 years: 2015–2018
 role: Lead Product Designer
 focus: [Product design, Data visualisation, Design system]
-cover: { src: ./images/reporting-01.png, alt: 'Bronto Reporting dashboard on a laptop screen' }
+cover: { src: ./images/cover.jpg, alt: 'Bronto Reporting email dashboard on a laptop screen' }
 images:
-  - { src: ./images/reporting-01.png, alt: 'Reporting dashboard shown on a laptop' }
-  - { src: ./images/reporting-02.png, alt: 'Full reporting dashboard: summary numbers, line and bar charts, and engagement charts' }
-  - { src: ./images/reporting-03.png, alt: 'Second reporting dashboard layout with charts and tables' }
+  - { src: ./images/reporting-02.png, alt: 'Email dashboard: key numbers, email performance over time, rates, deliverability and device charts' }
+  - { src: ./images/reporting-03.png, alt: 'Commerce dashboard: revenue over time, top products and categories, and customer trends' }
   - { src: ./images/reporting-04.png, alt: 'Message report with summary numbers, a bar chart with a hover tooltip, and rate rings' }
   - { src: ./images/reporting-05.png, alt: 'Segment report with summary numbers, donut charts and a trend line' }
-ratio: '4 / 3'
+ratio: 'auto'
 order: 2
 ---
 

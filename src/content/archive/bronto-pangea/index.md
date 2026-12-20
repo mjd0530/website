@@ -6,7 +6,7 @@ company: Bronto
 years: '2016'
 role: Lead Product Designer
 focus: [Design system, Visual design, Interaction design]
-cover: { src: ./images/pangea-04.png, alt: 'Redesigned Bronto message editor in the Pangea design language' }
+cover: { src: ./images/cover.jpg, alt: 'Redesigned Bronto message editor in the Pangea design language' }
 images:
   - { src: ./images/pangea-01.png, alt: 'Title slide: three overlapping circles labelled UX, FED and PM' }
   - { src: ./images/pangea-02.png, alt: 'Style Guide title card in purple, blue and green' }
@@ -14,7 +14,7 @@ images:
   - { src: ./images/pangea-04.png, alt: 'Redesigned message editor, with an email preview and a panel of drag-in elements' }
   - { src: ./images/pangea-05.png, alt: 'Redesigned segments screen, listing rules with a picker of fields on the right' }
   - { src: ./images/pangea-06.png, alt: 'Redesigned workflow builder, with connected steps on a canvas' }
-ratio: '3 / 2'
+ratio: '1280 / 850'
 order: 1
 ---
 

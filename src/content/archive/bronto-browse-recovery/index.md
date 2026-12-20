@@ -6,7 +6,7 @@ company: Bronto
 years: 2015–2018
 role: Lead Product Designer
 focus: [Workflows, Wireframes, Prototypes]
-cover: { src: ./images/browse-01.png, alt: 'Browse Recovery dashboard on a laptop screen' }
+cover: { src: ./images/cover.jpg, alt: 'Browse Recovery dashboard with summary numbers, a metrics chart and the settings panel' }
 images:
   - { src: ./images/browse-02.png, alt: 'Setup step one of four: install, with a script to copy and a field to email a developer' }
   - { src: ./images/browse-03.png, alt: 'Empty state when no visitor data has arrived yet, with a short troubleshooting prompt' }
@@ -14,7 +14,7 @@ images:
   - { src: ./images/browse-05.png, alt: 'Rules tab with three rules: recently viewed, category threshold and product threshold, each with a toggle' }
   - { src: ./images/browse-06.png, alt: 'Dashboard with a hover tooltip on one month of the metrics chart' }
   - { src: ./images/browse-07.png, alt: 'Activity tab listing each contact, message, rule and timestamp' }
-ratio: '1419 / 1008'
+ratio: '7 / 5'
 order: 3
 ---
 
