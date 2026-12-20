@@ -3,6 +3,8 @@
 export const primaryNav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
+  // Hidden in the header on small phones (five tabs don't fit one row); always in the footer.
+  { label: 'Archive', href: '/archive/', hideOnPhones: true },
   { label: 'Resume', href: '/resume/' },
   { label: 'Contact', href: '/contact/' },
 ];
@@ -26,5 +28,6 @@ export const footerLinks = [
   { label: 'Dribbble', href: profiles.dribbble },
   { label: 'X', href: profiles.x },
   { label: 'Resume', href: '/resume/' },
+  { label: 'Archive', href: '/archive/' },
   { label: 'MDOS', href: mdosUrl },
 ];

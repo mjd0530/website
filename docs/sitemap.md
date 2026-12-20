@@ -10,7 +10,8 @@ _Last updated: 2026-11-09_
 | `/work/smart-share/` | Case study | CaseStudyLayout | Smart Share (`/work/magic-move/` and `/work/tap-to-launch/` redirect here) |
 | `/work/cake-hello-pc/` | Case study | CaseStudyLayout | Cake & HelloPC (design system); `/work/hello-design-system/` redirects here |
 | `/work/vantage/` | Case study | CaseStudyLayout | Vantage. **Hidden** (`status: archive`, 2026-12-09): not built |
-| `/work/b-sides/<slug>/` | B-side | PageLayout | Light project page: back link, title, one-line summary, Company / Role / Years / Focus, a short story, then every image in a grid (opens in the viewer), and a link to the next B-side. Content in `src/content/archive/<slug>/index.md`; `status: hidden` keeps one out (Citrix and Intuit Health for now) |
+| `/archive/` | Archive | PageLayout | Its own nav tab (2026-12-20): captioned cards for earlier projects and side experiments. Kept off the home page so home stays about the case studies; home and /work/ end with one quiet link to it |
+| `/archive/<slug>/` | Archive item | PageLayout | Light project page: back link, title, one-line summary, Company / Role / Years / Focus, a short story, then every image in a grid (opens in the viewer), and a link to the next B-side. Content in `src/content/archive/<slug>/index.md`; `status: hidden` keeps one out (Citrix and Intuit Health for now) |
 | `/about/` | About | PageLayout | Rail layout like Resume: portrait + intro, How I work, How I lead, Recognition (patents + 3 latest awards from `resume.ts`), Outside work (hockey, family, Orchard UX, MDOS), Say hello (contact, resume, PDF) |
 | `/contact/` | Contact | PageLayout | Intro, email, Based in / Currently / Freelance, resume links, Elsewhere (LinkedIn, Dribbble, X). TODO(mike): roles open to, remote/hybrid |
 | `/resume/` | Resume | PageLayout | Accessible HTML resume + PDF download. Content in `src/data/resume.ts`: experience (with an optional context line per job), grouped skills beside it, recognition, education, volunteer |
@@ -18,13 +19,13 @@ _Last updated: 2026-11-09_
 | `/404` | Not found | PageLayout | Friendly message, links home and to Work |
 
 ## Navigation
-- Primary: Home · About · Resume · Contact as tabs (left-aligned; muted text, the current page full-strength with a 3px accent bar under it and `aria-current="page"`, a faint bar on hover; 2026-12-18). No logo in v1. Theme switcher at the right end of the nav row.
+- Primary: Home · About · Archive · Resume · Contact as tabs (Archive drops out of the header below 424px, where five tabs don't fit one row; it's always in the footer) (left-aligned; muted text, the current page full-strength with a 3px accent bar under it and `aria-current="page"`, a faint bar on hover; 2026-12-18). No logo in v1. Theme switcher at the right end of the nav row.
 - Mobile: the same four links stay inline on one row (no hamburger). The header is sticky with a frosted backdrop at every size.
 - Mobile header: one row down to 320px; the MDOS link leaves the header below 30em.
-- Footer: © year, Email, LinkedIn, Dribbble, X, Resume, MDOS.
+- Footer: © year, Email, LinkedIn, Dribbble, X, Resume, Archive, MDOS.
 
-## B-sides content model
-Fun and legacy projects that aren't hero case studies (2026-12-18; section named "B-sides" so it also fits new experiments like stickers). They're listed as captioned cards under the case studies on `/work/` (`#b-sides`) and each gets a light page. One folder per project: `src/content/archive/<slug>/index.md` plus `images/`. Not on the home page.
+## Archive content model
+Fun and legacy projects that aren't hero case studies (2026-12-18; first "Earlier work", then "B-sides", renamed "Archive" the same day; it also fits new experiments like stickers). Since 2026-12-20 they're listed on their own page, `/archive/` (a tab in the main nav), not on home or `/work/`, which each end with one quiet link to it. Old `/work/b-sides/<slug>/` and `/work/archive/<slug>/` URLs redirect to `/archive/<slug>/`. Each item gets a light page. One folder per project: `src/content/archive/<slug>/index.md` plus `images/`.
 
 ```yaml
 title: Pangea UI                     # required

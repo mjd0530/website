@@ -43,10 +43,18 @@ const first = projects[0];
     {projects.map((p, i) => (
       <ProjectSpotlight project={p} priority={i === 0} />
     ))}
+
+    <p class="more">
+      Earlier projects and side experiments live in the <a href="/archive/">Archive</a>.
+    </p>
   </div>
 </BaseLayout>
 
 <style>
+  .more {
+    color: var(--color-text-muted);
+  }
+
   .home {
     display: grid;
     gap: var(--section-gap);

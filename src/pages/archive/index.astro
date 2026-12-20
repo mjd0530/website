@@ -1,0 +1,82 @@
+---
+/**
+ * Archive: earlier projects and side experiments (Bronto, logos, stickers) as captioned
+ * cards, each opening a light page at /archive/<slug>/. Its own nav tab so the home page
+ * stays about the case studies. Content: src/content/archive/<slug>/index.md.
+ */
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectCard from '../../components/patterns/ProjectCard.astro';
+
+const archived = (await getCollection('archive', (p) => p.data.status === 'public')).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+---
+
+<BaseLayout
+  title="Archive"
+  description="Earlier projects and side experiments by Mike DeMar, from Bronto product design to logos and stickers."
+>
+  <div class="container archive">
+    <header class="intro">
+      <h1>Archive</h1>
+      <p>Earlier projects and things I made for fun, from Bronto to stickers.</p>
+    </header>
+    <ul class="archive-grid" role="list">
+      {archived.map((p, i) => (
+        <li>
+          <ProjectCard
+            href={`/archive/${p.id}/`}
+            title={p.data.title}
+            client={p.data.company ?? ''}
+            cover={p.data.cover}
+            summary={p.data.summary}
+            meta={[p.data.company, p.data.years].filter(Boolean).join(' · ') || undefined}
+            headingLevel="h2"
+            priority={i < 3}
+          />
+        </li>
+      ))}
+    </ul>
+  </div>
+</BaseLayout>
+
+<style>
+  .archive {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-6) 0;
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-4);
+    max-width: var(--measure);
+  }
+
+  .intro p {
+    font-size: var(--text-subtitle);
+    line-height: var(--leading-body);
+    color: var(--color-text-muted);
+  }
+
+  .archive-grid {
+    display: grid;
+    gap: var(--space-6) var(--card-gap);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 40em) {
+    .archive-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 64em) {
+    .archive-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+</style>
