@@ -14,7 +14,7 @@ images:
   - { src: ./images/browse-05.png, alt: 'Rules tab with three rules: recently viewed, category threshold and product threshold, each with a toggle' }
   - { src: ./images/browse-06.png, alt: 'Dashboard with a hover tooltip on one month of the metrics chart' }
   - { src: ./images/browse-07.png, alt: 'Activity tab listing each contact, message, rule and timestamp' }
-ratio: '1419 / 1008'
+ratio: '7 / 5'
 order: 3
 ---
 

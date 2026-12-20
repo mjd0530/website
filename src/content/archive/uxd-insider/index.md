@@ -4,7 +4,7 @@ summary: Stickers that thank Lenovo research participants and spread the word ab
 company: Lenovo
 # TODO(mike): add the year.
 focus: [Illustration, AI-assisted design, Print]
-cover: { src: ./images/pin-concept.png, alt: 'Five holographic UXD Insider pin concepts in a row on a wooden desk' }
+cover: { src: ./images/cover.jpg, alt: 'Five holographic UXD Insider pin concepts in a row on a wooden desk' }
 images:
   - { src: ./images/sticker-ufo.png, alt: 'Final UXD Insider sticker: a UFO beams a person up between the letters UXD, over pine trees and a crescent moon, on holographic foil', label: 'Final, approved and printed' }
   - { src: ./images/sticker-hexagon.png, alt: 'Exploration: UXD Insider in a holographic hexagon badge with a sparkle', label: 'Exploration' }

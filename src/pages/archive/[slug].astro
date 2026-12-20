@@ -108,6 +108,11 @@ const shareImage = cover.src
     margin-block-start: calc(var(--space-2) * -1);
   }
 
+  /* Screens read from the top: when a tile crops, keep the header and lose the bottom */
+  .archive :global(.media-grid img) {
+    object-position: top;
+  }
+
   .story {
     display: grid;
     gap: var(--space-4);
