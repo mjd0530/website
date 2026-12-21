@@ -39,12 +39,13 @@
 }
 
 /* A self-lifting card moves out from under a pointer resting on its bottom edge, which would
-   end the hover and make it bounce. An invisible strip under it keeps the hover area still. */
+   end the hover and make it bounce. While hovered, an invisible strip fills the gap it leaves,
+   so the hover area stays where it was (only while hovered, so the strip can't start a hover). */
 .card-lift.card-lift-self {
   position: relative;
 }
 
-.card-lift.card-lift-self::after {
+.card-lift.card-lift-self:hover::after {
   content: '';
   position: absolute;
   inset-inline: 0;
