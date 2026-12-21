@@ -18,8 +18,7 @@ export const profiles = {
 };
 
 // MDOS: a retro OS playground for design-to-code experiments (repo mjd0530/mdos).
-// TODO(mike): switch to https://os.mikedemar.com/ once its DNS is set up (MDOS D-013).
-export const mdosUrl = 'https://mjd0530.github.io/mdos/';
+export const mdosUrl = 'https://os.mikedemar.com/';
 
 // MDOS is in the footer at every size; the header link hides on phones to keep the nav on one row.
 export const footerLinks = [

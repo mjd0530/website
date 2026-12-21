@@ -30,6 +30,7 @@ const {
   subtitle,
   subtitleLink,
   summary,
+  description,
   lede,
   intro,
   impact,
@@ -77,7 +78,7 @@ const meta = [
 
 <BaseLayout
   title={title}
-  description={summary}
+  description={description ?? summary}
   image={shareImage}
   structuredData={[
     caseStudyLd({
@@ -156,6 +157,20 @@ const meta = [
 <style>
   .case-study {
     padding-block-start: var(--space-6);
+  }
+
+  /*
+   * Below desktop the Back link and the sticky "On this page" bar sit together above the
+   * title, so the case study starts higher on the first screen.
+   */
+  @media (max-width: 63.99em) {
+    .case-study {
+      padding-block-start: var(--space-3);
+    }
+
+    .back {
+      margin-block-end: calc(var(--space-6) * -1);
+    }
   }
 
   /* Below desktop the rail dissolves so the compact TOC can stick for the whole page */

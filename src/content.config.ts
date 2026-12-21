@@ -25,6 +25,9 @@ const projects = defineCollection({
           .object({ text: z.string(), href: z.string().url(), label: z.string().optional() })
           .optional(),
         summary: z.string(),
+        // Optional search and link-preview description (~155 characters or fewer), when the
+        // summary is too long for search results. Falls back to the summary.
+        description: z.string().max(160).optional(),
         // Optional case-study opening that replaces `summary` in the case study header, so a
         // reader arriving from the home spotlight doesn't read the same sentence twice.
         lede: z.string().optional(),
