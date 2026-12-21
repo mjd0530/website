@@ -18,10 +18,10 @@
         <span data-zoom-label>Actual size</span>
       </button>
       <button type="button" class="btn icon" aria-label="Previous image" data-prev>
-        <span aria-hidden="true">←</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>
       </button>
       <button type="button" class="btn icon" aria-label="Next image" data-next>
-        <span aria-hidden="true">→</span>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
       </button>
       <button type="button" class="btn icon" aria-label="Close" data-close autofocus>
         <svg viewBox="0 0 16 16" aria-hidden="true">
@@ -230,6 +230,50 @@
     stroke: currentColor;
     stroke-width: 1.75;
     stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Narrow screens: the caption shares the top row with Close (where people
+     look for it), and the image controls sit together on a second row,
+     right-aligned under the thumb, with the count at the left. */
+  @media (max-width: 40em) {
+    .bar {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto auto auto;
+      grid-template-areas:
+        'caption caption caption close'
+        'count zoom prev next';
+      align-items: center;
+      gap: var(--space-2);
+    }
+
+    .actions {
+      display: contents;
+    }
+
+    .caption {
+      grid-area: caption;
+    }
+
+    .count {
+      grid-area: count;
+    }
+
+    [data-zoom] {
+      grid-area: zoom;
+    }
+
+    [data-prev] {
+      grid-area: prev;
+    }
+
+    [data-next] {
+      grid-area: next;
+    }
+
+    [data-close] {
+      grid-area: close;
+    }
   }
 
   .lightbox :focus-visible {

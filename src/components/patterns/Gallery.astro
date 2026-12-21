@@ -60,10 +60,10 @@ const many = items.length > 1;
           1 of {items.length}
         </span>
         <button type="button" aria-label="Previous image" data-prev>
-          <span aria-hidden="true">←</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"></path></svg>
         </button>
         <button type="button" aria-label="Next image" data-next>
-          <span aria-hidden="true">→</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"></path></svg>
         </button>
       </div>
     )}
@@ -190,8 +190,21 @@ const many = items.length > 1;
     cursor: pointer;
   }
 
+  button svg {
+    width: 1.125rem;
+    height: 1.125rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.75;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* Disabled reads as the same control, just quieter: no fill, so it never
+     looks like an empty white disc next to its active twin. */
   button:disabled {
     color: var(--color-text-muted);
+    background: transparent;
     border-color: var(--color-border-subtle);
     cursor: default;
   }
