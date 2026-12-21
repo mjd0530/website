@@ -60,7 +60,7 @@ Principles: content order never changes between sizes (only layout does); no con
 Outcome-first calm, plus a systems designer's annotation layer.
 - **Typography leads.** A large serif display for hero and titles; a quiet sans for reading; a small mono for metadata (Role, Years, Scope, patent numbers). The mono layer is the "redline" annotation.
 - **One accent, low chroma elsewhere.** Warm off-white and near-black neutrals with one accent from the brand-blue lineage (#1074bc). No gradients, glass or decorative effects.
-- **No monogram for now** (decided 2026-11-10). The header is text-only, as in the reference designs. The legacy logo is kept privately in the `website-archive` repo in case it returns; the favicon is Mike's legacy logo, white on a `--violet-600` tile (decided 2026-12-21, replacing a portrait favicon; `public/favicon.svg`, `favicon.ico` 16+32px, `icon.png` 96px, full-bleed `apple-touch-icon.png` 180px).
+- **Legacy logo in the header** (decided 2026-12-21, reversing "no monogram for now" from 2026-11-10). From 48em (768px) up the header starts with Mike's legacy MD logo in the text colour, linking home; narrower screens keep the text-only nav. The legacy logo is kept privately in the `website-archive` repo in case it returns; the favicon is Mike's legacy logo, white on a `--violet-600` tile (decided 2026-12-21, replacing a portrait favicon; `public/favicon.svg`, `favicon.ico` 16+32px, `icon.png` 96px, full-bleed `apple-touch-icon.png` 180px).
 - **Work as stories, not tiles.** Every project card shows a one-line outcome plus Role / Years / Scope. Imagery sits on neutral tiles so mixed screenshots read as one art direction.
 
 ## Typography (decided 2026-11-09)

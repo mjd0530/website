@@ -13,6 +13,11 @@ const { current } = Astro.props;
 
 <header class="site-header" data-site-header>
   <div class="container bar">
+    <a class="logo" href="/" aria-label="Mike DeMar, home">
+      <svg viewBox="0 0 125 145" aria-hidden="true" focusable="false">
+        <path d="M124.9,33.7l-73-33.6v7.6l-51,25.5L17,29.6L22.5,80l5.9-53l23.8-5.6l0,101.7l-16.9-4l0-69.4l-7.7,67.6l-9.7-2.2l-6.6-62.3l0,60.7l-10.7-2.4l72.6,33.3v-7.7l51.8-26L124.9,33.7z M62.7,125.9V19L73,16.5l0,111.9L62.7,125.9z M89.7,115.9l0.2-66l7.9,67.4L89.7,115.9z M96.8,31.3l11.3-1.6l-5.5,50.8L96.8,31.3z M113.9,113.5l-6.3-0.9l6.3-60V113.5z" />
+      </svg>
+    </a>
     <NavMenu items={primaryNav} current={current} />
     <div class="actions">
       <ThemeToggle />
@@ -89,6 +94,42 @@ const { current } = Astro.props;
     .bar {
       gap: var(--space-2);
     }
+  }
+
+  /* Legacy MD logo as the home mark (48em and up). Inherits the text colour, so it works in
+     every theme and in forced colours. */
+  .logo {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    min-width: var(--tap-target);
+    min-height: var(--tap-target);
+    margin-inline-start: calc(var(--space-2) * -1);
+    color: var(--color-text);
+    border-radius: var(--radius-card);
+  }
+
+  .logo svg {
+    width: auto;
+    height: 1.75rem;
+    fill: currentColor;
+  }
+
+  /* From 48em: at 40em the row has no slack, so a classic scrollbar would wrap
+     the nav. Narrower screens keep the one-row nav; Home already goes home. */
+  @media (min-width: 48em) {
+    .logo {
+      display: inline-flex;
+    }
+
+    .logo + :global(*) {
+      margin-inline-end: auto;
+    }
+  }
+
+  .logo:hover {
+    color: var(--color-accent);
   }
 
   .actions {

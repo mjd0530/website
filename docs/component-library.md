@@ -68,7 +68,7 @@ Example: <ComponentName … />
 ## Sections — `src/components/sections/`
 | Component | Purpose |
 | --- | --- |
-| SiteHeader | **Built.** Props: `current: string`. NavMenu (items from `src/data/site.ts`) left, ThemeToggle right. Sticky with a frosted backdrop (80% surface + 16px blur); hairline appears once scrolled. Solid in high contrast, under `prefers-reduced-transparency`, or without backdrop-filter. Height token `--header-height` offsets other sticky elements and anchor scrolling. |
+| SiteHeader | **Built.** Props: `current: string`. From 48em up, Mike's legacy logo (inline SVG, `currentColor`, links home, named "Mike DeMar, home") sits before NavMenu; narrower screens keep the one-row nav without it (at 40em the row has no slack for a scrollbar). NavMenu (items from `src/data/site.ts`) left, ThemeToggle right. Sticky with a frosted backdrop (80% surface + 16px blur); hairline appears once scrolled. Solid in high contrast, under `prefers-reduced-transparency`, or without backdrop-filter. Height token `--header-height` offsets other sticky elements and anchor scrolling. |
 | SiteFooter | **Built.** No props. Hairline rule within the content column, © year, Email · LinkedIn · Dribbble · X · Resume · Archive · MDOS (from `src/data/site.ts`). |
 | Hero | Home positioning statement |
 | FeaturedWork | Removed from home 2026-11-17; spotlights follow the intro directly |
