@@ -74,7 +74,7 @@ Example: <ComponentName … />
 | FeaturedWork | Removed from home 2026-11-17; spotlights follow the intro directly |
 | ProjectSpotlight | **Built.** Props: `project` (collection entry), `priority?` (load the wide image eagerly; set on the first spotlight on Home and /work/). Rail: h2 title, small subtitle, summary, "View case study →". Column: wide image (950:378) over two 16:9 images; the pair is a swipe row on phones. One per project, in `order`. |
 | CaseStudyHeader | Title, summary, MetaList, Stats, cover |
-| CaseStudySection | **Built.** Props: `id`. TOC target (`id="section-{id}"`) wrapping h2 blocks in MDX; handles flow spacing. Styles MDX `>` quotes as pull statements (display face, accent rule); back-to-back quotes sit 16px apart, each with its own rule. |
+| CaseStudySection | **Built.** Props: `id`. TOC target (`id="section-{id}"`) wrapping h2 blocks in MDX; handles flow spacing. Section h2s use `--text-h2` (24 → 28px), well under the 44px title, with 48px above each section (2026-12-21). Styles MDX `>` quotes as pull statements (display face at `--text-h3`, accent rule), so they stay below the section heads; back-to-back quotes sit 16px apart, each with its own rule. |
 | NextProject | Link to the next case study |
 | ContactCTA | Closing call to action |
 
