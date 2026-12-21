@@ -28,9 +28,8 @@ const headingId = `spotlight-${project.id}`;
     <h2 id={headingId}>{title}</h2>
     <p class="subtitle">{subtitle}</p>
     <p class="summary">{summary}</p>
-    <Button variant="secondary" class="more" href={href}>
+    <Button variant="secondary" class="more" href={href} arrow>
       View case study<span class="visually-hidden">: {title}</span>
-      <span aria-hidden="true">→</span>
     </Button>
   </div>
   <div class="images">
