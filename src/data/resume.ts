@@ -30,10 +30,10 @@ export const experience: Job[] = [
     roles: [{ title: 'Lead UX Designer', dates: 'Apr 2022 – Present' }],
     // TODO(mike): draft from the points below; add how you came in and how the role grew.
     context:
-      'I design software and AI experiences across Lenovo’s PC portfolio. I lead a team of five designers and stay hands-on, from the Lenovo Design System to signature software features.',
+      'I design software and AI experiences across Lenovo’s PC portfolio, from the HelloPC design system to signature software features.',
     points: [
-      'Lead a team of 5 designers, setting direction and raising the bar through design process, critique, workshops, hiring, mentoring, and culture.',
-      'Drive the Lenovo Design System (formerly Cake) as its lead designer, and evangelize it across product teams. Recognized with a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award for the One Lenovo Cake design language.',
+      'Lead a team of 5 designers on Lenovo’s software UX team while staying hands-on, setting direction and raising the bar through design process, critique, workshops, hiring, mentoring, and culture.',
+      'Lead design for HelloPC (formerly Cake), Lenovo’s design system for Windows and web apps, and evangelize it across product teams. Recognized with a Circle of Excellence “Dream Team” Award and a VP Team Excellence Award for Cake.',
       'Took Smart Share, a signature feature of Lenovo Aura Edition PCs, from vision to launch at the IFA 2024 tech show in Berlin on 11 PCs, earning a Lenovo Corporate Team Excellence Award.',
       'Align product, engineering, and outside partners across the US, China, Japan, and Norway, presenting regularly to executive leadership. My UX specifications become the shared reference teams build from.',
       'Design hardware, software, and AI experiences across Lenovo’s PC portfolio, including Lenovo Vantage, Lenovo Device Orchestration, and Lenovo IT Assist (LITA).',
@@ -161,7 +161,6 @@ export const skillGroups: SkillGroup[] = [
     label: 'Design',
     items: [
       'Experience strategy',
-      'AI design',
       'AI experience design',
       'Interaction design',
       'Prototyping',
@@ -180,7 +179,6 @@ export const skillGroups: SkillGroup[] = [
       'Coaching and mentoring',
       'Team building',
       'Cross-functional leadership',
-      'Cross-functional collaboration',
       'Stakeholder management',
       'Design operations',
       'Workshop facilitation',
