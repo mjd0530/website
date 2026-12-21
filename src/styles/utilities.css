@@ -50,7 +50,9 @@
   position: absolute;
   inset-inline: 0;
   inset-block-start: 100%;
-  block-size: 4px;
+  /* The 4px lift plus room for the card's border (1px, 2px in contrast), which sits outside
+     the padding box this is placed from */
+  block-size: 8px;
 }
 
 /* Reduced motion: keep the shadow, drop the movement */
