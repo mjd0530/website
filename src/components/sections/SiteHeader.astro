@@ -96,7 +96,7 @@ const { current } = Astro.props;
     }
   }
 
-  /* Legacy MD logo as the home mark (tablet and up). Inherits the text colour, so it works in
+  /* Legacy MD logo as the home mark (48em and up). Inherits the text colour, so it works in
      every theme and in forced colours. */
   .logo {
     display: none;
@@ -116,8 +116,9 @@ const { current } = Astro.props;
     fill: currentColor;
   }
 
-  /* Phones keep the one-row nav; the Home tab already goes home there */
-  @media (min-width: 40em) {
+  /* From 48em: at 40em the row has no slack, so a classic scrollbar would wrap
+     the nav. Narrower screens keep the one-row nav; Home already goes home. */
+  @media (min-width: 48em) {
     .logo {
       display: inline-flex;
     }
