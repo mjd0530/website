@@ -3,6 +3,8 @@
  * A pill-shaped action. Renders an <a> when given `href`, otherwise a <button>.
  * - primary: accent fill, for the one main action in a view
  * - secondary: outline, for supporting actions (e.g. Download PDF)
+ * - arrow: adds a trailing → drawn as SVG. Geist's Latin subset has no arrow
+ *   glyph, so a text → falls back to a system font and sits off-centre.
  * Extra attributes (download, target, aria-*) pass through.
  */
 import type { HTMLAttributes } from 'astro/types';
@@ -11,19 +13,30 @@ type Props = {
   variant?: 'primary' | 'secondary';
   href?: string;
   class?: string;
+  arrow?: boolean;
 } & Omit<HTMLAttributes<'a'> & HTMLAttributes<'button'>, 'class'>;
 
-const { variant = 'primary', href, class: className, ...rest } = Astro.props;
+const { variant = 'primary', href, class: className, arrow = false, ...rest } = Astro.props;
 const classes = ['button', variant, className];
 ---
 
 {href ? (
   <a href={href} class:list={classes} {...rest}>
     <slot />
+    {arrow && (
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    )}
   </a>
 ) : (
   <button type="button" class:list={classes} {...rest}>
     <slot />
+    {arrow && (
+      <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
+    )}
   </button>
 )}
 
@@ -93,5 +106,12 @@ const classes = ['button', variant, className];
     stroke-width: 1.75;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  /* Sized and weighted to sit with 500-weight label text */
+  .button .arrow {
+    width: 1rem;
+    height: 1rem;
+    stroke-width: 2.25;
   }
 </style>
