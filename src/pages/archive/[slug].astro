@@ -64,7 +64,7 @@ const shareImage = cover.src
     )}
     {next && (
       <nav class="next" aria-label="Next project">
-        <a href={`/archive/${next.id}/`}>
+        <a class="card-lift card-lift-self" href={`/archive/${next.id}/`}>
           <span class="meta">Next in archive</span>
           <span class="next-title">
             {next.data.title}

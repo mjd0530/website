@@ -21,3 +21,32 @@
   line-height: var(--leading-heading);
   color: var(--color-text-muted);
 }
+
+/* Card hover, the same on every page: the card lifts toward the cursor with a soft shadow,
+   no border change. Put .card-lift on the link. Its image tile (.media) lifts; a card with
+   no image (.card-lift.card-lift-self, like the next-project card) lifts itself. */
+.card-lift .media,
+.card-lift.card-lift-self {
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    box-shadow var(--duration-base) var(--ease-out);
+}
+
+.card-lift:hover .media,
+.card-lift.card-lift-self:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Reduced motion: keep the shadow, drop the movement */
+@media (prefers-reduced-motion: reduce) {
+  .card-lift .media,
+  .card-lift.card-lift-self {
+    transition: box-shadow var(--duration-fast) linear;
+  }
+
+  .card-lift:hover .media,
+  .card-lift.card-lift-self:hover {
+    transform: none;
+  }
+}

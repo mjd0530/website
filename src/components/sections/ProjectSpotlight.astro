@@ -36,7 +36,7 @@ const headingId = `spotlight-${project.id}`;
   <div class="images">
     {/* Images are a second, larger target for the same case study link: hidden
         from assistive tech and the tab order, since "View case study" already names it */}
-    <a class="shot" href={href} tabindex="-1" aria-hidden="true">
+    <a class="shot card-lift" href={href} tabindex="-1" aria-hidden="true">
       <Media
         {...wide}
         decorative
@@ -47,7 +47,7 @@ const headingId = `spotlight-${project.id}`;
     </a>
     {!solo && (
       <div class="pair" role="region" aria-label={`${title} images`} tabindex="0">
-        <a class="shot" href={href} tabindex="-1" aria-hidden="true">
+        <a class="shot card-lift" href={href} tabindex="-1" aria-hidden="true">
           <Media
             {...a}
             decorative
@@ -55,7 +55,7 @@ const headingId = `spotlight-${project.id}`;
             sizes="(min-width: 64em) 32vw, (min-width: 40em) 50vw, 85vw"
           />
         </a>
-        <a class="shot" href={href} tabindex="-1" aria-hidden="true">
+        <a class="shot card-lift" href={href} tabindex="-1" aria-hidden="true">
           <Media
             {...b}
             decorative
@@ -124,31 +124,9 @@ const headingId = `spotlight-${project.id}`;
       overflow: visible;
     }
   }
-  /* Hover: the image lifts toward the cursor with a soft shadow (no border change) */
+  /* Hover: shared .card-lift utility (src/styles/utilities.css) */
   .shot {
     display: block;
     border-radius: var(--radius-card);
-  }
-
-  .shot :global(.media) {
-    transition:
-      transform var(--duration-base) var(--ease-out),
-      box-shadow var(--duration-base) var(--ease-out);
-  }
-
-  .shot:hover :global(.media) {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-lift);
-  }
-
-  /* Reduced motion: keep the shadow, drop the movement */
-  @media (prefers-reduced-motion: reduce) {
-    .shot :global(.media) {
-      transition: box-shadow var(--duration-fast) linear;
-    }
-
-    .shot:hover :global(.media) {
-      transform: none;
-    }
   }
 </style>
