@@ -38,6 +38,20 @@
   box-shadow: var(--shadow-lift);
 }
 
+/* A self-lifting card moves out from under a pointer resting on its bottom edge, which would
+   end the hover and make it bounce. An invisible strip under it keeps the hover area still. */
+.card-lift.card-lift-self {
+  position: relative;
+}
+
+.card-lift.card-lift-self::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: 100%;
+  block-size: 4px;
+}
+
 /* Reduced motion: keep the shadow, drop the movement */
 @media (prefers-reduced-motion: reduce) {
   .card-lift .media,
