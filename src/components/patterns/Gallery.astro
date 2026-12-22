@@ -3,6 +3,7 @@
  * Horizontal gallery with a visible peek of the next item, prev/next buttons
  * and an "n of N" count. The scroller is a focusable, labelled region so it can
  * be scrolled with arrow keys; on touch it swipes natively. No autoplay.
+ * At either end the button is aria-disabled, not disabled, so it keeps focus.
  */
 import Media from '../primitives/Media.astro';
 import type { ImageMetadata } from 'astro';
@@ -71,6 +72,8 @@ const many = items.length > 1;
 )}
 
 <script>
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
   for (const g of document.querySelectorAll<HTMLElement>('[data-gallery]')) {
     const scroller = g.querySelector<HTMLElement>('[data-scroller]')!;
     const controls = g.querySelector<HTMLElement>('[data-controls]');
@@ -83,17 +86,26 @@ const many = items.length > 1;
 
     const update = () => {
       count.textContent = `${index + 1} of ${items.length}`;
-      prev.disabled = index === 0;
-      next.disabled = index === items.length - 1;
+      prev.setAttribute('aria-disabled', String(index === 0));
+      next.setAttribute('aria-disabled', String(index === items.length - 1));
     };
 
     const go = (i: number) => {
       const target = items[Math.max(0, Math.min(items.length - 1, i))];
-      scroller.scrollTo({ left: target.offsetLeft - items[0].offsetLeft, behavior: 'smooth' });
+      scroller.scrollTo({
+        left: target.offsetLeft - items[0].offsetLeft,
+        behavior: reducedMotion.matches ? 'instant' : 'smooth',
+      });
     };
 
-    prev.addEventListener('click', () => go(index - 1));
-    next.addEventListener('click', () => go(index + 1));
+    for (const [button, step] of [
+      [prev, -1],
+      [next, 1],
+    ] as const) {
+      button.addEventListener('click', () => {
+        if (button.getAttribute('aria-disabled') !== 'true') go(index + step);
+      });
+    }
 
     // Track the item nearest the start of the scroller.
     scroller.addEventListener(
@@ -190,13 +202,13 @@ const many = items.length > 1;
     cursor: pointer;
   }
 
-  button:disabled {
+  button[aria-disabled='true'] {
     color: var(--color-text-muted);
     border-color: var(--color-border-subtle);
     cursor: default;
   }
 
-  :global([data-theme='contrast']) button:disabled {
+  :global([data-theme='contrast']) button[aria-disabled='true'] {
     border-style: dashed;
     border-color: var(--color-border);
   }

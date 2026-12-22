@@ -43,6 +43,48 @@ test('gallery next button advances the count', async ({ page }) => {
   await expect(gallery.getByRole('button', { name: 'Previous image' })).toBeEnabled();
 });
 
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`gallery buttons keep focus at both ends (motion: ${reducedMotion})`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion });
+    await page.goto('/work/smart-share/');
+    const gallery = page.locator('[data-gallery]:has([data-count])').first();
+    const count = gallery.locator('[data-count]');
+    const total = Number((await count.textContent())!.split(' of ')[1]);
+    const prev = gallery.getByRole('button', { name: 'Previous image' });
+    const next = gallery.getByRole('button', { name: 'Next image' });
+    await expect(prev).toHaveAttribute('aria-disabled', 'true');
+
+    for (const [button, from, to] of [
+      [next, 1, total],
+      [prev, total, 1],
+    ] as const) {
+      await button.focus();
+      const step = Math.sign(to - from);
+      for (let n = from + step; n !== to + step; n += step) {
+        await page.keyboard.press('Enter');
+        await expect(count).toHaveText(`${n} of ${total}`);
+      }
+      await expect(button).toHaveAttribute('aria-disabled', 'true');
+      await expect(button).toBeFocused();
+      // One more press does nothing and focus stays put
+      await page.keyboard.press('Enter');
+      await expect(count).toHaveText(`${to} of ${total}`);
+      await expect(button).toBeFocused();
+    }
+  });
+}
+
+test('gallery jumps without smooth scrolling under reduced motion', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/work/smart-share/');
+  const gallery = page.locator('[data-gallery]:has([data-count])').first();
+  const left = await gallery.evaluate((g) => {
+    g.querySelector<HTMLButtonElement>('[data-next]')!.click();
+    return g.querySelector('[data-scroller]')!.scrollLeft;
+  });
+  expect(left).toBeGreaterThan(0);
+});
+
 test('compact table of contents sticks and jumps on small screens', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 700 });
   await page.goto('/work/smart-share/');
