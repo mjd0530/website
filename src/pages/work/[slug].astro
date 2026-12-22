@@ -39,6 +39,7 @@ const {
   role,
   team,
   scope,
+  awards,
   hero,
   video,
   sections,
@@ -70,6 +71,7 @@ const meta = [
   { label: 'Role', value: role },
   { label: 'Years', value: years },
   ...(team ? [{ label: 'Team', value: team }] : []),
+  ...(awards ? [{ label: 'Awards', value: awards.split(' · '), icon: 'trophy' as const }] : []),
   { label: 'Focus', value: scope },
 ];
 ---
