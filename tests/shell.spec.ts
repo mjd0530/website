@@ -75,7 +75,7 @@ for (const width of [320, 375]) {
   });
 }
 
-test('MDOS has a visible label in the header on wide screens and a footer link everywhere', async ({
+test('MDOS has a named icon link in the header on wide screens and a footer link everywhere', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 800 });

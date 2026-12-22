@@ -4,8 +4,9 @@ export const primaryNav = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about/' },
   // Hidden in the header on small phones (five tabs don't fit one row); always in the footer.
+  // On Archive pages Resume (also in the footer) gives up its slot so Archive shows as current.
   { label: 'Archive', href: '/archive/', hideOnPhones: true },
-  { label: 'Resume', href: '/resume/' },
+  { label: 'Resume', href: '/resume/', phoneFallback: true },
   { label: 'Contact', href: '/contact/' },
 ];
 

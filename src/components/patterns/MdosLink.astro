@@ -2,8 +2,8 @@
 /**
  * Link to MDOS, Mike's retro OS playground for design-to-code experiments. The icon is the
  * MDOS "computer" icon (Black & White look), copied from mdos/src/assets/icons/icons.ts
- * and drawn as pixel runs so it stays crisp at 32px. The visible "MDOS" label says what it is,
- * so it doesn't read as a setting. Hidden from the header on phones (below 30em), where the nav
+ * and drawn as pixel runs so it stays crisp at 32px. Icon only (Mike, 2026-12-22: the text label
+ * felt heavy next to the theme switch); the accessible name and hover tooltip say what it is. Hidden from the header on phones (below 30em), where the nav
  * needs the room; the footer links to MDOS at every size.
  */
 import { mdosUrl } from '../../data/site';
@@ -79,9 +79,8 @@ rows.forEach((row, y) => {
       <rect x={r.x} y={r.y} width={r.w} height="1" fill={r.fill} />
     ))}
   </svg>
-  <span class="label">MDOS</span>
   <span class="visually-hidden">
-    : my retro OS playground for design-to-code experiments and general shenanigans
+    MDOS: my retro OS playground for design-to-code experiments and general shenanigans
   </span>
 </a>
 
@@ -89,10 +88,9 @@ rows.forEach((row, y) => {
   .mdos-link {
     display: none;
     align-items: center;
-    gap: var(--space-2);
+    justify-content: center;
     min-width: var(--tap-target);
     min-height: var(--tap-target);
-    padding-inline: var(--space-2);
     margin-inline-end: calc(var(--space-2) * -1);
     font-size: var(--text-ui);
     line-height: var(--leading-ui);
@@ -111,10 +109,6 @@ rows.forEach((row, y) => {
 
   .mdos-link:hover {
     border-color: var(--color-border);
-  }
-
-  .label {
-    font-weight: 500;
   }
 
   svg {
