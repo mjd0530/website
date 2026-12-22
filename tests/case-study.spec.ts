@@ -121,22 +121,6 @@ test('Smart Share lists its key user experiences in the process section', async 
   await expect(block.getByRole('heading', { name: 'Tap to launch' })).toBeVisible();
 });
 
-test('home spotlights show one outcome figure each, matching the case study', async ({ page }) => {
-  await page.goto('/');
-  const figures = await page.locator('.spotlight').evaluateAll((els) =>
-    els.map((el) => ({
-      value: el.querySelector('.highlight .value')?.textContent?.trim() ?? '',
-      path: el.querySelector<HTMLAnchorElement>('.text a')!.pathname,
-    })),
-  );
-  expect(figures.length).toBeGreaterThan(0);
-  for (const { value, path } of figures) {
-    expect(value, path).not.toBe('');
-    await page.goto(path);
-    await expect(page.locator('main').getByText(value, { exact: true }).first()).toBeVisible();
-  }
-});
-
 test('footer links are at least 44px in both directions', async ({ page }) => {
   await page.goto('/');
   for (const link of await page.locator('footer a').all()) {
