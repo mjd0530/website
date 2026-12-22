@@ -3,8 +3,10 @@
  * Full-screen image viewer shared by every page (rendered once in BaseLayout).
  * Opens from any `[data-lightbox]` card (see Media). Native <dialog> gives a
  * focus trap, Escape to close and an inert page behind it.
- * - Fit / actual size toggle (click the image or press Z); pan by scrolling.
- * - Previous / next through every zoomable image on the page (arrow keys too).
+ * - Fit / actual size toggle (click the image or press Z). At actual size the
+ *   arrow keys pan the image in all four directions, and the stage is a Tab stop.
+ * - Previous / next through every zoomable image on the page (left / right arrow
+ *   keys too, in the fitted view).
  * - Focus returns to the card that opened it.
  */
 ---
@@ -56,7 +58,16 @@
       dialog.toggleAttribute('data-zoomed', on);
       zoom.setAttribute('aria-pressed', String(on));
       zoomLabel.textContent = on ? 'Fit to screen' : 'Actual size';
-      if (!on) stage.scrollTo({ top: 0, left: 0 });
+      if (on) {
+        // A scrollable area must be reachable by keyboard, and say what it is
+        stage.tabIndex = 0;
+        stage.setAttribute('role', 'region');
+        stage.setAttribute('aria-label', 'Image at actual size, arrow keys to pan');
+      } else {
+        stage.scrollTo({ top: 0, left: 0 });
+        if (document.activeElement === stage) zoom.focus();
+        for (const a of ['tabindex', 'role', 'aria-label']) stage.removeAttribute(a);
+      }
     };
 
     const show = (i: number) => {
@@ -112,8 +123,19 @@
       if (e.target === stage && !dialog.hasAttribute('data-zoomed')) dialog.close();
     });
 
+    const PAN_STEP = 80;
+    const pan: Record<string, [number, number]> = {
+      ArrowLeft: [-PAN_STEP, 0],
+      ArrowRight: [PAN_STEP, 0],
+      ArrowUp: [0, -PAN_STEP],
+      ArrowDown: [0, PAN_STEP],
+    };
+
     dialog.addEventListener('keydown', (e) => {
-      if (e.key === 'ArrowRight') show(index + 1);
+      if (dialog.hasAttribute('data-zoomed') && pan[e.key]) {
+        const [left, top] = pan[e.key];
+        stage.scrollBy({ left, top, behavior: 'instant' });
+      } else if (e.key === 'ArrowRight') show(index + 1);
       else if (e.key === 'ArrowLeft') show(index - 1);
       else if (e.key === 'z' || e.key === 'Z') setZoom(!dialog.hasAttribute('data-zoomed'));
       else return;
@@ -235,6 +257,11 @@
   .lightbox :focus-visible {
     outline: 3px solid var(--color-on-scrim-focus);
     outline-offset: 2px;
+  }
+
+  /* The stage fills the screen edge to edge, so its ring sits inside */
+  .stage:focus-visible {
+    outline-offset: -3px;
   }
 
   .stage {

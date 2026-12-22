@@ -45,6 +45,56 @@ test('actual size toggle switches the image to natural size', async ({ page }) =
   );
 });
 
+test('arrow keys pan at actual size and change image only when fitted', async ({ page }) => {
+  await page.setViewportSize({ width: 500, height: 400 });
+  await page.goto(page_);
+  await page.locator('[data-lightbox]').first().click();
+  const dialog = page.getByRole('dialog');
+  const count = dialog.locator('[data-count]');
+  const start = (await count.textContent())!;
+  const stage = dialog.locator('[data-stage]');
+  const scroll = () => stage.evaluate((el) => [el.scrollLeft, el.scrollTop]);
+
+  // Wait for the image, so there is something to pan
+  await expect
+    .poll(() => dialog.locator('[data-image]').evaluate((i: HTMLImageElement) => i.naturalWidth))
+    .toBeGreaterThan(500);
+  await page.keyboard.press('z');
+  await expect(stage).toHaveAttribute('tabindex', '0');
+
+  await page.keyboard.press('ArrowRight');
+  await page.keyboard.press('ArrowDown');
+  const [left, top] = await scroll();
+  expect(left).toBeGreaterThan(0);
+  expect(top).toBeGreaterThan(0);
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowUp');
+  expect(await scroll()).toEqual([0, 0]);
+  await expect(count).toHaveText(start);
+
+  // Works with the image area itself focused; leaving actual size keeps focus in the viewer
+  await stage.focus();
+  await page.keyboard.press('ArrowRight');
+  expect((await scroll())[0]).toBeGreaterThan(0);
+  await page.keyboard.press('z');
+  await expect(stage).not.toHaveAttribute('tabindex');
+  await expect(dialog.getByRole('button', { name: 'Actual size' })).toBeFocused();
+
+  await page.keyboard.press('ArrowRight');
+  await expect(count).not.toHaveText(start);
+});
+
+test('viewer has no axe violations at actual size', async ({ page }) => {
+  await page.goto(page_);
+  await page.locator('[data-lightbox]').first().click();
+  await page.keyboard.press('z');
+  await expect(page.getByRole('button', { name: 'Fit to screen' })).toBeVisible();
+  const results = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+
 test('hover shows the short label tooltip; Escape hides it', async ({ page, isMobile }) => {
   test.skip(isMobile, 'hover only');
   await page.goto(page_);
