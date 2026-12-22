@@ -54,11 +54,12 @@ summary: Outcome-first sentence(s). # required, home spotlight + case-study intr
 description: …                      # optional, ≤160 chars: search and link-preview text when the summary is longer
 lede: …                             # optional, replaces summary in the case-study header (avoids repeating the home spotlight)
 intro: ["…"]                        # optional, extra overview paragraph(s), case-study header only
+highlight: { value: "40%", label: "…" } # optional; one figure on the home and /work/ spotlight, from the case study page
 client: Lenovo UXD · Project Fuji   # required (screen-reader text on the card)
 years: "2023–2026"                  # required; shown as "Years" in the case study header
 role: Lead UX Designer              # required
 scope: [Strategy, Research]         # required; shown as "Focus", joined with ·
-awards: "…"                         # optional
+awards: "…"                         # optional; not in the header: the page body shows it, in Outcome
 team: "…"                           # optional; shown as "Team" in the case study header
 impact:                             # optional, 0–4; rendered as the Impact section after the overview
   - { value: "40%", label: "Faster UI build time" }

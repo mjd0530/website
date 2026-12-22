@@ -3,19 +3,11 @@ title: Cake & HelloPC
 subtitle: Lenovo's AI-ready design system for Windows and web apps
 summary: I lead design for HelloPC, which grew from Cake, the grassroots Figma library my small team started in 2022, and now supports 25+ Lenovo products.
 lede: I lead design for HelloPC, which grew from Cake, a grassroots Figma library my small team started in 2022. Cake reached 34 products and 81 teams, and HelloPC now supports 25+ products and AI-built prototypes.
+highlight: { value: '81', label: 'teams used the Cake library HelloPC grew from' }
 client: Lenovo UXD
 years: 2022–Present
 role: Lead UX Designer, Design Systems Lead
-scope:
-  [
-    Design systems,
-    Design tokens,
-    Visual design language,
-    Accessibility,
-    Design to code,
-    AI-assisted workflows,
-    Governance,
-  ]
+scope: [Design systems, Visual design language, Accessibility, AI-assisted workflows]
 awards: 'Circle of Excellence “Dream Team” Award (2024) · VP Team Excellence Award (2024) · Team Excellence Award, Cake Design System (2023) · Lenovo Cloud & Software Team Excellence Award, Vantage UI 4.0 (2023)'
 team: 'Design systems team: me, a design contributor and a summer intern · Partners: design system teams for PC, mobile, tablet and Qira AI'
 # TODO(mike): add the remaining images (body slots) (see docs/sitemap.md, Adding images)
@@ -50,6 +42,7 @@ order: 1
 
 import CaseStudySection from '../../../components/sections/CaseStudySection.astro';
 import Gallery from '../../../components/patterns/Gallery.astro';
+import MetaList from '../../../components/patterns/MetaList.astro';
 import StatGrid from '../../../components/patterns/StatGrid.astro';
 import fragmentedApps from './images/fragmented-apps-desktop.jpg';
 import buttonAudit from './images/button-audit.jpg';
@@ -279,6 +272,8 @@ Teams across Lenovo now build from one shared core instead of their own product-
 - One source of truth across Figma, Storybook, docs and React.
 - An AI-readable system that design and development tools can pull from directly.
 - A clear way for teams to propose and contribute components.
+
+<MetaList items={[{ label: 'Awards', value: frontmatter.awards.split(' · '), icon: 'trophy' }]} />
 
 {/* TODO(mike): a quote from an engineer or product lead, if you have one you can share */}
 

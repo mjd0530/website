@@ -1,6 +1,6 @@
 ---
 /**
- * Home spotlight for one project: rail text (title, subtitle, summary, link)
+ * Home spotlight for one project: rail text (title, subtitle, summary, outcome figure, link)
  * beside one wide image over two smaller ones, or a single hero image on its own
  * (taller, so more of it shows). Stacks below 1024px; on mobile the two smaller
  * images become a swipe row.
@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { project, priority = false } = Astro.props;
-const { title, subtitle, summary, spotlight } = project.data;
+const { title, subtitle, summary, highlight, spotlight } = project.data;
 const href = `/work/${project.id}/`;
 const [wide, a, b] = spotlight;
 const solo = !a || !b;
@@ -28,6 +28,11 @@ const headingId = `spotlight-${project.id}`;
     <h2 id={headingId}>{title}</h2>
     <p class="subtitle">{subtitle}</p>
     <p class="summary">{summary}</p>
+    {highlight && (
+      <p class="highlight">
+        <span class="value">{highlight.value}</span> {highlight.label}
+      </p>
+    )}
     <Button variant="secondary" class="more" href={href} arrow>
       View case study<span class="visually-hidden">: {title}</span>
     </Button>
@@ -68,6 +73,13 @@ const headingId = `spotlight-${project.id}`;
 </section>
 
 <style>
+  /* Wider than the shared rail, so titles stay on one line and the summary reads comfortably */
+  @media (min-width: 64em) {
+    .spotlight {
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+  }
+
   .text {
     display: grid;
     gap: var(--space-4);
@@ -88,7 +100,25 @@ const headingId = `spotlight-${project.id}`;
     line-height: var(--leading-body);
   }
 
-  /* Tighter padding so the label fits the 184px rail on one line */
+  /* The outcome figure: same accent value as StatGrid, at rail size */
+  .highlight {
+    font-size: var(--text-ui);
+    line-height: var(--leading-ui);
+    color: var(--color-text-muted);
+    text-wrap: balance;
+  }
+
+  .highlight .value {
+    display: block;
+    margin-block-end: var(--space-1);
+    font-family: var(--font-display);
+    font-size: var(--text-h1);
+    font-weight: var(--weight-display);
+    letter-spacing: var(--tracking-display);
+    line-height: var(--leading-tight);
+    color: var(--color-accent);
+  }
+
   .text :global(.button.more) {
     justify-self: start;
     margin-block-start: var(--space-2);

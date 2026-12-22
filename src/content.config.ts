@@ -33,6 +33,9 @@ const projects = defineCollection({
         lede: z.string().optional(),
         // Extra overview paragraph(s) shown only in the case study header, after the summary
         intro: z.array(z.string()).optional(),
+        // One outcome figure for the home and /work/ spotlight. Only numbers that are on the
+        // case study page itself.
+        highlight: z.object({ value: z.string(), label: z.string() }).optional(),
         client: z.string(),
         years: z.string(),
         role: z.string(),

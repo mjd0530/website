@@ -3,7 +3,7 @@
  * Full-screen image viewer shared by every page (rendered once in BaseLayout).
  * Opens from any `[data-lightbox]` card (see Media). Native <dialog> gives a
  * focus trap, Escape to close and an inert page behind it.
- * - Fit / actual size toggle (click the image or press Z). At actual size the
+ * - Fit / actual size toggle (button, or click the image). At actual size the
  *   arrow keys pan the image in all four directions, and the stage is a Tab stop.
  * - Previous / next through every zoomable image on the page (left / right arrow
  *   keys too, in the fitted view).
@@ -137,7 +137,6 @@
         stage.scrollBy({ left, top, behavior: 'instant' });
       } else if (e.key === 'ArrowRight') show(index + 1);
       else if (e.key === 'ArrowLeft') show(index - 1);
-      else if (e.key === 'z' || e.key === 'Z') setZoom(!dialog.hasAttribute('data-zoomed'));
       else return;
       e.preventDefault();
     });
