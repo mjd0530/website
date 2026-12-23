@@ -68,6 +68,13 @@ const headingId = `spotlight-${project.id}`;
 </section>
 
 <style>
+  /* Wider than the shared rail, so titles stay on one line and the summary reads comfortably */
+  @media (min-width: 64em) {
+    .spotlight {
+      grid-template-columns: 15rem minmax(0, 1fr);
+    }
+  }
+
   .text {
     display: grid;
     gap: var(--space-4);
@@ -88,7 +95,7 @@ const headingId = `spotlight-${project.id}`;
     line-height: var(--leading-body);
   }
 
-  /* Tighter padding so the label fits the 184px rail on one line */
+  /* Tighter padding so the label fits the rail on one line */
   .text :global(.button.more) {
     justify-self: start;
     margin-block-start: var(--space-2);

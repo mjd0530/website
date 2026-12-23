@@ -120,3 +120,12 @@ test('Smart Share lists its key user experiences in the process section', async 
   ).toHaveCount(0);
   await expect(block.getByRole('heading', { name: 'Tap to launch' })).toBeVisible();
 });
+
+test('footer links are at least 44px in both directions', async ({ page }) => {
+  await page.goto('/');
+  for (const link of await page.locator('footer a').all()) {
+    const box = (await link.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+  }
+});

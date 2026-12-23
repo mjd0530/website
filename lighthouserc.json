@@ -2,7 +2,12 @@
   "ci": {
     "collect": {
       "staticDistDir": "./dist",
-      "url": ["http://localhost/", "http://localhost/404.html"],
+      "url": [
+        "http://localhost/",
+        "http://localhost/work/cake-hello-pc/",
+        "http://localhost/work/smart-share/",
+        "http://localhost/404.html"
+      ],
       "numberOfRuns": 3,
       "settings": { "preset": "desktop" }
     },
