@@ -2,8 +2,6 @@
 title: Browse Recovery
 summary: A Bronto commerce app that became the flagship product for the Pangea design system.
 company: Bronto
-# TODO(mike): confirm the year(s). 2015–2018 is your time at Bronto.
-years: 2015–2018
 role: Lead Product Designer
 focus: [Workflows, Wireframes, Prototypes]
 cover: { src: ./images/browse-card.png, alt: 'Browse Recovery dashboard on a laptop screen' }
