@@ -2,8 +2,6 @@
 title: Bronto Mobile
 summary: A phone and Apple Watch app for Bronto, from whiteboard sessions and sketches to clickable prototypes.
 company: Bronto
-# TODO(mike): confirm the year. A watch screen shows a "Summer 2015" delivery.
-years: 2015–2018
 role: Lead Product Designer
 focus: [Whiteboard sessions, Sketching, Prototyping, Visual design]
 cover: { src: ./images/cover.jpg, alt: 'Three Bronto Mobile screens: key numbers, email performance and scheduled deliveries' }

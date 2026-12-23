@@ -2,8 +2,6 @@
 title: Bronto Reporting
 summary: Reporting for the Bronto platform, and one of the first products built on the Pangea design system.
 company: Bronto
-# TODO(mike): confirm the year(s). 2015–2018 is your time at Bronto.
-years: 2015–2018
 role: Lead Product Designer
 focus: [Product design, Data visualisation, Design system]
 cover: { src: ./images/cover.jpg, alt: 'Bronto Reporting email dashboard on a laptop screen' }
